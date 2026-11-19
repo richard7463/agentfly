@@ -97,6 +97,9 @@ async function afRefreshChainStatus() {
   }
   var ob = document.getElementById('chainOnboard');
   if (ob) ob.style.display = 'block';
+  var vb = document.getElementById('vaultBlock');
+  if (vb) vb.style.display = (afChain.vault && afAccount) ? 'block' : 'none';
+  if (afChain.vault && afAccount) vaultRefresh();
 }
 function afSwitchChain(v) {
   afChain = AF_CHAINS[v];
@@ -146,9 +149,11 @@ async function commitOnChain() {
       + afHexAddr(parentB);
 
     afSetStatus(t('chain_sent', { hash: '' }));
+    var tx = { from: afAccount, to: afChain.bloodline, value: '0x0', data: data };
+    tx.gas = await afEstimateGas(tx);
     var hash = await window.ethereum.request({
       method: 'eth_sendTransaction',
-      params: [{ from: afAccount, to: afChain.bloodline, value: '0x0', data: data }]
+      params: [tx]
     });
     afSetStatus(t('chain_sent', { hash: shortHex(hash, 10, 8) }));
 
@@ -171,6 +176,16 @@ async function afPollReceipt(hash) {
   throw new Error('receipt timeout');
 }
 
+/* Wallets auto-estimate gas, but not all of them do it well (and anvil's
+   unlocked eth_sendTransaction does not). Always estimate + 1.5x buffer. */
+async function afEstimateGas(tx) {
+  try {
+    var est = await window.ethereum.request({ method: 'eth_estimateGas', params: [tx] });
+    if (est) return '0x' + ((BigInt(est) * 3n) / 2n).toString(16);
+  } catch (e) { /* fall back below */ }
+  return '0x' + (400000).toString(16);
+}
+
 /* ---------------- on-chain badge ---------------- */
 async function afRenderBadge() {
   var tok = afUint(await afCall(afChain.bloodline, AF_ABI.tokenOf + afHexAddr(afAccount)));
@@ -184,4 +199,126 @@ async function afRenderBadge() {
     box.innerHTML = '<img alt="AgentFly on-chain soulbound badge" style="width:100%;max-width:260px;display:block;margin:0 auto;border-radius:16px;border:1px solid var(--border)" src="' + meta.image + '">';
   }
   return meta;
+}
+
+/* ================================================================
+   Vault: the trading execution layer (spend / ask / shield)
+   Result of every spend is decoded from the tx RECEIPT LOGS:
+   Spent / AskPending / ShieldRecorded are the on-chain truth.
+   ================================================================ */
+AF_ABI.vaultDeposit = '0xd0e30db0';        // deposit()
+AF_ABI.vaultWithdraw = '0x2e1a7d4d';       // withdraw(uint256)
+AF_ABI.vaultSpend = '0xaf7d6ca3';          // spend(address,uint256)
+AF_ABI.vaultConfirmAsk = '0xab732e77';     // confirmAsk()
+AF_ABI.vaultSetDailyBudget = '0x09dd7c24'; // setDailyBudget(uint256)
+AF_ABI.vaultSetAllowlist = '0xb12527f8';   // setAllowlist(address,bool)
+AF_ABI.vaultSetKillSwitch = '0x9213bda7'; // setKillSwitch(bool)
+AF_ABI.vaultAvailableBudget = '0x5212157c'; // availableBudget(address)
+AF_ABI.vaultBalanceOf = '0x70a08231';      // balanceOf(address)
+
+var AF_EVENTS = {
+  deposited: '0x2da466a7b24304f47e87fa2e1e5a81b9831ce54fec19055ce277ca2f39ba42c4',
+  withdrawn: '0x7084f5476618d8e60b11ef0d7d3f06914655adb8793e28ff7f018d4c76d505d5',
+  spent: '0xb6fcbccd5478e3a77240af2cb16b883d02655853f667c2750f7c9c60073c9637',
+  ask: '0x999905cfb27a4f0284d3fbbaf2e08c68849bc4cf2c67abe35f011348a34b34c5',
+  shield: '0x09d19ae7557b3c385fbc4b277ad3d46fcf399a570b853e5dc41e7df46b9c781a'
+};
+
+/* Demo recipients: funded anvil accounts (local-chain demo only) */
+var AF_COFFEE = '0x70997970C51812dc3A010C7d01b50e0d17dc79C8';
+var AF_STRANGER = '0x3C44CdDdB6a900fa2b585dd8c842F07254a53735';
+var afKill = false;
+
+function afEthToWei(v) { return BigInt(Math.round(parseFloat(v) * 1e18)); }
+function afHexWei(v) { return '0x' + BigInt(v).toString(16); }
+function afBitsStr(bits) {
+  return 'lc4:' + (bits & 1) + ' lplc2:' + ((bits >> 1) & 1) + ' mush:' + ((bits >> 2) & 1) + ' kill:' + ((bits >> 3) & 1);
+}
+function afVaultSet(txt) { var el = document.getElementById('vaultStatus'); if (el) el.textContent = txt; }
+
+async function afVaultTx(data, valueHex) {
+  var tx = { from: afAccount, to: afChain.vault, value: valueHex || '0x0', data: data };
+  tx.gas = await afEstimateGas(tx);
+  var hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [tx] });
+  var rc = await afPollReceipt(hash);
+  if (rc.status !== '0x1') throw new Error('tx reverted');
+  return rc;
+}
+
+function afDecodeVaultLogs(rc) {
+  var info = '';
+  for (var i = 0; i < rc.logs.length; i++) {
+    var lg = rc.logs[i];
+    var d = (lg.data || '0x').slice(2);
+    if (lg.topics[0] === AF_EVENTS.spent) {
+      var bits = parseInt(d.slice(64, 128), 16);
+      info = t('vault_res_allow', { bits: afBitsStr(bits) });
+    } else if (lg.topics[0] === AF_EVENTS.ask) {
+      var bits2 = parseInt(d.slice(64, 128), 16);
+      info = t('vault_res_ask', { bits: afBitsStr(bits2) });
+    } else if (lg.topics[0] === AF_EVENTS.shield) {
+      var bits3 = parseInt(d.slice(0, 64), 16);
+      info = t('vault_res_deny', { bits: afBitsStr(bits3) });
+    }
+  }
+  return info;
+}
+
+async function vaultRefresh() {
+  if (!afAccount || !afChain.vault) return;
+  try {
+    var bal = afUint(await afCall(afChain.vault, AF_ABI.vaultBalanceOf + afHexAddr(afAccount)));
+    var avail = afUint(await afCall(afChain.vault, AF_ABI.vaultAvailableBudget + afHexAddr(afAccount)));
+    var el = document.getElementById('vaultBal');
+    if (el) el.textContent = t('vault_state', {
+      bal: (Number(bal) / 1e18).toFixed(4),
+      avail: (Number(avail) / 1e18).toFixed(4)
+    });
+  } catch (e) { /* vault not configured on this chain */ }
+}
+
+async function vaultDeposit() {
+  try { await afVaultTx(AF_ABI.vaultDeposit, afHexWei(afEthToWei('0.05'))); afVaultSet(t('vault_done_deposit')); await vaultRefresh(); }
+  catch (e) { afVaultSet(t('chain_fail', { err: e.message })); }
+}
+async function vaultSetBudget() {
+  try { await afVaultTx(AF_ABI.vaultSetDailyBudget + afHexUint(afEthToWei('0.01'))); afVaultSet(t('vault_done_budget')); await vaultRefresh(); }
+  catch (e) { afVaultSet(t('chain_fail', { err: e.message })); }
+}
+async function vaultAllowCoffee() {
+  try { await afVaultTx(AF_ABI.vaultSetAllowlist + afHexAddr(AF_COFFEE) + afHexUint(1)); afVaultSet(t('vault_done_allow')); await vaultRefresh(); }
+  catch (e) { afVaultSet(t('chain_fail', { err: e.message })); }
+}
+async function vaultSetKill() {
+  afKill = !afKill;
+  try { await afVaultTx(AF_ABI.vaultSetKillSwitch + afHexUint(afKill ? 1 : 0)); afVaultSet(t('vault_done_kill', { state: afKill ? 'ON' : 'OFF' })); await vaultRefresh(); }
+  catch (e) { afVaultSet(t('chain_fail', { err: e.message })); }
+}
+async function vaultWithdrawAll() {
+  try {
+    var bal = afUint(await afCall(afChain.vault, AF_ABI.vaultBalanceOf + afHexAddr(afAccount)));
+    if (bal > 0n) await afVaultTx(AF_ABI.vaultWithdraw + afHexUint(bal));
+    afVaultSet(t('vault_done_withdraw'));
+    await vaultRefresh();
+  } catch (e) { afVaultSet(t('chain_fail', { err: e.message })); }
+}
+async function vaultSpend() {
+  if (!afAccount) { afVaultSet(t('chain_connect_first')); return; }
+  if (!afChain.vault) { afVaultSet(t('chain_not_deployed')); return; }
+  var sel = document.getElementById('vaultTarget');
+  var to = (sel && sel.value === 'coffee') ? AF_COFFEE : AF_STRANGER;
+  var amt = afEthToWei(document.getElementById('vaultAmount') ? document.getElementById('vaultAmount').value : '0.001');
+  try {
+    afVaultSet(t('vault_sending'));
+    var rc = await afVaultTx(AF_ABI.vaultSpend + afHexAddr(to) + afHexUint(amt));
+    afVaultSet(afDecodeVaultLogs(rc) || t('vault_noevent'));
+    await vaultRefresh();
+  } catch (e) { afVaultSet(t('chain_fail', { err: e.message })); }
+}
+async function vaultConfirm() {
+  try {
+    var rc = await afVaultTx(AF_ABI.vaultConfirmAsk);
+    afVaultSet(afDecodeVaultLogs(rc) || t('vault_noevent'));
+    await vaultRefresh();
+  } catch (e) { afVaultSet(t('chain_fail', { err: e.message })); }
 }

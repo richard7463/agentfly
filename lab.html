@@ -114,6 +114,28 @@
       <div id="chainBadge" class="badge-box"></div>
     </div>
 
+    <div class="chain-block" id="vaultBlock" style="display:none">
+      <div class="chain-title" data-i18n="vault_title">💰 预算金库 · 果蝇的交易执行层（本地链演示）</div>
+      <div class="chain-row">
+        <button class="btn-soft" onclick="vaultDeposit()" data-i18n="vault_deposit">💰 充值 0.05</button>
+        <button class="btn-soft" onclick="vaultSetBudget()" data-i18n="vault_budget">🧾 日预算 0.01</button>
+        <button class="btn-soft" onclick="vaultAllowCoffee()" data-i18n="vault_allow">☕ 白名单咖啡店</button>
+        <button class="btn-soft" onclick="vaultSetKill()" data-i18n="vault_kill">🔴 急停 开/关</button>
+        <button class="btn-soft" onclick="vaultWithdrawAll()" data-i18n="vault_withdraw">↩️ 全额提回</button>
+      </div>
+      <div class="chain-row" style="margin-top:10px">
+        <select id="vaultTarget">
+          <option value="coffee">☕ coffee（白名单）</option>
+          <option value="stranger">👋 stranger（陌生）</option>
+        </select>
+        <input id="vaultAmount" value="0.001" />
+        <button class="btn-soft gold" onclick="vaultSpend()" data-i18n="vault_spend">🚀 spend()</button>
+        <button class="btn-soft" onclick="vaultConfirm()" data-i18n="vault_confirm">✋ confirmAsk()</button>
+      </div>
+      <div id="vaultStatus" class="chain-status">— 金库未操作 —</div>
+      <div id="vaultBal" class="chain-status" style="color:var(--accent)">—</div>
+    </div>
+
     <div class="engine-chips">
       <span class="echip" data-i18n="echip1">✓ 位运算引擎与合约 simulateDecision() 完全等价</span>
       <span class="echip" data-i18n="echip2">✓ keccak-256 通过 Ethereum 官方测试向量</span>

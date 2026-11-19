@@ -199,6 +199,8 @@
   .chain-row select { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 12px; font-family: var(--mono); font-size: 13px; outline: none; }
   .chain-row select:focus { border-color: var(--blue); }
   .chain-status { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 12px 0; line-height: 1.7; min-height: 20px; }
+  #vaultAmount { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 12px; font-family: var(--mono); font-size: 13px; width: 90px; outline: none; }
+  #vaultAmount:focus { border-color: var(--blue); }
   .addr-err { color: var(--danger); font-size: 12.5px; margin-top: 4px; display: none; }
   .addr-err.show { display: block; }
   #incubating { text-align: center; padding: 40px 0 16px; display: none; }
