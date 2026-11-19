@@ -97,6 +97,23 @@
       </div>
     </div>
 
+    <div class="chain-block">
+      <div class="chain-title" data-i18n="chain_title">🔗 真实上链 · 沙盒之外</div>
+      <div class="chain-row">
+        <select id="chainSelect" onchange="afSwitchChain(this.value)">
+          <option value="local">Anvil 本地链 (31337)</option>
+          <option value="testnet">BSC Testnet (97)</option>
+          <option value="mainnet">BSC Mainnet (56)</option>
+        </select>
+        <button class="btn-soft" onclick="connectWallet()" data-i18n="chain_connect">🦊 连接钱包</button>
+      </div>
+      <div id="chainStatus" class="chain-status">— 未连接钱包 —</div>
+      <div id="chainOnboard" style="display:none">
+        <button class="btn-soft gold" onclick="commitOnChain()" data-i18n="chain_commit">🚀 把当前冠军 commitGeneration 上链</button>
+      </div>
+      <div id="chainBadge" class="badge-box"></div>
+    </div>
+
     <div class="engine-chips">
       <span class="echip" data-i18n="echip1">✓ 位运算引擎与合约 simulateDecision() 完全等价</span>
       <span class="echip" data-i18n="echip2">✓ keccak-256 通过 Ethereum 官方测试向量</span>
@@ -113,6 +130,7 @@
 </footer>
 <div id="toast" data-i18n="toast_copied">已复制 ✓</div>
 <script src="assets/core.js"></script>
+<script src="assets/web3.js"></script>
 <script>
 /* ---------- 5) breeding playground ---------- */
 const state = { candidates: null, chosenStrain: null, addr: '', pairId: 0, nodeSeq: 0, nodes: [], parent: null, locks: new Set([1, 2]) };
