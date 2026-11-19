@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>神经演示 — 0.01 秒的 Giant Fiber 反射 | AgentFly</title>
+<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。Binance Wallet × BNB Chain Agent ID Hackathon 参赛项目。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪰</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div class="bg-glow"></div>
+<canvas id="bgCanvas"></canvas>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>AGENTFLY <em>// IMMORTAL FLY</em></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="brain.html" data-i18n="nav_brain">神经演示</a>
+        <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
+        <a href="economy.html" data-i18n="nav_trade">雇佣经济</a>
+        <a href="proof.html" data-i18n="nav_judge">夺冠答卷</a>
+        <a href="roadmap.html" data-i18n="nav_sitemap">路线与 FAQ</a>
+      </div>
+      <div class="lang-seg" role="group" aria-label="language">
+        <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
+        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<section id="brain" class="container reveal">
+  <div class="kicker" data-i18n="brain_kicker">02 // 看得见的神经信号</div>
+  <h2 data-i18n="brain_h2">果蝇大脑如何在 0.01 秒内做决定？</h2>
+  <p class="sec-sub" data-i18n="brain_sub">四个真实存在的果蝇「保命神经」，对应四个钱包安全传感器。点下方场景，或直接拨动传感器开关 —— 所有结果都是本页内置真实引擎的位运算输出。</p>
+  <div class="circuit-stage">
+    <div class="scenario-tabs">
+      <button class="sc-btn active" id="tab-0" onclick="setScenario(0)" data-i18n="sc1">☕ 场景1 · 熟人店买咖啡</button>
+      <button class="sc-btn" id="tab-1" onclick="setScenario(1)" data-i18n="sc2">❓ 场景2 · 首次交互陌生合约</button>
+      <button class="sc-btn" id="tab-2" onclick="setScenario(2)" data-i18n="sc3">🐛 场景3 · AI 蠕虫爆发群发</button>
+      <button class="sc-btn" id="tab-3" onclick="setScenario(3)" data-i18n="sc4">💸 场景4 · 钓鱼无限授权</button>
+    </div>
+    <div class="sensor-row">
+      <button class="tgl" id="tgl-lc4" onclick="toggleBit('lc4')" data-i18n="tgl_lc4">⚡ LC4 高频警报</button>
+      <button class="tgl" id="tgl-lplc2" onclick="toggleBit('lplc2')" data-i18n="tgl_lplc2">🚨 LPLC2 大额警报</button>
+      <button class="tgl" id="tgl-mushroom" onclick="toggleBit('mushroom')" data-i18n="tgl_mush">🍄 蘑菇体 · 熟人命中</button>
+      <button class="tgl" id="tgl-kill" onclick="toggleBit('kill')" data-i18n="tgl_kill">🔒 Kill-Switch 紧急停止</button>
+    </div>
+    <div class="circuit-layout">
+      <div class="svg-box">
+        <svg class="brain-svg" viewBox="0 0 540 300" aria-hidden="true">
+          <defs>
+            <filter id="glowF" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path id="w-lc4" class="wire" d="M 150 52 C 240 52, 250 150, 325 150" />
+          <path id="w-lplc2" class="wire" d="M 150 118 C 230 118, 250 150, 325 150" />
+          <path id="w-mushroom" class="wire" d="M 150 184 C 230 184, 250 150, 325 150" />
+          <path id="w-kill" class="wire" d="M 150 250 C 240 250, 250 150, 325 150" />
+          <path id="w-out" class="wire" d="M 385 150 L 445 150" />
+          <g id="n-lc4">
+            <rect x="16" y="30" width="134" height="44" rx="10" fill="#101829" stroke="#334155" stroke-width="2"/>
+            <text x="83" y="49" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">⚡ LC4 盯速度</text>
+            <text x="83" y="65" fill="#94a3b8" font-size="10" text-anchor="middle" data-i18n="svg_lc4_sub">连续高频转账？</text>
+          </g>
+          <g id="n-lplc2">
+            <rect x="16" y="96" width="134" height="44" rx="10" fill="#101829" stroke="#334155" stroke-width="2"/>
+            <text x="83" y="115" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">🚨 LPLC2 盯大小</text>
+            <text x="83" y="131" fill="#94a3b8" font-size="10" text-anchor="middle" data-i18n="svg_lplc2_sub">突然大额 / 无限授权？</text>
+          </g>
+          <g id="n-mushroom">
+            <rect x="16" y="162" width="134" height="44" rx="10" fill="#101829" stroke="#334155" stroke-width="2"/>
+            <text x="83" y="181" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">🍄 蘑菇体记熟人</text>
+            <text x="83" y="197" fill="#94a3b8" font-size="10" text-anchor="middle" data-i18n="svg_mush_sub">常用白名单命中？</text>
+          </g>
+          <g id="n-kill">
+            <rect x="16" y="228" width="134" height="44" rx="10" fill="#101829" stroke="#334155" stroke-width="2"/>
+            <text x="83" y="247" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">🔒 紧急停止锁</text>
+            <text x="83" y="263" fill="#94a3b8" font-size="10" text-anchor="middle" data-i18n="svg_kill_sub">主人手动冻结？</text>
+          </g>
+          <g id="n-gf" filter="url(#glowF)">
+            <circle cx="355" cy="150" r="34" fill="#0d1b2a" stroke="#00ffaa" stroke-width="3"/>
+            <text x="355" y="147" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" data-i18n="svg_gf">巨型纤维</text>
+            <text x="355" y="162" fill="#00ffaa" font-size="9" text-anchor="middle">0.01s ⚡</text>
+          </g>
+          <g id="n-out">
+            <rect x="445" y="122" width="82" height="56" rx="12" fill="#0f2922" stroke="#00ffaa" stroke-width="2.5"/>
+            <text id="svg-out-en" x="486" y="147" fill="#00ffaa" font-size="13" font-weight="900" text-anchor="middle">ALLOW</text>
+            <text id="svg-out-cn" x="486" y="164" fill="#ffffff" font-size="11" text-anchor="middle" data-i18n="svg_out_allow">丝滑放行</text>
+          </g>
+        </svg>
+      </div>
+      <div class="explain-card">
+        <div style="font-size:12px; font-family:var(--mono); color:var(--muted);" data-i18n="cur_result">当前触发结果</div>
+        <div class="res-pill res-allow" id="res-pill">ALLOW · <span data-i18n="act_allow_short">丝滑放行</span></div>
+        <h3 id="res-title" style="font-size:17px; margin-bottom:8px;" data-i18n="exp_coffee_title">场景1 · 熟人咖啡店正常消费</h3>
+        <p id="res-desc" style="font-size:14px; color:#cbd5e1; margin-bottom:4px;" data-i18n="exp_coffee_desc">蘑菇体认出这是你经常光顾的咖啡店，转账频率和金额都正常，果蝇大脑直接放行，不会弹窗打扰你。</p>
+        <div class="formula" id="formula-line">T = 0xAAAAA4A9 · i = 0b0100 (4) · y = (T ≫ 2·4) &amp; 0b11 = 0 → ALLOW</div>
+        <div class="why-note" data-i18n="exp_note">💡 为什么重要？如果果蝇一律全拒绝，AI 钱包就废了。训练机制会重罚「误杀正常消费」的胆小鬼——安全与好用必须兼得。</div>
+      </div>
+    </div>
+    <div class="matrix-wrap">
+      <div class="matrix-head">
+        <div class="matrix-title" data-i18n="matrix_title">📋 16 格真值表 · T = 0xAAAAA4A9 · 点击任意格子直接触发</div>
+        <div class="legend">
+          <span><i style="background:var(--accent);"></i><span data-i18n="legend_allow">ALLOW 放行</span></span>
+          <span><i style="background:var(--warn);"></i><span data-i18n="legend_ask">ASK 询问</span></span>
+          <span><i style="background:var(--danger);"></i><span data-i18n="legend_deny">DENY 熔断</span></span>
+        </div>
+      </div>
+      <div class="matrix-grid" id="matrixGrid"></div>
+      <div class="axis-note" data-i18n="matrix_axis">行 = Kill(8) · Mushroom(4)　｜　列 = LPLC2(2) · LC4(1)　｜　i = 8K + 4M + 2L₂ + L₁</div>
+    </div>
+  </div>
+</section>
+<footer class="container">
+  <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+  <p class="risk" data-i18n="foot_risk">⚠️ 风险提示：本页面为黑客松参赛演示，不构成任何投资建议。铸造铭牌需自行支付少量 BNB Chain Gas；本项目不托管任何资产、不发行代币、不索取无限授权、不承诺任何收益。数字资产价格波动较大，请自行做好风险判断。</p>
+  <p class="tags">#BinanceWalletHackathon · #AgenticWallet</p>
+  <p class="foot-copy" data-i18n="foot_copy">AgentFly · the Immortal Fruit Fly · Built for Binance Wallet × BNB Chain Agent ID Hackathon · 2026</p>
+</footer>
+<div id="toast" data-i18n="toast_copied">已复制 ✓</div>
+<script src="assets/core.js"></script>
+<script>
+/* ---------- 4) live circuit + truth matrix ---------- */
+const bits = { lc4: false, lplc2: false, mushroom: true, kill: false };
+const SCEN_VECTORS = [
+  { lc4: false, lplc2: false, mushroom: true, kill: false },
+  { lc4: false, lplc2: false, mushroom: false, kill: false },
+  { lc4: true, lplc2: false, mushroom: false, kill: false },
+  { lc4: false, lplc2: true, mushroom: false, kill: false }
+];
+
+function explainFor(b) {
+  if (b.kill) return { title: t('exp_kill_title'), desc: t('exp_kill_desc') };
+  if (b.lc4 && b.lplc2) return { title: t('exp_combo_title'), desc: t('exp_combo_desc') };
+  if (b.lc4) return b.mushroom ? { title: t('exp_mushRapid_title'), desc: t('exp_mushRapid_desc') } : { title: t('exp_worm_title'), desc: t('exp_worm_desc') };
+  if (b.lplc2) return b.mushroom ? { title: t('exp_mushBig_title'), desc: t('exp_mushBig_desc') } : { title: t('exp_approve_title'), desc: t('exp_approve_desc') };
+  if (b.mushroom) return { title: t('exp_coffee_title'), desc: t('exp_coffee_desc') };
+  return { title: t('exp_stranger_title'), desc: t('exp_stranger_desc') };
+}
+function setBits(v, fromTab) {
+  bits.lc4 = !!v.lc4; bits.lplc2 = !!v.lplc2; bits.mushroom = !!v.mushroom; bits.kill = !!v.kill;
+  let match = -1;
+  SCEN_VECTORS.forEach((sv, i) => {
+    if (sv.lc4 === bits.lc4 && sv.lplc2 === bits.lplc2 && sv.mushroom === bits.mushroom && sv.kill === bits.kill) match = i;
+  });
+  for (let i = 0; i < 4; i++) document.getElementById('tab-' + i).classList.toggle('active', i === match);
+  refreshCircuit();
+}
+function setScenario(i) { setBits(SCEN_VECTORS[i], true); }
+function toggleBit(k) { bits[k] = !bits[k]; setBits(bits); }
+function refreshCircuit() {
+  const idx = encodeSensorVector(bits);
+  const act = evaluateBrain(WORLD_CHAMPION_TABLE, idx);
+  const color = ACT_COLOR[act];
+  ['lc4', 'lplc2', 'mushroom', 'kill'].forEach(k => {
+    document.getElementById('tgl-' + k).classList.toggle('on', bits[k]);
+  });
+  const wireCfg = { lc4: 'danger', lplc2: 'warn', mushroom: 'safe', kill: 'blue' };
+  const nodeCfg = { lc4: ['pulse-danger', '#2c0b12', '#ff4757'], lplc2: ['pulse-warn', '#2b1d0a', '#ffa502'], mushroom: ['pulse-safe', '#0f2922', '#00ffaa'], kill: ['pulse-blue', '#0a1a2e', '#38bdf8'] };
+  ['lc4', 'lplc2', 'mushroom', 'kill'].forEach(k => {
+    const wire = document.getElementById('w-' + k);
+    const node = document.getElementById('n-' + k);
+    if (bits[k]) {
+      wire.setAttribute('class', 'wire flow-' + wireCfg[k]);
+      node.setAttribute('class', nodeCfg[k][0]);
+      const rect = node.querySelector('rect');
+      rect.setAttribute('fill', nodeCfg[k][1]); rect.setAttribute('stroke', nodeCfg[k][2]);
+    } else {
+      wire.setAttribute('class', 'wire');
+      node.setAttribute('class', '');
+      const rect = node.querySelector('rect');
+      rect.setAttribute('fill', '#101829'); rect.setAttribute('stroke', '#334155');
+    }
+  });
+  document.getElementById('w-out').setAttribute('class', 'wire ' + ACT_FLOW[act]);
+  const gf = document.getElementById('n-gf');
+  gf.querySelector('circle').setAttribute('stroke', color);
+  gf.querySelector('text:nth-child(3)').setAttribute('fill', color);
+  const outRect = document.getElementById('n-out').querySelector('rect');
+  const tint = act === 0 ? '#0f2922' : act === 1 ? '#2b1d0a' : '#2c0b12';
+  outRect.setAttribute('fill', tint); outRect.setAttribute('stroke', color);
+  const en = document.getElementById('svg-out-en');
+  en.textContent = ACT_SVG[act]; en.setAttribute('fill', color);
+  const cn = document.getElementById('svg-out-cn');
+  cn.textContent = t(act === 0 ? 'svg_out_allow' : act === 1 ? 'svg_out_ask' : 'svg_out_deny');
+  cn.setAttribute('fill', '#ffffff');
+  const pill = document.getElementById('res-pill');
+  pill.className = 'res-pill ' + ACT_CLASS[act];
+  pill.textContent = t(ACT_KEY[act]);
+  const exp = explainFor(bits);
+  document.getElementById('res-title').textContent = exp.title;
+  document.getElementById('res-desc').textContent = exp.desc;
+  const b4 = idx.toString(2).padStart(4, '0');
+  document.getElementById('formula-line').innerHTML =
+    'T = 0xAAAAA4A9 · i = 0b' + b4 + ' (' + idx + ') · y = (T ≫ 2·' + idx + ') &amp; 0b11 = ' + act + ' → ' + ACT_SVG[act];
+  document.querySelectorAll('#matrixGrid .cell').forEach(c => c.classList.toggle('on', +c.dataset.i === idx));
+}
+function buildMatrix() {
+  const grid = document.getElementById('matrixGrid');
+  grid.innerHTML = '';
+  const corner = document.createElement('div');
+  corner.className = 'axis'; corner.style.fontWeight = '700';
+  corner.textContent = 'K·M \\ L₂·L₁';
+  grid.appendChild(corner);
+  ['00', '01', '10', '11'].forEach(lbl => {
+    const d = document.createElement('div'); d.className = 'axis'; d.textContent = lbl; grid.appendChild(d);
+  });
+  for (let row = 0; row < 4; row++) {
+    const r = document.createElement('div');
+    r.className = 'axis'; r.style.fontWeight = '700';
+    r.textContent = ['00', '01', '10', '11'][row];
+    grid.appendChild(r);
+    for (let col = 0; col < 4; col++) {
+      const K = row >> 1, M = row & 1, L2 = col >> 1, L1 = col & 1;
+      const i = K * 8 + M * 4 + L2 * 2 + L1;
+      const act = evaluateBrain(WORLD_CHAMPION_TABLE, i);
+      const word = act === 0 ? 'cell_allow' : act === 1 ? 'cell_ask' : 'cell_deny';
+      const cls = act === 0 ? 'allow' : act === 1 ? 'ask' : 'deny';
+      const b = document.createElement('button');
+      b.className = 'cell'; b.dataset.i = i;
+      b.innerHTML = '<span class="ci">' + i + '</span><span class="ca ' + cls + '">' + t(word) + '</span>';
+      b.onclick = () => setBits({ lc4: L1 === 1, lplc2: L2 === 1, mushroom: M === 1, kill: K === 1 });
+      grid.appendChild(b);
+    }
+  }
+  refreshCircuit();
+}
+
+
+function pageRefresh() { buildMatrix(); }
+buildMatrix();
+</script>
+</body>
+</html>

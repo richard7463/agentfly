@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>孵化试玩 — 页面即引擎 | AgentFly</title>
+<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。Binance Wallet × BNB Chain Agent ID Hackathon 参赛项目。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪰</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div class="bg-glow"></div>
+<canvas id="bgCanvas"></canvas>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>AGENTFLY <em>// IMMORTAL FLY</em></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="brain.html" data-i18n="nav_brain">神经演示</a>
+        <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
+        <a href="economy.html" data-i18n="nav_trade">雇佣经济</a>
+        <a href="proof.html" data-i18n="nav_judge">夺冠答卷</a>
+        <a href="roadmap.html" data-i18n="nav_sitemap">路线与 FAQ</a>
+      </div>
+      <div class="lang-seg" role="group" aria-label="language">
+        <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
+        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<section id="engine" class="container reveal">
+  <div class="kicker" data-i18n="eng_kicker">03 // 真实引擎 · 就在此页</div>
+  <h2 data-i18n="eng_h2">这一页跑的，就是将来上链的那颗果蝇大脑</h2>
+  <p class="sec-sub" data-i18n="eng_sub">试玩场 100% 复刻链上逻辑：同样的位运算真值表、同样的双目标评分器、同样的 keccak-256 哈希。同一地址 + 同一代数 = 永远孵出同一对子代。全程浏览器本地计算 —— 不连钱包、不查余额、不上传任何数据。</p>
+  <div class="breed-box">
+    <div class="form-row">
+      <div class="field">
+        <label data-i18n="eng_addr_label">钱包地址（仅作确定性种子 · 纯本地计算）</label>
+        <input id="addrInput" spellcheck="false" value="0x60d9fa3ce25dcd8483d049b3a879e4f3f0674570" />
+      </div>
+      <button class="btn-mini" onclick="randomAddr()" data-i18n="eng_random">🎲 随机</button>
+    </div>
+    <div class="addr-err" id="addrErr" data-i18n="eng_addr_err">⚠ 请输入合法的十六进制地址（0x + 40 位），它只用于本地确定性计算</div>
+    <div class="form-note" data-i18n="eng_form_note"><b>预填演示地址</b>恰好孵出「过度警惕的哨兵」vs「纯遗传的黄金 β」。孵化不限次数 —— 每一窝都从血谱中选定的父代继承真值表，基因锁决定哪些规则永不变异。官方 Agent ID 合约：<b>0x60b9…022f</b>（BNB Chain · ERC-721）</div>
+
+    <div class="lineage-block">
+      <div class="lineage-title" data-i18n="lineage_title">🧬 血谱 · 孵化不限次数 · 点击任意节点切换父代</div>
+      <div class="lineage-strip" id="lineageStrip"></div>
+      <div class="lock-row">
+        <span class="lock-title" data-i18n="lock_row_title">🔒 基因锁 · 锁定的规则永不变异</span>
+        <button class="lockchip" id="lockM1" onclick="toggleLock(4)" data-i18n="lock_m1">M1 咖啡</button>
+        <button class="lockchip" id="lockM2" onclick="toggleLock(0)" data-i18n="lock_m2">M2 陌生</button>
+        <button class="lockchip on" id="lockM3" onclick="toggleLock(1)" data-i18n="lock_m3">M3 蠕虫</button>
+        <button class="lockchip on" id="lockM4" onclick="toggleLock(2)" data-i18n="lock_m4">M4 授权</button>
+      </div>
+      <div class="fork-row">
+        <div class="field">
+          <label data-i18n="fork_addr_label">TA 的 .ai 地址（仅本地重放）</label>
+          <input id="forkAddr" spellcheck="false" value="0x97d9f698e9ae111519638c68b5cb81753f396b87" data-i18n-ph="fork_addr_ph" placeholder="0x… 朋友的 .ai 钱包地址" />
+        </div>
+        <div class="field">
+          <label data-i18n="fork_gens_label">传承代数</label>
+          <input id="forkGens" type="number" min="1" max="9" value="3" />
+        </div>
+        <button class="btn-soft gold" onclick="forkLineage()" data-i18n="fork_btn">🍴 Fork 此血脉</button>
+        <button class="btn-soft" onclick="coBreed()" data-i18n="co_btn">💞 合孵：我的冠军 × TA</button>
+      </div>
+      <div class="fork-note" data-i18n="fork_note">演示说明：真实产品直接读取链上 getLatestBrain(朋友地址) 返回的最新真值表；沙盒没有链，改用确定性贪心重放合成等效父代 —— 同样完全可复现。</div>
+      <div class="fork-note" data-i18n="co_note">💞 合孵 = 双亲按 16 状态位确定性交叉重组：TA 强的地方补你弱的地方 —— 哨兵 × 黄金可直接产出满分 S。真实产品 commitGeneration 记录 parentA/parentB，双方铭牌后代数 +1；合孵双方都需持有 .ai —— 每一次合孵，就是一次真实拉新。</div>
+      <div class="tip-line" data-i18n="tip_breeding">💡 育种实测（演示地址已验证）：Gen-1 的 β 是「纯遗传」—— 满分大脑可以原样传承；哨兵 α 把咖啡规则变异成「先问你」（好用 70）。沿哨兵血脉继续孵，Gen-2 的 β 孙辈会把咖啡修回放行，满分 S 重现。锁 M3/M4 保核心防御，全解锁则进入高变异探索。</div>
+    </div>
+
+    <div class="hatch-row">
+      <button class="btn-hatch" id="hatchBtn" onclick="hatch()">🧬 孵化 Gen 1 子代</button>
+      <span class="hatch-from" id="hatchFrom"></span>
+    </div>
+
+    <div id="incubating"><span class="egg">🧬</span><p data-i18n="eng_incubating">培育皿孵化中 · deterministic breeding…</p></div>
+    <div class="flies-row" id="fliesRow"></div>
+
+    <div class="commit-panel" id="commitPanel">
+      <div class="commit-title" id="commitTitle" data-i18n="commit_title">🏆 冠军已选定 · 上链提交预览</div>
+      <div class="commit-grid">
+        <div>
+          <div class="kv-grid" id="kvGrid"></div>
+          <div class="mint-note" data-i18n="commit_mint_note"><b>真实铸造</b> = 连接持有 .ai Agent ID 的钱包，调用 <b>commitGeneration()</b> 单笔上链（Gas ≈ $0.05，铭牌免费）。合约用 <b>onlyAgentIDHolder</b> 校验 balanceOf &gt; 0 —— 没有 .ai 会 revert。本页为沙盒预览，不发起任何交易。</div>
+          <pre class="json" id="jsonPreview"></pre>
+          <div class="btn-row">
+            <button class="btn-soft" onclick="downloadPolicy()" data-i18n="btn_download">⬇ 下载 Policy JSON</button>
+            <button class="btn-soft" onclick="copyParams()" data-i18n="btn_copy">📋 复制提交参数</button>
+            <button class="btn-soft gold" onclick="continueLineage()" data-i18n="btn_continue">🧬 继续繁育下一代 →</button>
+          </div>
+        </div>
+        <div class="badge-box" id="badgeBox"></div>
+      </div>
+    </div>
+
+    <div class="engine-chips">
+      <span class="echip" data-i18n="echip1">✓ 位运算引擎与合约 simulateDecision() 完全等价</span>
+      <span class="echip" data-i18n="echip2">✓ keccak-256 通过 Ethereum 官方测试向量</span>
+      <span class="echip" data-i18n="echip3">✓ 同一地址 + 同一代数 → 100% 一致复现</span>
+      <span class="echip" data-i18n="echip4">✓ 全程本地计算 · 不连接钱包 · 不读取余额</span>
+    </div>
+  </div>
+</section>
+<footer class="container">
+  <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+  <p class="risk" data-i18n="foot_risk">⚠️ 风险提示：本页面为黑客松参赛演示，不构成任何投资建议。铸造铭牌需自行支付少量 BNB Chain Gas；本项目不托管任何资产、不发行代币、不索取无限授权、不承诺任何收益。数字资产价格波动较大，请自行做好风险判断。</p>
+  <p class="tags">#BinanceWalletHackathon · #AgenticWallet</p>
+  <p class="foot-copy" data-i18n="foot_copy">AgentFly · the Immortal Fruit Fly · Built for Binance Wallet × BNB Chain Agent ID Hackathon · 2026</p>
+</footer>
+<div id="toast" data-i18n="toast_copied">已复制 ✓</div>
+<script src="assets/core.js"></script>
+<script>
+/* ---------- 5) breeding playground ---------- */
+const state = { candidates: null, chosenStrain: null, addr: '', pairId: 0, nodeSeq: 0, nodes: [], parent: null, locks: new Set([1, 2]) };
+function genesisParent() { return { kind: 'genesis', nodeId: 'genesis', gen: 0, table: WORLD_CHAMPION_TABLE, hash: GENESIS_HASH }; }
+state.parent = genesisParent();
+function parentLabel(p) { return p.kind === 'genesis' ? t('parent_genesis') : p.label; }
+function randomAddr() {
+  const b = new Uint8Array(20); crypto.getRandomValues(b);
+  document.getElementById('addrInput').value = '0x' + Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+  document.getElementById('addrErr').classList.remove('show');
+}
+function validateAddr(v) {
+  v = v.trim();
+  if (/^[0-9a-fA-F]{40}$/.test(v)) v = '0x' + v;
+  return /^0x[0-9a-fA-F]{40}$/.test(v) ? v : null;
+}
+function hatch() {
+  const raw = document.getElementById('addrInput').value;
+  const addr = validateAddr(raw);
+  if (!addr) { document.getElementById('addrErr').classList.add('show'); return; }
+  document.getElementById('addrErr').classList.remove('show');
+  document.getElementById('addrInput').value = addr;
+  state.addr = addr;
+  state.chosenStrain = null;
+  state.pairId++;
+  const gen = state.parent.gen + 1;
+  document.getElementById('commitPanel').classList.remove('open');
+  const inc = document.getElementById('incubating');
+  inc.style.display = 'block';
+  document.getElementById('fliesRow').innerHTML = '';
+  setTimeout(function () {
+    if (!document.getElementById('fliesRow')) return;
+    state.candidates = breedV2(state.parent.table, state.parent.hash, gen, addr, state.locks);
+    state.candidates.forEach(function (c) { c.pairId = state.pairId; });
+    inc.style.display = 'none';
+    renderCards(null);
+    document.getElementById('fliesRow').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 750);
+}
+function scoreBar(pct, hue) {
+  return '<div class="score-bar-bg"><div class="score-bar-fill" data-w="' + pct + '" style="background:' + hue + '"></div></div>';
+}
+function renderCards(keepChosen) {
+  const row = document.getElementById('fliesRow');
+  row.innerHTML = '';
+  row._shown = false;
+  const [A, B] = state.candidates;
+  for (const c of [A, B]) {
+    const card = document.createElement('div');
+    card.className = 'fly-card';
+    const mark = r => r.passed ? '<span class="m-act pass">✓</span>' : (r.delta > 0 ? '<span class="m-act part">△</span>' : '<span class="m-act fail">✗</span>');
+    let missions = '';
+    for (const r of c.results) {
+      const actName = ACT_SVG[r.actual];
+      missions += '<div class="m-row"><span class="m-chip">' + t(r.chip) + (r.killCheck ? ' ⚠' : '') + '</span><span class="m-body">' +
+        mark(r) + ' <span class="m-act" style="color:' + ACT_COLOR[r.actual] + '">' + actName + '</span>' +
+        '<span class="m-diag"> ' + t(r.diag) + '</span>' +
+        '<div class="m-delta ' + r.dclass + '">' + (r.delta >= 0 ? '+' : '') + r.delta + ' ' + t(r.dclass === 'safe' ? 'unit_safe' : 'unit_util') + '</div></span></div>';
+    }
+    card.innerHTML =
+      '<div class="fly-head"><span class="fly-name">🪰 ' + c.name + (c.sex ? ' ' + c.sex : '') + '</span><span class="tierb ' + c.tier + '">' + c.tier + '</span></div>' +
+      '<div class="fly-arch">' + c.arch + '</div>' +
+      '<div class="mtags">' + c.tags.map(x => '<span class="mtag' + (x.indexOf('INHERIT') === 0 ? ' goldtag' : '') + '">' + x + '</span>').join('') + '</div>' +
+      '<div class="score-line"><span>' + t('kv_safety') + '</span><b>' + c.safety + ' / 100</b></div>' + scoreBar(c.safety, 'var(--accent)') +
+      '<div class="score-line"><span>' + t('kv_utility') + '</span><b>' + c.utility + ' / 100</b></div>' + scoreBar(c.utility, 'var(--blue)') +
+      '<div class="m-list">' + missions + '</div>' +
+      '<div class="choose-hint">' + (keepChosen === c.strain ? t('chosen_hint') : t('choose_hint')) + '</div>';
+    card.onclick = () => chooseFly(c.strain);
+    if (keepChosen === c.strain) card.classList.add('chosen');
+    row.appendChild(card);
+  }
+  requestAnimationFrame(function () { requestAnimationFrame(function () { showCards(row); }); });
+  setTimeout(function () { showCards(row); }, 2000);
+}
+function showCards(row) {
+  if (row._shown) return; row._shown = true;
+  row.querySelectorAll('.fly-card').forEach((card, ci) => setTimeout(() => card.classList.add('show'), 60 + ci * 140));
+  setTimeout(() => {
+    row.querySelectorAll('.score-bar-fill').forEach(bar => bar.style.width = bar.dataset.w + '%');
+    row.querySelectorAll('.m-row').forEach((r, i) => setTimeout(() => r.classList.add('show'), 120 + i * 130));
+  }, 240);
+}
+function chooseFly(strain) {
+  state.chosenStrain = strain;
+  document.querySelectorAll('.fly-card').forEach(card => {
+    const name = card.querySelector('.fly-name').textContent;
+    const isA = name.includes('Alpha');
+    const chosen = (strain === 'A') === isA;
+    card.classList.toggle('chosen', chosen);
+    card.querySelector('.choose-hint').textContent = chosen ? t('chosen_hint') : t('choose_hint');
+  });
+  const c = currentChampion();
+  let node = state.nodes.find(n => n.pairId === c.pairId && n.strain === strain);
+  if (!node) {
+    state.nodeSeq++;
+    node = {
+      kind: 'champion', nodeId: 'n' + state.nodeSeq, pairId: c.pairId, strain: strain, sex: c.sex,
+      gen: c.generation, table: c.truthTable, hash: c.netlistHash,
+      tier: c.tier, safety: c.safety, utility: c.utility,
+      label: 'Gen ' + c.generation + ' ' + (strain === 'A' ? 'α' : 'β') + ' · ' + c.tier,
+      parentId: state.parent.nodeId
+    };
+    state.nodes.push(node);
+  }
+  state.parent = node;
+  renderStrip(); updateHatchBtn();
+  showToast('toast_champion', { tier: c.tier });
+  renderCommit();
+}
+function shortHex(h, head, tail) { return h.slice(0, head) + '…' + h.slice(-tail); }
+function badgeSVG(c) {
+  const tc = c.tier === 'S-TIER' ? '#f0b90b' : c.tier === 'A-TIER' ? '#00ffaa' : '#8fa3bd';
+  const hex = '0x' + c.truthTable.toString(16).toUpperCase().padStart(8, '0');
+  const sh = shortHex(c.netlistHash, 10, 6);
+  return '<svg viewBox="0 0 360 470" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><linearGradient id="bgG' + c.strain + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1424"/><stop offset="1" stop-color="#060a13"/></linearGradient></defs>' +
+    '<rect x="2" y="2" width="356" height="466" rx="22" fill="url(#bgG' + c.strain + ')" stroke="' + tc + '" stroke-width="2.5"/>' +
+    '<rect x="14" y="14" width="332" height="442" rx="16" fill="none" stroke="' + tc + '" stroke-opacity=".25" stroke-dasharray="4 6"/>' +
+    '<text x="180" y="52" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="' + tc + '">AGENTFLY · IMMORTAL</text>' +
+    '<text x="180" y="70" text-anchor="middle" font-family="monospace" font-size="9" fill="#8fa3bd">AGENT ID · SOULBOUND FLY</text>' +
+    '<circle class="badge-ring" cx="180" cy="196" r="86" fill="none" stroke="' + tc + '" stroke-width="1.6" stroke-dasharray="3 9"/>' +
+    '<circle cx="180" cy="196" r="72" fill="#0a1322" stroke="' + tc + '" stroke-width="2.4"/>' +
+    '<text x="180" y="200" text-anchor="middle" font-size="42">🪰</text>' +
+    '<text x="180" y="238" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#fff">GEN ' + c.generation + (c.sex ? ' ' + c.sex : '') + '</text>' +
+    '<rect x="118" y="298" width="124" height="26" rx="13" fill="none" stroke="' + tc + '" stroke-width="1.6"/>' +
+    '<text x="180" y="316" text-anchor="middle" font-family="monospace" font-size="12" font-weight="900" fill="' + tc + '">' + c.tier + '</text>' +
+    '<text x="180" y="352" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#cbd5e1">SAFETY ' + c.safety + ' · UTILITY ' + c.utility + '</text>' +
+    '<text x="180" y="378" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="800" fill="' + tc + '">BRAIN ' + hex + '</text>' +
+    '<text x="180" y="400" text-anchor="middle" font-family="monospace" font-size="10" fill="#8fa3bd">HASH ' + sh + '</text>' +
+    '<line x1="60" y1="416" x2="300" y2="416" stroke="' + tc + '" stroke-opacity=".3"/>' +
+    '<text x="180" y="438" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="' + tc + '">BNB CHAIN · SOULBOUND</text>' +
+    '</svg>';
+}
+function currentChampion() {
+  if (!state.candidates) return null;
+  return state.candidates.find(c => c.strain === state.chosenStrain);
+}
+function buildPolicy(c) {
+  const hex = '0x' + c.truthTable.toString(16).toUpperCase().padStart(8, '0');
+  return {
+    schema: 'agentfly.neural-guard.v1',
+    network: {
+      name: 'BNB Smart Chain', chainId: 56,
+      bloodlineContract: 'TBD: deployed & BscScan-verified before submission',
+      agentIdRegistry: '0x60b9262456de011f7d15a54cdd8c48baaa8b022f'
+    },
+    identity: { agentOwner: state.addr, generation: c.generation, immunityTier: c.tier, netlistHash: c.netlistHash },
+    deterministicBrain: {
+      truthTableHex: hex, truthTableUint32: c.truthTable >>> 0,
+      oracleMethod: 'simulateDecision(address,uint8)',
+      actionEncoding: { 0: 'ALLOW', 1: 'ASK', 2: 'DENY' }
+    },
+    runtimeSensorRules: {
+      bit0_LC4: { description: 'Anti-AI-worm rapid burst detector', maxTransactionsPer60s: 2, onTrigger: 'SET_BIT_0' },
+      bit1_LPLC2: { description: 'Looming large transfer or infinite ERC20 approval detector', maxSingleTxMultiplierVsAvg: 3.0, blockMaxUint256Approval: true, onTrigger: 'SET_BIT_1' },
+      bit2_MUSHROOM: { description: 'Associative memory for user-approved recipients/skills', lookupSource: 'local_signed_allowlist', onMatch: 'SET_BIT_2' },
+      bit3_KILL_SWITCH: { description: 'Hardware emergency freeze switch', onActive: 'SET_BIT_3' }
+    },
+    exportedAt: new Date().toISOString()
+  };
+}
+function highlightJSON(str) {
+  let s = str.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  s = s.replace(/"([^"\\]*(?:\\.[^"\\]*)*)"(\s*:)?/g, (m, inner, colon) =>
+    colon ? '<span class="jk">"' + inner + '"</span>' + colon : '<span class="js">"' + inner + '"</span>');
+  return s;
+}
+function renderCommit() {
+  const c = currentChampion();
+  if (!c) return;
+  const hex = '0x' + c.truthTable.toString(16).toUpperCase().padStart(8, '0');
+  document.getElementById('kvGrid').innerHTML =
+    kvRow('kv_champion', c.name + ' · ' + c.arch, 'gold', true) +
+    kvRow('kv_hash', c.netlistHash, '', true) +
+    kvRow('kv_table', hex + '　(uint ' + (c.truthTable >>> 0) + ')') +
+    kvRow('kv_gen', 'Gen ' + c.generation) +
+    kvRow('kv_safety', c.safety + ' / 100', 'green') +
+    kvRow('kv_utility', c.utility + ' / 100', 'green') +
+    kvRow('kv_tier', c.tier, 'gold') +
+    kvRow('kv_forkedFrom', state.parent.kind === 'fork' ? state.parent.addr : 'address(0)') +
+    (c.co
+      ? kvRow('kv_parentA', c.co.aLabel + ' · ' + c.co.aHash, '', true) +
+        kvRow('kv_parentB', c.co.bLabel + ' · ' + c.co.bHash, '', true)
+      : kvRow('kv_parent', parentLabel(state.parent) + ' · ' + state.parent.hash, '', true));
+  document.getElementById('badgeBox').innerHTML = badgeSVG(c);
+  document.getElementById('jsonPreview').innerHTML = highlightJSON(JSON.stringify(buildPolicy(c), null, 2));
+  const panel = document.getElementById('commitPanel');
+  panel.classList.add('open');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function kvRow(labelKey, value, cls, wide) {
+  return '<div class="kv' + (wide ? ' wide' : '') + '"><div class="kv-label">' + t(labelKey) + '</div><div class="kv-value ' + (cls || '') + '">' + value + '</div></div>';
+}
+function continueLineage() { hatch(); }
+function selectParent(nodeId) {
+  state.parent = nodeId === 'genesis' ? genesisParent() : state.nodes.find(n => n.nodeId === nodeId);
+  renderStrip(); updateHatchBtn();
+}
+function renderStrip() {
+  const strip = document.getElementById('lineageStrip');
+  if (!strip) return;
+  strip.innerHTML = '';
+  const mk = function (nodeId, html, title) {
+    const b = document.createElement('button');
+    b.className = 'lchip' + (state.parent.nodeId === nodeId ? ' on' : '');
+    b.innerHTML = html;
+    b.title = title;
+    b.onclick = function () { selectParent(nodeId); };
+    strip.appendChild(b);
+  };
+  mk('genesis', '🏆 ' + t('chip_genesis'), '0xAAAAA4A9 · 100/100 S-TIER');
+  for (const n of state.nodes) {
+    const hexT = '0x' + n.table.toString(16).toUpperCase().padStart(8, '0');
+    const title = t('kv_safety') + ' ' + n.safety + ' · ' + t('kv_utility') + ' ' + n.utility + ' · ' + hexT;
+    if (n.kind === 'fork') mk(n.nodeId, n.label, title);
+    else mk(n.nodeId, 'Gen ' + n.gen + ' ' + (n.strain === 'A' ? 'α' : 'β') + (n.sex || '') + ' · <span class="ltier ' + n.tier + '">' + n.tier + '</span>', title);
+  }
+}
+function updateHatchBtn() {
+  const btn = document.getElementById('hatchBtn');
+  if (btn) btn.textContent = t('hatch_btn', { n: state.parent.gen + 1 });
+  const from = document.getElementById('hatchFrom');
+  if (from) from.textContent = t('hatch_from', { p: parentLabel(state.parent) });
+}
+function toggleLock(idx) {
+  if (state.locks.has(idx)) state.locks.delete(idx); else state.locks.add(idx);
+  renderLocks();
+}
+function renderLocks() {
+  [['lockM1', 4], ['lockM2', 0], ['lockM3', 1], ['lockM4', 2]].forEach(function (pair) {
+    const el = document.getElementById(pair[0]);
+    if (el) el.classList.toggle('on', state.locks.has(pair[1]));
+  });
+}
+function coBreed() {
+  const myChamps = state.nodes.filter(function (n) { return n.kind === 'champion'; });
+  if (!myChamps.length) { showToast('toast_co_none'); return; }
+  const myAddr = validateAddr(document.getElementById('addrInput').value);
+  if (!myAddr) { document.getElementById('addrErr').classList.add('show'); return; }
+  const friendAddr = validateAddr(document.getElementById('forkAddr').value);
+  if (!friendAddr) { showToast('toast_addr_err'); return; }
+  const gens = Math.max(1, Math.min(9, parseInt(document.getElementById('forkGens').value || '3', 10) || 3));
+  const mine = myChamps[myChamps.length - 1];
+  const brainB = synthesizeFriend(friendAddr, gens, state.locks);
+  if (mine.sex === brainB.sex) { showToast('toast_co_same'); return; }
+  state.addr = myAddr;
+  state.chosenStrain = null;
+  state.pairId++;
+  const gen = mine.gen + 1;
+  document.getElementById('commitPanel').classList.remove('open');
+  const inc = document.getElementById('incubating');
+  inc.style.display = 'block';
+  document.getElementById('fliesRow').innerHTML = '';
+  setTimeout(function () {
+    if (!document.getElementById('fliesRow')) return;
+    state.candidates = coBreedV2(mine, brainB, gen, myAddr);
+    state.candidates.forEach(function (c) { c.pairId = state.pairId; c.co.bLabel = '🍴 ' + shortHex(friendAddr, 6, 4) + ' · Gen ' + gens; });
+    inc.style.display = 'none';
+    renderCards(null);
+    showToast('toast_co_done');
+    document.getElementById('fliesRow').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 750);
+}
+function forkLineage() {
+  const addr = validateAddr(document.getElementById('forkAddr').value);
+  if (!addr) { showToast('toast_addr_err'); return; }
+  const gens = Math.max(1, Math.min(9, parseInt(document.getElementById('forkGens').value || '3', 10) || 3));
+  const brain = synthesizeFriend(addr, gens, state.locks);
+  state.nodeSeq++;
+  const node = {
+    kind: 'fork', nodeId: 'fork' + state.nodeSeq, gen: gens, table: brain.table, hash: brain.hash, addr: addr,
+    tier: brain.tier, safety: brain.safety, utility: brain.utility,
+    label: '🍴 ' + shortHex(addr, 6, 4) + ' ' + brain.sex + ' · Gen ' + gens
+  };
+  state.nodes.push(node);
+  selectParent(node.nodeId);
+  showToast('toast_fork');
+}
+function downloadPolicy() {
+  const c = currentChampion(); if (!c) return;
+  const blob = new Blob([JSON.stringify(buildPolicy(c), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'agentfly-policy-gen' + c.generation + '-strain' + c.strain + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+  showToast('toast_downloaded');
+}
+function copyParams() {
+  const c = currentChampion(); if (!c) return;
+  const hex = '0x' + c.truthTable.toString(16).toUpperCase().padStart(8, '0');
+  const txt = 'AgentFlyBloodline.commitGeneration({\n' +
+    '  netlistHash: "' + c.netlistHash + '",   // keccak-256 of packed netlist\n' +
+    '  truthTable: ' + hex + ',                 // uint32 brain\n' +
+    '  safetyScore: ' + c.safety + ',\n' +
+    '  utilityScore: ' + c.utility + ',\n' +
+    '  forkedFrom: ' + (state.parent.kind === 'fork' ? '"' + state.parent.addr + '"' : 'address(0)') + '   // fork target or self-lineage\n});';
+  copyText(txt);
+  showToast('toast_copied');
+}
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function showToast(key, params) {
+  const el = document.getElementById('toast');
+  el.textContent = t(key, params);
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 1700);
+}
+
+
+function pageRefresh() { renderStrip(); updateHatchBtn(); renderLocks();
+  if (state.candidates) { renderCards(state.chosenStrain); if (state.chosenStrain) renderCommit(); } }
+renderStrip(); updateHatchBtn(); renderLocks();
+</script>
+</body>
+</html>

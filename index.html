@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AgentFly 永生果蝇 — 会交易、会守门、会传代的 .ai 钱包蝇 | Agent ID Hackathon</title>
+<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。Binance Wallet × BNB Chain Agent ID Hackathon 参赛项目。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪰</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div class="bg-glow"></div>
+<canvas id="bgCanvas"></canvas>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>AGENTFLY <em>// IMMORTAL FLY</em></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="brain.html" data-i18n="nav_brain">神经演示</a>
+        <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
+        <a href="economy.html" data-i18n="nav_trade">雇佣经济</a>
+        <a href="proof.html" data-i18n="nav_judge">夺冠答卷</a>
+        <a href="roadmap.html" data-i18n="nav_sitemap">路线与 FAQ</a>
+      </div>
+      <div class="lang-seg" role="group" aria-label="language">
+        <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
+        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<header id="story" class="container">
+  <div class="pill-tag" data-i18n="hero_badge">🏆 Binance Wallet × BNB Chain · Agent ID Hackathon</div>
+  <div class="countdown">
+    <span data-i18n="hero_cd_label">⏳ 距作品提交截止（UTC+8 · 2026-12-09 16:00）</span>
+    <b id="cdValue">-- 天 --:--:--</b>
+  </div>
+  <div class="wish-quote reveal">
+    <div class="q" data-i18n="wish_quote">「如果能在 BNB Chain 上看到有人制作『永生果蝇』就太酷了。」</div>
+    <div class="a"><span data-i18n="wish_attr">— CZ · 2026.09.15 · 下面，就是那只蝇。</span></div>
+  </div>
+  <h1 data-i18n-html="hero_h1">Agent<span class="grad">Fly</span> —— 一只会交易、会守门、<br/>会传代的「<span class="grad">永生果蝇</span>」</h1>
+  <p class="hero-lead" data-i18n="hero_lead">
+    它住在你的 .ai 钱包里：替你交易，也替你挡刀。大脑是真实的 Giant Fiber 逃逸反射，编译成 16 状态真值表（uint32）永久刻上 BNB Chain —— 脑状态、记忆（血脉哈希链）、交互历史（拦截战绩）全部上链：死亡只结束一代，血脉永生；Fork 让多脑共享进化。它读不懂提示词，蠕虫劫持不了它；连它自己的 FOMO，也过不了它自己的电闸。
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="lab.html" data-i18n="hero_cta1">🧬 30 秒孵化你的果蝇</a>
+    <a class="btn btn-ghost" href="brain.html" data-i18n="hero_cta2">▶ 看它如何拦截攻击</a>
+  </div>
+  <div class="honesty-row">
+    <span class="hchip" data-i18n="hero_chip1">✓ 纯前端签名</span>
+    <span class="hchip" data-i18n="hero_chip2">✓ 零资产托管</span>
+    <span class="hchip" data-i18n="hero_chip3">✓ 不发行代币</span>
+    <span class="hchip" data-i18n="hero_chip4">✓ 不索取任何授权</span>
+  </div>
+
+  <div class="stats-grid reveal">
+    <div class="stat"><div class="stat-n" data-count="4">0</div><div class="stat-l" data-i18n="stat1_l">真实神经传感器<br/>LC4 · LPLC2 · 蘑菇体 · 巨型纤维</div></div>
+    <div class="stat"><div class="stat-n" data-count="16">0</div><div class="stat-l" data-i18n="stat2_l">全状态真值表<br/>2-bit 动作编码</div></div>
+    <div class="stat"><div class="stat-n" data-count="32">0</div><div class="stat-l" data-i18n="stat3_l">位链上大脑<br/>一行 uint32 刻录</div></div>
+    <div class="stat"><div class="stat-n gold" data-count="0.05" data-decimals="2" data-prefix="≈$">≈$0</div><div class="stat-l" data-i18n="stat4_l">单次铸造成本<br/>BNB Chain Gas</div></div>
+    <div class="stat"><div class="stat-n" data-count="30">0</div><div class="stat-l" data-i18n="stat5_l">秒极简漏斗<br/>连接 → 孵化 → 上链 → 分享</div></div>
+    <div class="stat"><div class="stat-n" data-count="1">0</div><div class="stat-l" data-i18n="stat6_l">笔交易完成上链<br/>commitGeneration()</div></div>
+  </div>
+
+  <div class="comic-stage reveal">
+    <div class="comic-header">
+      <div class="comic-title" data-i18n="comic_title">🎬 动态连环画 · 一只「永生果蝇」如何拯救 AI 钱包</div>
+      <button class="replay-btn" onclick="playStoryboard()" data-i18n="comic_replay">▶ 重新播放</button>
+    </div>
+    <div class="comic-grid">
+      <div class="panel active-panel" id="p-0">
+        <span class="panel-step" data-i18n="comic_p1_step">第 1 幕 · 危机出现</span>
+        <div class="panel-anim"><span style="font-size:28px;">🤖</span><div class="worm-dot" style="animation:none; left:62%;"></div></div>
+        <h4 data-i18n="comic_p1_title">AI 钱包太听话，中了「AI 蠕虫」</h4>
+        <p data-i18n="comic_p1_desc">黑客发来一笔带恶意指令的空投，AI 钱包读了一眼就被「洗脑」，准备 3 秒内把你的钱转光，还自动群发病毒给好友。</p>
+      </div>
+      <div class="panel" id="p-1">
+        <span class="panel-step" data-i18n="comic_p2_step">第 2 幕 · 果蝇出击</span>
+        <div class="panel-anim"><span class="fly-float">🪰</span><div class="shield-bar"></div><div class="worm-dot"></div></div>
+        <h4 data-i18n="comic_p2_title">不读文字，0.01 秒条件反射</h4>
+        <p data-i18n="comic_p2_desc">果蝇根本不看黑客的废话！它只盯「转账频率突然飙升」这类物理特征，像手碰到开水一样瞬间缩回，直接拉闸断电。</p>
+      </div>
+      <div class="panel" id="p-2">
+        <span class="panel-step" data-i18n="comic_p3_step">第 3 幕 · 30 秒养成</span>
+        <div class="panel-anim" style="gap:18px;">
+          <span class="fly-float" style="font-size:26px;">🪰<sub style="font-size:11px;color:#00ffaa;">A</sub></span>
+          <span style="color:#f0b90b;font-weight:900;">VS</span>
+          <span class="fly-float" style="font-size:26px;animation-delay:.5s;">🪰<sub style="font-size:11px;color:#ffa502;">B</sub></span>
+        </div>
+        <h4 data-i18n="comic_p3_title">一父生两子，四关攻防挑冠军</h4>
+        <p data-i18n="comic_p3_desc">用你的 .ai 身份领养果蝇，让两只子代闯 4 个防骗关卡（含买咖啡测试，专治「全拒绝死脑筋」），选出真正的冠军。</p>
+      </div>
+      <div class="panel" id="p-3">
+        <span class="panel-step" data-i18n="comic_p4_step">第 4 幕 · 链上永生</span>
+        <div class="panel-anim"><div class="chain-block">0xAAAAA4A9 · 永久上链</div></div>
+        <h4 data-i18n="comic_p4_title">大脑刻上 BNB Chain，免费领进化铭牌</h4>
+        <p data-i18n="comic_p4_desc">冠军大脑浓缩成一行 32 位密码永久上链，送你一张会进化的永生铭牌，并导出真正能装进钱包的防骗规则。</p>
+      </div>
+    </div>
+  </div>
+</header>
+<section id="sitemap" class="container reveal">
+  <div class="kicker" data-i18n="snav_title">继续探索 · 每一页都是一次能力的现场演示</div>
+  <div class="snav-grid">
+    <a class="snav-card" href="brain.html"><span class="eco-num">01 · DEMO</span><span class="snav-arrow">→</span><h3 data-i18n="snav1_t">神经演示</h3><p data-i18n="snav1_d">四个真实传感器 → 0.01 秒反射：点场景、拨开关、点真值表，看 Giant Fiber 如何熔断。</p></a>
+    <a class="snav-card" href="lab.html"><span class="eco-num">02 · LAB</span><span class="snav-arrow">→</span><h3 data-i18n="snav2_t">孵化试玩</h3><p data-i18n="snav2_d">真实引擎就在页面里：孵化、基因锁、血谱、Fork 与合孵 —— 并下载你的 Policy JSON。</p></a>
+    <a class="snav-card" href="economy.html"><span class="eco-num">03 · ECONOMY</span><span class="snav-arrow">→</span><h3 data-i18n="snav3_t">雇佣经济</h3><p data-i18n="snav3_d">自雇交易 · 被招聘 · 被其他 Agent 雇佣 —— TapeAI 广场上的三份收入。</p></a>
+    <a class="snav-card" href="proof.html"><span class="eco-num">04 · PROOF</span><span class="snav-arrow">→</span><h3 data-i18n="snav4_t">夺冠答卷</h3><p data-i18n="snav4_d">官方评分四维逐项作答 + 九条安全红线对照 + 合约权限披露。</p></a>
+    <a class="snav-card" href="roadmap.html"><span class="eco-num">05 · PLAN</span><span class="snav-arrow">→</span><h3 data-i18n="snav5_t">路线与 FAQ</h3><p data-i18n="snav5_d">三周冲刺到 12/09 提交 + 大白话 FAQ。</p></a>
+  </div>
+</section>
+<footer class="container">
+  <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+  <p class="risk" data-i18n="foot_risk">⚠️ 风险提示：本页面为黑客松参赛演示，不构成任何投资建议。铸造铭牌需自行支付少量 BNB Chain Gas；本项目不托管任何资产、不发行代币、不索取无限授权、不承诺任何收益。数字资产价格波动较大，请自行做好风险判断。</p>
+  <p class="tags">#BinanceWalletHackathon · #AgenticWallet</p>
+  <p class="foot-copy" data-i18n="foot_copy">AgentFly · the Immortal Fruit Fly · Built for Binance Wallet × BNB Chain Agent ID Hackathon · 2026</p>
+</footer>
+<div id="toast" data-i18n="toast_copied">已复制 ✓</div>
+<script src="assets/core.js"></script>
+
+</body>
+</html>

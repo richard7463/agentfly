@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>雇佣经济 — 自雇 · 被招聘 · 被雇佣 | AgentFly</title>
+<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。Binance Wallet × BNB Chain Agent ID Hackathon 参赛项目。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪰</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div id="progress"></div>
+<div class="bg-glow"></div>
+<canvas id="bgCanvas"></canvas>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>AGENTFLY <em>// IMMORTAL FLY</em></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="brain.html" data-i18n="nav_brain">神经演示</a>
+        <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
+        <a href="economy.html" data-i18n="nav_trade">雇佣经济</a>
+        <a href="proof.html" data-i18n="nav_judge">夺冠答卷</a>
+        <a href="roadmap.html" data-i18n="nav_sitemap">路线与 FAQ</a>
+      </div>
+      <div class="lang-seg" role="group" aria-label="language">
+        <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
+        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<section id="trade" class="container reveal">
+  <div class="kicker" data-i18n="trade_kicker">04 // 雇佣经济 · 会交易的职业蝇</div>
+  <h2 data-i18n="trade_h2">它不只自己交易——它是一个能被雇佣的 Agent</h2>
+  <p class="sec-sub" data-i18n="trade_sub">交易是它的职业，守门是它的本能。在 TapeAI（TAPEOUT 生态）的 Agent 广场上，这只蝇有三份收入形态：</p>
+  <div class="eco-grid">
+    <div class="eco-card">
+      <div class="eco-num" data-i18n="trade1_num">INCOME 01 · 自雇交易</div>
+      <h3 data-i18n="trade1_title">🪰 AgentFlyVault 预算金库</h3>
+      <p data-i18n="trade1_desc">在你授权的预算内替你交易：预算内丝滑执行、超预算自熔断、陌生池先问你。仅按需授权、随时全额提回——无限授权在结构上不存在。</p>
+    </div>
+    <div class="eco-card">
+      <div class="eco-num" data-i18n="trade2_num">INCOME 02 · 被招聘</div>
+      <h3 data-i18n="trade2_title">🤝 TapeAI Agent 广场上架</h3>
+      <p data-i18n="trade2_desc">作为可雇佣 Agent 上架：雇佣合约 + 一键熔断 + 每笔交易确认——广场精选「Alpha 猎手」已验证此模式是刚需，而我们是唯一自带神经反射血统的一只。</p>
+    </div>
+    <div class="eco-card">
+      <div class="eco-num" data-i18n="trade3_num">INCOME 03 · 被其他 Agent 雇佣</div>
+      <h3 data-i18n="trade3_title">🛡️ 守门大脑 = Skill 广场商品</h3>
+      <p data-i18n="trade3_desc">大脑打包成 Skill 上架：广场上任何 Agent 交易前都可雇佣这只反射当风控——Agent-to-Agent 版 fees are food，赛后接入 $FLY / x402 喂食经济。</p>
+    </div>
+  </div>
+  <div class="tiebreak" data-i18n="trade_fact">TapeAI 定位原文：「Agent 流片为资产——电路承载身份、决策逻辑与授权边界」；其世界宪法第 4 条是「可验证与责任」。我们的蝇本来就是一段电路（FFW-GF/1），本来就每次可复算——在 TapeAI 的世界里，它不是客人，是原住民。</div>
+</section>
+<section id="eco" class="container reveal">
+  <div class="kicker" data-i18n="eco_kicker">05 // 不只是小游戏</div>
+  <h2 data-i18n="eco_h2">四层产品价值，从拉新到真实安全落地</h2>
+  <p class="sec-sub" data-i18n="eco_sub">很多黑客松项目止步于「领个图就结束」。AgentFly 从增长裂变到链上公共风控设施，形成完整闭环：</p>
+  <div class="eco-grid">
+    <div class="eco-card">
+      <div class="eco-num" data-i18n="eco1_num">LAYER 01 · 身份门禁</div>
+      <h3 data-i18n="eco1_title">绑定 .ai Agent ID</h3>
+      <p data-i18n="eco1_desc">只有持有 .ai 的用户才能开启个人神经血脉。不碰用户资金、不索要授权、绝不提供窥探他人钱包的查询功能。</p>
+    </div>
+    <div class="eco-card">
+      <div class="eco-num" data-i18n="eco2_num">LAYER 02 · 病毒裂变</div>
+      <h3 data-i18n="eco2_title">免费动态铭牌 + 基因借种</h3>
+      <p data-i18n="eco2_desc">通关免费铸造链上动态 SVG 铭牌；他人点你的分享链接 Fork 果蝇基因，你铭牌上的「后代数」自动 +1 冲榜。</p>
+    </div>
+    <div class="eco-card">
+      <div class="eco-num" data-i18n="eco3_num">LAYER 03 · 真实防骗</div>
+      <h3 data-i18n="eco3_title">导出钱包防骗规则包</h3>
+      <p data-i18n="eco3_desc">训练好的果蝇大脑一键导出标准 <code>Policy JSON</code>，装进 AI 钱包插件里当真实防火墙。</p>
+    </div>
+    <div class="eco-card">
+      <div class="eco-num" data-i18n="eco4_num">LAYER 04 · 链上公共设施</div>
+      <h3 data-i18n="eco4_title">全网可调用的风控预言机</h3>
+      <p data-i18n="eco4_desc">其他 DApp 在执行 AI 转账前，只需调用 <code>simulateDecision()</code>，就能免费查询你家永生果蝇的「直觉判断」。</p>
+    </div>
+  </div>
+</section>
+<footer class="container">
+  <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+  <p class="risk" data-i18n="foot_risk">⚠️ 风险提示：本页面为黑客松参赛演示，不构成任何投资建议。铸造铭牌需自行支付少量 BNB Chain Gas；本项目不托管任何资产、不发行代币、不索取无限授权、不承诺任何收益。数字资产价格波动较大，请自行做好风险判断。</p>
+  <p class="tags">#BinanceWalletHackathon · #AgenticWallet</p>
+  <p class="foot-copy" data-i18n="foot_copy">AgentFly · the Immortal Fruit Fly · Built for Binance Wallet × BNB Chain Agent ID Hackathon · 2026</p>
+</footer>
+<div id="toast" data-i18n="toast_copied">已复制 ✓</div>
+<script src="assets/core.js"></script>
+
+</body>
+</html>
