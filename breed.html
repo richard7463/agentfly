@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>血脉 · 开窝三选一 — AgentFly</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23020304'/><g stroke='%234BFF9A' stroke-width='2' stroke-linecap='round' fill='none'><path d='M16 15 L16 28 M16 15 L8 7 M16 15 L24 7 M16 15 L6 15 M16 15 L26 15'/></g><circle cx='16' cy='15' r='4' fill='%234BFF9A'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300;400;500;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+.cand-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:14px 0}
+.cand{border:1px solid rgba(75,255,154,.25);border-radius:14px;padding:14px;background:rgba(75,255,154,.04)}
+.cand-k{font-size:11px;letter-spacing:.08em;color:#4BFF9A;text-transform:uppercase}
+.cand-n{font-weight:600;margin:6px 0 2px}
+.cand-b{font-family:"Geist Mono",monospace;font-size:13px;color:#9aa4a0}
+.cand-s{font-size:12px;color:#7f8b87;margin:4px 0 10px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">AgentFly</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="arena.html">每日擂台</a>
+        <a href="breed.html" style="color:#4BFF9A">血脉</a>
+        <a href="lab.html">孵化试玩</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container ph-inner" style="padding:64px 0 24px">
+    <div class="kicker">血脉 · 开窝 · 三选一</div>
+    <h1 style="font-size:38px;line-height:1.15;margin:10px 0">下一代，从这一窝里挑</h1>
+    <p class="ph-sub" style="max-width:720px;color:#9aa4a0">
+      报名参赛后，你的果蝇会开出一窝 3 只候选。种子来自报名截止后的区块哈希，谁都无法预知。
+      挑一只，它就成为下一代——大脑继承自亲代，随机变异几格。
+    </p>
+  </div>
+</header>
+
+<section class="container page-sec" style="padding-bottom:80px">
+  <div class="ar-card">
+    <div class="ar-card-h"><h3>我的果蝇</h3><code id="brDay">—</code></div>
+    <div class="ar-score">
+      <div><span>代数</span><b id="brGen">—</b></div>
+      <div><span>当前大脑</span><b id="brBrain">—</b></div>
+      <div><span>突变</span><b id="brTraits">—</b></div>
+      <div><span>区块</span><b id="brBlock">—</b></div>
+    </div>
+    <div class="btn-row" id="brAction"></div>
+    <p class="ar-note" id="brMsg"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-bar"><p class="foot-copy">AgentFly · 住在 .ai 钱包里的逃逸反射 · BNB Chain</p></div>
+</footer>
+
+<script src="assets/core.js"></script>
+<script src="assets/brood.js"></script>
+<script src="assets/web3.js?v=v90"></script>
+<script src="assets/breed-page.js?v=v59"></script>
+<script>afChain=AF_CHAINS.mainnet;</script>
+</body>
+</html>

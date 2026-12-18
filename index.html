@@ -3,122 +3,266 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AgentFly 永生果蝇 — 会交易、会守门、会传代的 .ai 钱包蝇 | Agent ID Hackathon</title>
-<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。Binance Wallet × BNB Chain Agent ID Hackathon 参赛项目。" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪰</text></svg>" />
-<link rel="stylesheet" href="assets/style.css" />
+<meta name="theme-color" content="#020304" />
+<title>AgentFly — 养一只永生的果蝇</title>
+<meta name="description" content="AgentFly 是一个链上养成游戏：每天喂你的果蝇一次，1 小时后开出一窝带真实突变的小果蝇，集齐图鉴；它每天和别人比谁拦诈骗拦得准，前 10 名分奖池。两天不喂会饿死。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23020304'/><g stroke='%234BFF9A' stroke-width='2' stroke-linecap='round' fill='none'><path d='M16 15 L16 28 M16 15 L8 7 M16 15 L24 7 M16 15 L6 15 M16 15 L26 15'/></g><circle cx='16' cy='15' r='4' fill='%234BFF9A'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
+<link rel="stylesheet" href="assets/style.css?v=v92" />
+<link rel="stylesheet" href="assets/lobby.css?v=v92" />
 </head>
-<body>
+<body class="lobby-page">
 <div id="progress"></div>
-<div class="bg-glow"></div>
-<canvas id="bgCanvas"></canvas>
 <nav>
   <div class="container nav-inner">
-    <a class="brand" href="index.html"><span class="brand-dot"></span>AGENTFLY <em>// IMMORTAL FLY</em></a>
+    <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64" style="color:#4BFF9A;filter:drop-shadow(0 0 6px rgba(75,255,154,.7))"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></svg></span>AgentFly</a>
     <div class="nav-right">
       <div class="nav-links">
-        <a href="brain.html" data-i18n="nav_brain">神经演示</a>
-        <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
-        <a href="economy.html" data-i18n="nav_trade">雇佣经济</a>
-        <a href="proof.html" data-i18n="nav_judge">夺冠答卷</a>
-        <a href="roadmap.html" data-i18n="nav_sitemap">路线与 FAQ</a>
+        <a href="index.html" data-i18n="nav_lobby" class="active">大厅</a>
+        <a href="vial.html" data-i18n="nav_vial">果蝇瓶</a>
+        <a href="arena.html" data-i18n="nav_arena">每日擂台</a>
+        <a href="economy.html" data-i18n="nav_trade">经济</a>
+        <div class="nav-dd"><button class="nav-dd-b" type="button" data-i18n="nav_story">原理</button><div class="nav-dd-m"><a href="story.html" data-i18n="nav_s1">大脑怎么工作</a><a href="brain.html" data-i18n="nav_s2">神经演示</a><a href="lab.html" data-i18n="nav_s3">繁育怎么算</a></div></div>
       </div>
+      <button class="nav-pill" type="button" data-open="mRules" data-i18n="nav_rules">玩法</button>
+      <a class="nav-x" href="https://x.com/agentfly_id" target="_blank" rel="noopener" aria-label="X (Twitter)">𝕏</a>
+      <button class="nav-pill" id="navWalletBtn" type="button" onclick="afNavWallet()">连接钱包</button>
       <div class="lang-seg" role="group" aria-label="language">
-        <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
-        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="langZh" onclick="setLang('zh')">中</button>
+        <button class="lang-btn on" id="langEn" onclick="setLang('en')">EN</button>
       </div>
+      <button class="nav-cta" type="button" data-open="mAI" data-i18n="nav_ai">用 AI 玩</button>
+      <button class="nav-toggle" aria-label="menu" onclick="this.closest('nav').classList.toggle('open')"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
     </div>
   </div>
 </nav>
-<header id="story" class="container">
-  <div class="pill-tag" data-i18n="hero_badge">🏆 Binance Wallet × BNB Chain · Agent ID Hackathon</div>
-  <div class="countdown">
-    <span data-i18n="hero_cd_label">⏳ 距作品提交截止（UTC+8 · 2026-12-09 16:00）</span>
-    <b id="cdValue">-- 天 --:--:--</b>
-  </div>
-  <div class="wish-quote reveal">
-    <div class="q" data-i18n="wish_quote">「如果能在 BNB Chain 上看到有人制作『永生果蝇』就太酷了。」</div>
-    <div class="a"><span data-i18n="wish_attr">— CZ · 2026.09.15 · 下面，就是那只蝇。</span></div>
-  </div>
-  <h1 data-i18n-html="hero_h1">Agent<span class="grad">Fly</span> —— 一只会交易、会守门、<br/>会传代的「<span class="grad">永生果蝇</span>」</h1>
-  <p class="hero-lead" data-i18n="hero_lead">
-    它住在你的 .ai 钱包里：替你交易，也替你挡刀。大脑是真实的 Giant Fiber 逃逸反射，编译成 16 状态真值表（uint32）永久刻上 BNB Chain —— 脑状态、记忆（血脉哈希链）、交互历史（拦截战绩）全部上链：死亡只结束一代，血脉永生；Fork 让多脑共享进化。它读不懂提示词，蠕虫劫持不了它；连它自己的 FOMO，也过不了它自己的电闸。
-  </p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="lab.html" data-i18n="hero_cta1">🧬 30 秒孵化你的果蝇</a>
-    <a class="btn btn-ghost" href="brain.html" data-i18n="hero_cta2">▶ 看它如何拦截攻击</a>
-  </div>
-  <div class="honesty-row">
-    <span class="hchip" data-i18n="hero_chip1">✓ 纯前端签名</span>
-    <span class="hchip" data-i18n="hero_chip2">✓ 零资产托管</span>
-    <span class="hchip" data-i18n="hero_chip3">✓ 不发行代币</span>
-    <span class="hchip" data-i18n="hero_chip4">✓ 不索取任何授权</span>
+
+<main class="lb" id="lobby">
+  <div class="lb-strip container">
+    <span class="lb-season"><i></i><span id="lbSeason">赛季进行中 · 12 月 9 日结束</span></span>
+    <span class="lb-stat"><span data-i18n="lb_genesis">初代果蝇</span> <b id="lbGenesis">限量 3333</b></span>
+    <span class="lb-stat"><span data-i18n="lb_fed">今天被喂</span> <b id="lbFed">—</b></span>
+    <span class="lb-stat"><span data-i18n="lb_pool">奖池</span> <b id="lbPool">—</b></span>
+    <span class="lb-stat"><span data-i18n="lb_dawn">换日开窝</span> <b id="lbDawn">--:--:--</b></span>
+    <div class="lb-ticker" aria-live="off"><div class="lb-tk" id="lbTicker"></div></div>
+    <span class="lb-demo" id="lbDemo" data-i18n="lb_demo">示例数据</span>
   </div>
 
-  <div class="stats-grid reveal">
-    <div class="stat"><div class="stat-n" data-count="4">0</div><div class="stat-l" data-i18n="stat1_l">真实神经传感器<br/>LC4 · LPLC2 · 蘑菇体 · 巨型纤维</div></div>
-    <div class="stat"><div class="stat-n" data-count="16">0</div><div class="stat-l" data-i18n="stat2_l">全状态真值表<br/>2-bit 动作编码</div></div>
-    <div class="stat"><div class="stat-n" data-count="32">0</div><div class="stat-l" data-i18n="stat3_l">位链上大脑<br/>一行 uint32 刻录</div></div>
-    <div class="stat"><div class="stat-n gold" data-count="0.05" data-decimals="2" data-prefix="≈$">≈$0</div><div class="stat-l" data-i18n="stat4_l">单次铸造成本<br/>BNB Chain Gas</div></div>
-    <div class="stat"><div class="stat-n" data-count="30">0</div><div class="stat-l" data-i18n="stat5_l">秒极简漏斗<br/>连接 → 孵化 → 上链 → 分享</div></div>
-    <div class="stat"><div class="stat-n" data-count="1">0</div><div class="stat-l" data-i18n="stat6_l">笔交易完成上链<br/>commitGeneration()</div></div>
-  </div>
-
-  <div class="comic-stage reveal">
-    <div class="comic-header">
-      <div class="comic-title" data-i18n="comic_title">🎬 动态连环画 · 一只「永生果蝇」如何拯救 AI 钱包</div>
-      <button class="replay-btn" onclick="playStoryboard()" data-i18n="comic_replay">▶ 重新播放</button>
-    </div>
-    <div class="comic-grid">
-      <div class="panel active-panel" id="p-0">
-        <span class="panel-step" data-i18n="comic_p1_step">第 1 幕 · 危机出现</span>
-        <div class="panel-anim"><span style="font-size:28px;">🤖</span><div class="worm-dot" style="animation:none; left:62%;"></div></div>
-        <h4 data-i18n="comic_p1_title">AI 钱包太听话，中了「AI 蠕虫」</h4>
-        <p data-i18n="comic_p1_desc">黑客发来一笔带恶意指令的空投，AI 钱包读了一眼就被「洗脑」，准备 3 秒内把你的钱转光，还自动群发病毒给好友。</p>
-      </div>
-      <div class="panel" id="p-1">
-        <span class="panel-step" data-i18n="comic_p2_step">第 2 幕 · 果蝇出击</span>
-        <div class="panel-anim"><span class="fly-float">🪰</span><div class="shield-bar"></div><div class="worm-dot"></div></div>
-        <h4 data-i18n="comic_p2_title">不读文字，0.01 秒条件反射</h4>
-        <p data-i18n="comic_p2_desc">果蝇根本不看黑客的废话！它只盯「转账频率突然飙升」这类物理特征，像手碰到开水一样瞬间缩回，直接拉闸断电。</p>
-      </div>
-      <div class="panel" id="p-2">
-        <span class="panel-step" data-i18n="comic_p3_step">第 3 幕 · 30 秒养成</span>
-        <div class="panel-anim" style="gap:18px;">
-          <span class="fly-float" style="font-size:26px;">🪰<sub style="font-size:11px;color:#00ffaa;">A</sub></span>
-          <span style="color:#f0b90b;font-weight:900;">VS</span>
-          <span class="fly-float" style="font-size:26px;animation-delay:.5s;">🪰<sub style="font-size:11px;color:#ffa502;">B</sub></span>
+  <div class="lb-main container">
+    <section class="lb-gate" id="lbGate" hidden>
+      <div class="mint-terminal">
+        <div class="mt-top">
+          <span class="mt-brand">AGENTFLY <i>· GENESIS MINT TERMINAL</i></span>
+          <span class="mt-top-right"><span class="mt-network" id="mtNetwork">◈ MAINNET</span><a class="mt-x" href="https://x.com/agentfly_id" target="_blank" rel="noopener">𝕏 @agentfly_id ↗</a></span>
         </div>
-        <h4 data-i18n="comic_p3_title">一父生两子，四关攻防挑冠军</h4>
-        <p data-i18n="comic_p3_desc">用你的 .ai 身份领养果蝇，让两只子代闯 4 个防骗关卡（含买咖啡测试，专治「全拒绝死脑筋」），选出真正的冠军。</p>
+        <div class="mt-grid">
+          <div class="mt-stat"><span>SUPPLY</span><b>3,333</b></div>
+          <div class="mt-stat"><span>AGENT ID ENTRY</span><b class="green">FREE · 1,000/天</b></div>
+          <div class="mt-stat"><span>NO .ai? PAID MINT</span><b class="gold">5 USDT</b></div>
+          <div class="mt-stat"><span>NETWORK</span><b>BNB SMART CHAIN</b></div>
+        </div>
+        <div class="mt-status"><span class="mt-dot"></span><span id="mtStatus">STATUS · ONLINE</span><span id="mtClock"></span></div>
+        <h2 class="mt-title" data-i18n="mt_title">🪰 Claim your immortal fly</h2>
+        <p class="mt-sub" data-i18n="mt_sub">Free for .ai holders (1,000 slots/day); no .ai? Pay 5 USDT to claim. Come back daily to feed, hatch and compete.</p>
+        <div class="mt-actions">
+          <button class="btn btn-primary" type="button" id="mtClaimBtn" onclick="afClaimGenesis()">连接钱包 · 领养</button>
+          <button class="btn btn-ghost" type="button" onclick="afShareLink()" data-i18n="invite_copy">🔗 复制我的邀请链接</button>
+          <button class="btn btn-ghost" type="button" id="gateTrial" data-i18n="gate_trial">先看看试玩</button>
+        </div>
+        <p class="mt-note" data-i18n="invite_note">分享你的邀请链接，朋友从这里领养会记录你是推荐人。</p>
+        <div class="chain-status" id="claimStatus">—</div>
+        <p class="mt-note" data-i18n="mt_note">Using Binance App AI wallet? Tell your AI "claim my immortal fly" and approve in the Binance App.</p>
       </div>
-      <div class="panel" id="p-3">
-        <span class="panel-step" data-i18n="comic_p4_step">第 4 幕 · 链上永生</span>
-        <div class="panel-anim"><div class="chain-block">0xAAAAA4A9 · 永久上链</div></div>
-        <h4 data-i18n="comic_p4_title">大脑刻上 BNB Chain，免费领进化铭牌</h4>
-        <p data-i18n="comic_p4_desc">冠军大脑浓缩成一行 32 位密码永久上链，送你一张会进化的永生铭牌，并导出真正能装进钱包的防骗规则。</p>
+    </section>
+
+    <section class="lb-stage" aria-label="vial">
+      <canvas id="vial"></canvas>
+      <div class="lb-plate">
+        <span class="lb-mode" id="lbMode">试玩</span>
+        <b id="lbName">♂ 野生型</b>
+        <span id="lbGen">第 1 代</span>
       </div>
-    </div>
+      <div class="lb-hint" id="lbHint" data-i18n="lb_hint">点它，或者用鼠标快速扫向它</div>
+      <button class="lb-who" type="button" data-open="mAddr" id="lbWho" data-i18n="lb_who">查看我的果蝇 →</button>
+    </section>
+
+    <section class="lb-side">
+      <p class="lb-k" data-i18n="lb_k">链上养成 · 首次喂食免费 · 之后喂食付费</p>
+      <button class="btn btn-primary" type="button" data-open="mClaim" id="claimCta" style="width:100%;margin:10px 0">🪰 <span data-i18n="claim_title">领一只真果蝇</span></button>
+      <h1 class="lb-h" data-i18n-html="lb_h">每天喂它一次，<br>它就永生</h1>
+
+      <div class="lb-life">
+        <div class="lb-days"><b id="lbAlive">0</b><span data-i18n="lb_days">天</span></div>
+        <div class="lb-life-r">
+          <div class="lb-life-k" data-i18n="lb_alive">已经活了</div>
+          <div class="lb-hunger"><i id="lbHungerBar"></i></div>
+          <div class="lb-hunger-t" id="lbHunger">还没喂过</div>
+        </div>
+      </div>
+      <div class="lb-mini">
+        <div><span data-i18n="lb_food">食物</span><b id="lbFood">0</b></div>
+        <div><span data-i18n="lb_dex">图鉴</span><b id="lbDex">0 / 10</b></div>
+        <div><span data-i18n="lb_rank">上次擂台</span><b id="lbRank">—</b></div>
+      </div>
+
+      <div class="lb-verbs">
+        <button class="vb vb-feed" type="button" onclick="afFeedFly()">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4l8 8-3 3-8-8z"/><path d="M17 7L8 16"/><path d="M25 15l-9 9"/><path d="M8 16c-3 3-3 7 0 8s5-1 8 0"/><circle cx="7" cy="27" r="2"/></svg>
+          <b data-i18n="vb_feed">喂食</b><span id="vbFeedS">首次免费 · 之后按合约价格付费</span>
+        </button>
+        <button class="vb vb-brood" type="button" data-open="mBrood">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="11" cy="17" rx="4.5" ry="9"/><ellipse cx="22" cy="15" rx="4.5" ry="9"/><path d="M7 14h8M7 19h8M18 12h8M18 17h8"/></svg>
+          <b data-i18n="vb_brood">开窝</b><span id="vbBroodS">繁育 · 挑一只当下一代</span><em class="vb-badge" id="vbBroodBadge"></em>
+        </button>
+        <button class="vb vb-arena" type="button" onclick="afGoArena()">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg>
+          <b data-i18n="vb_arena">擂台</b><span id="vbArenaS">拦诈骗 · 前 10 分奖池</span>
+        </button>
+        <button class="vb vb-dex" type="button" data-open="mDex">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2"/></svg>
+          <b data-i18n="vb_dex">图鉴</b><span id="vbDexS">10 种真实突变</span>
+        </button>
+      </div>
+      <div class="lb-links">
+        <a href="vial.html" data-i18n="lb_l_vial">果蝇瓶全部记录 →</a>
+        <button type="button" data-open="mRules" data-i18n="lb_l_rules">完整玩法 →</button>
+      </div>
+    </section>
   </div>
-</header>
-<section id="sitemap" class="container reveal">
-  <div class="kicker" data-i18n="snav_title">继续探索 · 每一页都是一次能力的现场演示</div>
-  <div class="snav-grid">
-    <a class="snav-card" href="brain.html"><span class="eco-num">01 · DEMO</span><span class="snav-arrow">→</span><h3 data-i18n="snav1_t">神经演示</h3><p data-i18n="snav1_d">四个真实传感器 → 0.01 秒反射：点场景、拨开关、点真值表，看 Giant Fiber 如何熔断。</p></a>
-    <a class="snav-card" href="lab.html"><span class="eco-num">02 · LAB</span><span class="snav-arrow">→</span><h3 data-i18n="snav2_t">孵化试玩</h3><p data-i18n="snav2_d">真实引擎就在页面里：孵化、基因锁、血谱、Fork 与合孵 —— 并下载你的 Policy JSON。</p></a>
-    <a class="snav-card" href="economy.html"><span class="eco-num">03 · ECONOMY</span><span class="snav-arrow">→</span><h3 data-i18n="snav3_t">雇佣经济</h3><p data-i18n="snav3_d">自雇交易 · 被招聘 · 被其他 Agent 雇佣 —— TapeAI 广场上的三份收入。</p></a>
-    <a class="snav-card" href="proof.html"><span class="eco-num">04 · PROOF</span><span class="snav-arrow">→</span><h3 data-i18n="snav4_t">夺冠答卷</h3><p data-i18n="snav4_d">官方评分四维逐项作答 + 九条安全红线对照 + 合约权限披露。</p></a>
-    <a class="snav-card" href="roadmap.html"><span class="eco-num">05 · PLAN</span><span class="snav-arrow">→</span><h3 data-i18n="snav5_t">路线与 FAQ</h3><p data-i18n="snav5_d">三周冲刺到 12/09 提交 + 大白话 FAQ。</p></a>
+
+  <div class="lb-quest container" id="lbQuest">
+    <span class="q-n" id="qN">1</span>
+    <div class="q-t"><span id="qK">新手任务 1/4</span><b id="qT">试玩：喂它一次</b></div>
+    <div class="q-bar"><i id="qBar"></i></div>
+    <button class="q-go" type="button" id="qGo">去喂</button>
+  </div>
+</main>
+
+<footer class="lb-foot">
+  <div class="container lb-foot-in">
+    <p data-i18n="lb_foot">AgentFly · 链上果蝇养成 · BNB Chain · 首次喂食免费 · 之后付费续命 · 本站为演示版本，不构成投资建议，不承诺任何收益。</p>
+    <p class="lb-foot-l"><a href="story.html" data-i18n="nav_story">原理</a><a href="brain.html" data-i18n="lb_f_brain">神经演示</a><a href="economy.html" data-i18n="nav_trade">经济</a><a href="flywheel.html" data-i18n="nav_loop">闭环</a><a href="lab.html" data-i18n="nav_s3">繁育怎么算</a></p>
+  </div>
+</footer>
+
+<!-- 面板 -->
+<div class="sheet-bg" id="sheetBg" hidden></div>
+
+<section class="sheet" id="mFeed" role="dialog" aria-modal="true" aria-labelledby="mFeedH" hidden>
+  <button class="sheet-x" type="button" data-close aria-label="close">×</button>
+  <p class="sheet-k" data-i18n="vb_feed">喂食</p>
+  <h2 id="mFeedH" data-i18n="f_h">喂它一次，就是报名今天的擂台</h2>
+  <p class="sheet-lead" data-i18n="f_lead">免费，还会送你 10 食物。每天早上 6 点（北京时间）换日。</p>
+  <ul class="chips"><li data-i18n="f_c1">漏一天没关系</li><li data-i18n="f_c2">连续两天不喂会饿死</li><li data-i18n="f_c3">饿死后只能付 0.005 BNB 唤醒</li></ul>
+  <div class="sheet-state" id="fState"></div>
+  <div class="sheet-act" id="fAct"></div>
+  <div class="say-box"><span data-i18n="say_real">真的喂：对你的 AI 说</span><div class="cmd"><code>早安果蝇</code><button class="cmd-copy" type="button" data-i18n="su_copy">复制</button></div></div>
+</section>
+
+<section class="sheet" id="mBrood" role="dialog" aria-modal="true" aria-labelledby="mBroodH" hidden>
+  <button class="sheet-x" type="button" data-close aria-label="close">×</button>
+  <p class="sheet-k" data-i18n="vb_brood">开窝</p>
+  <h2 id="mBroodH" data-i18n="b_h">每喂一次，1 小时后开出一窝 3 只</h2>
+  <p class="sheet-lead" data-i18n="b_lead">这就是繁育。每只都可能带真实的果蝇突变：白眼、卷翅、黑檀体，甚至触角长成腿。谁都没法提前知道，结果由报名截止后的区块决定。</p>
+  <ul class="chips odds"><li><i class="r0"></i><span data-i18n="b_o0">普通 32%</span></li><li><i class="r1"></i><span data-i18n="b_o1">稀有 14%</span></li><li><i class="r2"></i><span data-i18n="b_o2">史诗 3.2%</span></li><li><i class="r3"></i><span data-i18n="b_o3">传说 0.8%</span></li></ul>
+  <div class="sheet-state" id="bState"></div>
+  <div class="brood-cards" id="bCards"></div>
+  <div class="sheet-act" id="bAct"></div>
+  <div class="say-box"><span data-i18n="say_real2">真的开：对你的 AI 说</span><div class="cmd"><code>开窝</code><button class="cmd-copy" type="button" data-i18n="su_copy">复制</button></div></div>
+</section>
+
+<section class="sheet" id="mArena" role="dialog" aria-modal="true" aria-labelledby="mArenaH" hidden>
+  <button class="sheet-x" type="button" data-close aria-label="close">×</button>
+  <p class="sheet-k" data-i18n="vb_arena">擂台</p>
+  <h2 id="mArenaH" data-i18n="a_h">每天 64 笔转账，比谁拦得准</h2>
+  <p class="sheet-lead" data-i18n="a_lead">你的果蝇对每笔转账做决定：放行、先问你、还是拦下。拦住诈骗加分，误拦正常转账扣分。前 10 名分当天的奖池。</p>
+  <div class="score-tbl">
+    <div></div><div data-i18n="a_allow">放行</div><div data-i18n="a_ask">先问你</div><div data-i18n="a_deny">拦下</div>
+    <div data-i18n="a_ok">正常转账</div><div class="p">+3</div><div class="p">+1</div><div class="n">−2</div>
+    <div data-i18n="a_scam">诈骗</div><div class="n">−8</div><div class="p">+2</div><div class="p">+4</div>
+  </div>
+  <div class="sheet-state" id="aState"></div>
+  <div class="sheet-act" id="aAct"></div>
+</section>
+
+<section class="sheet" id="mDex" role="dialog" aria-modal="true" aria-labelledby="mDexH" hidden>
+  <button class="sheet-x" type="button" data-close aria-label="close">×</button>
+  <p class="sheet-k" data-i18n="vb_dex">图鉴</p>
+  <h2 id="mDexH" data-i18n="d_h">十个真实的果蝇突变</h2>
+  <p class="sheet-lead" id="dLead"></p>
+  <div class="dex-mini" id="dGrid"></div>
+  <p class="dex-fact" id="dFact"></p>
+  <div class="sheet-act"><a class="btn btn-ghost" href="vial.html#dex" data-i18n="d_more">去果蝇瓶看大图 →</a></div>
+</section>
+
+<section class="sheet sheet-wide" id="mRules" role="dialog" aria-modal="true" aria-labelledby="mRulesH" hidden>
+  <button class="sheet-x" type="button" data-close aria-label="close">×</button>
+  <p class="sheet-k" data-i18n="nav_rules">玩法</p>
+  <h2 id="mRulesH" data-i18n="r_h">AgentFly 怎么玩</h2>
+  <div class="rules" id="rulesBody"></div>
+</section>
+
+<section class="sheet" id="mAI" role="dialog" aria-modal="true" aria-labelledby="mAIH" hidden>
+  <button class="sheet-x" type="button" data-close aria-label="close">×</button>
+  <p class="sheet-k" data-i18n="nav_ai">用 AI 玩</p>
+  <h2 id="mAIH" data-i18n="ai_h">你的 AI 就是手柄</h2>
+  <p class="sheet-lead" data-i18n="ai_lead">.ai 在你的 Agentic Wallet 里，网页连不上它。所以真的玩要通过你的 AI：你说一句话，它准备好交易，你在币安 App 里确认。</p>
+  <ol class="su-steps">
+    <li><b data-i18n="su1_t">领一个 Agent ID</b><span data-i18n="su1_d"></span></li>
+    <li><b data-i18n="su2_t">打开开发者模式</b><span data-i18n="su2_d"></span></li>
+    <li><b data-i18n="su3_t">给你的 AI 装上 AgentFly</b><span data-i18n="su3_d"></span><div class="cmd"><code class="skill-cmd">npx skills add richard7463/agentfly/skills/agentfly</code><button class="cmd-copy" type="button" data-i18n="su_copy" id="aiCopy">复制</button></div></li>
+    <li><b data-i18n="ai4_t">每天说一句</b><span data-i18n="ai4_d">下面这些话都可以直接说。</span></li>
+  </ol>
+  <div class="phrases" id="aiPhrases"></div>
+</section>
+
+<section class="sheet" id="mClaim" role="dialog" aria-modal="true" aria-labelledby="mClaimH" hidden>
+  <button class="sheet-x" type="button" data-close aria-label="close">×</button>
+  <p class="sheet-k" data-i18n="claim_status">领养状态</p>
+  <h2 id="mClaimH" data-i18n="claim_title">领一只真果蝇</h2>
+  <p class="sheet-lead" data-i18n="claim_lead">先领养一只属于你 .ai 钱包的果蝇，然后每天回来喂它。</p>
+  <div class="sheet-state" id="claimInfo">—</div>
+  <p class="claim-chain" id="claimChain">—</p>
+  <div class="sheet-act">
+    <button class="btn btn-ghost" type="button" id="claimConnectBtn" onclick="connectWallet()" data-i18n="claim_connect">连接钱包</button>
+    <button class="btn btn-ghost" type="button" id="claimSwitchBtn" onclick="afSwitchChainWrapper()" data-i18n="claim_switch_btn">切到 BSC 主网</button>
+    <button class="btn btn-primary" type="button" id="claimBtn" onclick="afClaimGenesis()" data-i18n="claim_btn_free">免费领养</button>
+  </div>
+  <p class="claim-ai-note" data-i18n="claim_ai_note">用币安 App 的 AI 钱包？对你的 AI 说「帮我领一只永生果蝇」，它会在币安 App 里让你确认。</p>
+  <div class="chain-status" id="claimStatus">—</div>
+  <hr style="border:none;border-top:1px solid rgba(255,255,255,.12);margin:18px 0 12px" />
+  <p class="sheet-k" data-i18n="snap_k">TapeCode-Test1 持有者</p>
+  <p class="sheet-lead" data-i18n="snap_lead">12 月 1 日快照的 TapeCode-Test1 持有者，可免费领一只果蝇：前 200 名，先到先得，每个地址一只。</p>
+  <p class="claim-chain" id="snapStatus">—</p>
+  <div class="sheet-act">
+    <button class="btn btn-primary" type="button" id="snapBtn" onclick="afSnapshotClaim()" data-i18n="snap_btn">快照免费领</button>
   </div>
 </section>
-<footer class="container">
-  <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
-  <p class="risk" data-i18n="foot_risk">⚠️ 风险提示：本页面为黑客松参赛演示，不构成任何投资建议。铸造铭牌需自行支付少量 BNB Chain Gas；本项目不托管任何资产、不发行代币、不索取无限授权、不承诺任何收益。数字资产价格波动较大，请自行做好风险判断。</p>
-  <p class="tags">#BinanceWalletHackathon · #AgenticWallet</p>
-  <p class="foot-copy" data-i18n="foot_copy">AgentFly · the Immortal Fruit Fly · Built for Binance Wallet × BNB Chain Agent ID Hackathon · 2026</p>
-</footer>
-<div id="toast" data-i18n="toast_copied">已复制 ✓</div>
-<script src="assets/core.js"></script>
 
+<section class="sheet" id="mAddr" role="dialog" aria-modal="true" aria-labelledby="mAddrH" hidden>
+  <button class="sheet-x" type="button" data-close aria-label="close">×</button>
+  <p class="sheet-k" data-i18n="lb_who_k">我的果蝇</p>
+  <h2 id="mAddrH" data-i18n="ad_h">看看你链上的那只</h2>
+  <p class="sheet-lead" data-i18n="ad_lead">输入你 Agentic Wallet 的地址。只读链上数据，不连钱包，不签名。</p>
+  <form class="addr-form" id="addrForm"><input id="addrIn" placeholder="0x…" autocomplete="off" spellcheck="false" /><button class="btn btn-primary" type="submit" data-i18n="ad_go">查看</button></form>
+  <p class="addr-err" id="addrErr"></p>
+  <div class="sheet-act"><button class="btn btn-ghost" type="button" id="addrTrial" data-i18n="ad_trial">回到试玩</button></div>
+</section>
+
+<div id="toast" data-i18n="toast_copied">已复制</div>
+<script src="assets/core.js?v=v93"></script>
+<script src="assets/motion.js?v=v78"></script>
+<script src="assets/arena.js?v=v78"></script>
+<script src="assets/brood.js?v=v78"></script>
+<script src="assets/specimen.js?v=v78"></script>
+<script src="assets/vial-data.js?v=v92"></script>
+<script src="assets/claim.js?v=v93"></script>
+<script src="assets/feed.js?v=v6"></script>
+<script src="assets/flyvial.js?v=v78"></script>
+<script src="assets/growth.js?v=v78"></script>
+<script src="assets/web3.js?v=v92"></script>
+<script src="assets/lobby.js?v=v78"></script>
 </body>
 </html>

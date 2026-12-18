@@ -14,7 +14,16 @@ var AF_ABI = {
   tokenOf:            '0x42ec38e2', // tokenOf(address)
   tokenURI:           '0xc87b56dd', // tokenURI(uint256)
   totalBloodlines:    '0xfe049b0d', // totalBloodlines()
-  descendantsCount:   '0xf866a557'  // descendantsCount(address)
+  descendantsCount:   '0xf866a557', // descendantsCount(address)
+  buyFood:            '0xf3fd47a0', // buyFood() payable
+  food:               '0xde13725a', // food(address)
+  freePool:           '0xa1862f49', // freePool()
+  foodPrice:          '0xa849114a', // FOOD_PRICE()
+  arenaDay:           '0x5c9302c9', // currentDay()
+  arenaGetDay:        '0x65c72840', // getDay(uint256)
+  arenaEnter:         '0xf3979591', // enter(bool)
+  arenaEntries:       '0x9b339394', // entries(uint256,address)
+  arenaEnterPrice:    '0x390ed6a6'  // ENTER_PRICE()
 };
 
 var AF_CHAINS = {
@@ -22,35 +31,51 @@ var AF_CHAINS = {
     label: 'Anvil local', chainId: 31337, rpc: 'http://localhost:8545',
     agentId:   '0x5FbDB2315678afecb367f032d93F642f64180aa3',
     bloodline: '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512',
-    vault:     '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0'
+    vault:     '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0',
+    arena:     ''                                  // not deployed locally
   },
   testnet: {
-    label: 'BSC Testnet', chainId: 97,
-    rpc: 'https://data-seed-prebsc-1-s1.binance.org:8545',
-    agentId: AF_ZERO, bloodline: '', vault: ''   // fill after testnet deploy
+    label: 'BSC Testnet', chainId: 97, isTest: true,
+    rpc: 'https://bsc-testnet-rpc.publicnode.com',
+    agentId:   '0x425e8cc4d0e8110e1fe097b0aa2a24f884465508',
+    bloodline: '0x9112046e35d17807a8a2921adc80f5ac6aa053ea',
+    vault:     '',
+    arena:     '0x34c2bffbdaf0ee6bc13533c38e642bd9dcbb2cdb'
   },
   mainnet: {
     label: 'BSC Mainnet', chainId: 56,
-    rpc: 'https://bsc-dataseed.binance.org',
+    rpc: 'https://bsc.blockrazor.xyz',
     // The one true external binding: official SPACE ID Agent ID registry (.ai)
     agentId:   '0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F',
-    bloodline: '', vault: ''                      // fill after mainnet deploy
+    bloodline: '0x3ffbB26b18fBbabFDDf6028604855B397687C573',
+    vault:     '',                                       // not deployed on mainnet
+    arena:     '0x4c43dCafE9811D110111BE281961C0bfA8A8b91F' // daily arena v4, deployed 2026-12-01
   }
 };
 
-var afChain = AF_CHAINS.local;
+var afChain = AF_CHAINS.mainnet;
 var afAccount = null;
 var afHasAI = false;
 
 /* ---------------- raw RPC ---------------- */
 function afRpc(method, params) {
-  return fetch(afChain.rpc, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: Date.now() % 1e9, method: method, params: params })
-  }).then(function (r) { return r.json(); }).then(function (j) {
-    if (j.error) throw new Error(j.error.message || 'RPC error');
-    return j.result;
+  // XHR instead of fetch: some lobby scripts install their own fetch shim.
+  return new Promise(function (resolve, reject) {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('POST', afChain.rpc, true);
+      x.setRequestHeader('Content-Type', 'application/json');
+      x.timeout = 15000;
+      x.onload = function () {
+        try { resolve(JSON.parse(x.responseText)); } catch (e) { reject(new Error('bad json')); }
+      };
+      x.onerror = function () { reject(new Error('rpc network error')); };
+      x.ontimeout = function () { reject(new Error('rpc timeout')); };
+      x.send(JSON.stringify({ jsonrpc: '2.0', id: Date.now() % 1e9, method: method, params: params }));
+    } catch (e) { reject(e); }
+  }).then(function (j) {
+    if (j && j.error) throw new Error(j.error.message || 'RPC error');
+    return j ? j.result : undefined;
   });
 }
 function afCall(to, data) { return afRpc('eth_call', [{ to: to, data: data }, 'latest']); }
@@ -100,6 +125,9 @@ async function afRefreshChainStatus() {
   var vb = document.getElementById('vaultBlock');
   if (vb) vb.style.display = (afChain.vault && afAccount) ? 'block' : 'none';
   if (afChain.vault && afAccount) vaultRefresh();
+  var fb = document.getElementById('foodBlock');
+  if (fb) fb.style.display = (afChain.arena && afAccount) ? 'block' : 'none';
+  if (afChain.arena && afAccount) afFoodRefresh();
 }
 function afSwitchChain(v) {
   afChain = AF_CHAINS[v];
@@ -133,18 +161,25 @@ async function commitOnChain() {
   if (!afHasAI) { afSetStatus(t('chain_no_ai')); return; } // never fire a doomed tx (QA rule 1)
 
   try {
-    var gen = Number(await afChainGen()) + 1;
+    var have = Number(await afChainGen());
+    var gen = have + 1;
+    // Arena-linked chains: gen-1 must be the naive START_TABLE, later brains only come from a brood.
+    var table = c.truthTable, safety = c.safety, utility = c.utility, tags = c.tags;
+    if (afChain.arena) {
+      if (have > 0) { afSetStatus('已有果蝇：改大脑请到「血脉」页开窝三选一'); return; }
+      table = 0xAAAA0000; safety = 0; utility = 0; tags = [];
+    }
     // Recompute the netlist hash at the CHAIN generation (not the sandbox gen)
     // so the on-chain digest is internally consistent — same engine, same keccak.
-    var chainNetlist = computeNetlistHash(c.truthTable, gen, c.tags);
+    var chainNetlist = computeNetlistHash(table, gen, tags);
     var parentA = (state.parent && state.parent.kind === 'fork') ? state.parent.addr : AF_ZERO;
     var parentB = AF_ZERO;
 
     var data = AF_ABI.commitGeneration
       + chainNetlist.slice(2)
-      + afHexUint(c.truthTable)
-      + afHexUint(c.safety)
-      + afHexUint(c.utility)
+      + afHexUint(table)
+      + afHexUint(safety)
+      + afHexUint(utility)
       + afHexAddr(parentA)
       + afHexAddr(parentB);
 
@@ -259,6 +294,7 @@ function afDecodeVaultLogs(rc) {
     } else if (lg.topics[0] === AF_EVENTS.shield) {
       var bits3 = parseInt(d.slice(0, 64), 16);
       info = t('vault_res_deny', { bits: afBitsStr(bits3) });
+      window.dispatchEvent(new Event('agentfly:shield'));
     }
   }
   return info;
@@ -322,3 +358,68 @@ async function vaultConfirm() {
     await vaultRefresh();
   } catch (e) { afVaultSet(t('chain_fail', { err: e.message })); }
 }
+
+/* ---------------- food / paid loop ---------------- */
+function afFoodSet(txt) { var el = document.getElementById('foodStatus'); if (el) el.textContent = txt; }
+
+async function afFoodRefresh() {
+  if (!afAccount || !afChain.arena) return;
+  try {
+    var food = afUint(await afCall(afChain.arena, AF_ABI.food + afHexAddr(afAccount)));
+    var pool = afUint(await afCall(afChain.arena, AF_ABI.freePool));
+    var price = afUint(await afCall(afChain.arena, AF_ABI.foodPrice));
+    var fEl = document.getElementById('afFoodOnChain');
+    if (fEl) fEl.textContent = food.toString();
+    var pEl = document.getElementById('afPoolOnChain');
+    if (pEl) pEl.textContent = (Number(pool) / 1e18).toFixed(6);
+    var prEl = document.getElementById('afFoodPrice');
+    if (prEl) prEl.textContent = (Number(price) / 1e18).toFixed(6);
+  } catch (e) { /* arena not configured on this chain */ }
+}
+
+async function afPoolOnly() {
+  if (!afChain.arena) return;
+  try {
+    var pool = afUint(await afCall(afChain.arena, AF_ABI.freePool));
+    var el = document.getElementById('afPoolGlobal');
+    if (el) el.textContent = (Number(pool) / 1e18).toFixed(6);
+  } catch (e) { /* arena not configured */ }
+}
+
+async function afBuyFood() {
+  if (!afAccount) { afFoodSet(t('chain_connect_first')); return; }
+  if (!afChain.arena) { afFoodSet(t('chain_not_deployed')); return; }
+  if (!afHasAI) { afFoodSet(t('food_need_ai')); return; }
+  try {
+    var price = afUint(await afCall(afChain.arena, AF_ABI.foodPrice));
+    var tx = { from: afAccount, to: afChain.arena, value: afHexWei(price), data: AF_ABI.buyFood };
+    tx.gas = await afEstimateGas(tx);
+    afFoodSet(t('food_sending'));
+    var hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [tx] });
+    afFoodSet(t('chain_sent', { hash: hash }));
+    var rc = await afPollReceipt(hash);
+    if (rc.status !== '0x1') throw new Error('tx reverted');
+    afFoodSet(t('food_done'));
+    await afFoodRefresh();
+  } catch (e) { afFoodSet(t('chain_fail', { err: e.message })); }
+}
+
+/* ---- 刷新后自动恢复钱包连接状态 ---- */
+setTimeout(function () {
+  if (!window.ethereum || !window.ethereum.request) return;
+  window.ethereum.request({ method: 'eth_accounts' }).then(function (accs) {
+    if (accs && accs[0]) {
+      afAccount = accs[0];
+      if (typeof afClaimRefresh === 'function') afClaimRefresh();
+      if (typeof afNavWalletSync === 'function') afNavWalletSync();
+      if (typeof window.__afLoadChain === 'function') window.__afLoadChain(afAccount);
+      if (typeof afRefreshChainStatus === 'function') afRefreshChainStatus();
+    }
+  }).catch(function () {});
+}, 0);
+window.ethereum && window.ethereum.on && window.ethereum.on('accountsChanged', function (accs) {
+  afAccount = (accs && accs[0]) || null;
+  if (typeof afClaimRefresh === 'function') afClaimRefresh();
+  if (typeof afNavWalletSync === 'function') afNavWalletSync();
+  if (afAccount && typeof window.__afLoadChain === 'function') window.__afLoadChain(afAccount);
+});

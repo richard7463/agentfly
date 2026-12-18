@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AgentFly 经济飞轮 · 一看就懂（对比蚁巢）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --void:#020304; --s1:#080B0E; --s2:#0E1317; --s3:#151C21;
+  --line:rgba(190,225,215,.10); --line2:rgba(190,225,215,.20);
+  --text:#E4ECEE; --text2:#B7C3C7; --mute:#7F8C91;
+  --gfp:#4BFF9A; --rfp:#FF3DBB; --dapi:#5C8CFF; --gold:#FFD23F; --deny:#FF4D6D;
+  --mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --disp:'Bricolage Grotesque','Noto Sans SC',sans-serif;
+  --body:'Geist','Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--void);color:var(--text);line-height:1.75;overflow-x:auto;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 12%,rgba(75,255,154,.045),transparent 42%),radial-gradient(circle at 82% 72%,rgba(255,61,187,.035),transparent 42%)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+.mono{font-family:var(--mono)}
+.green{color:var(--gfp)} .gold{color:var(--gold)} .pink{color:var(--rfp)} .blue{color:var(--dapi)} .muted{color:var(--mute)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(2,3,4,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--gfp);display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--gfp);box-shadow:0 0 10px var(--gfp);display:inline-block}
+.links{display:flex;gap:18px;font-size:12.5px;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;transition:.2s}
+.links a:hover{color:var(--gfp)}
+.btn-top{font-family:var(--mono);font-size:12px;color:var(--void);background:var(--gfp);border:0;border-radius:6px;padding:7px 14px;font-weight:700;cursor:pointer;text-decoration:none}
+
+/* hero */
+header{padding:76px 0 52px;text-align:center}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:1.4px;color:var(--gfp);margin-bottom:16px}
+h1{font-family:var(--disp);font-size:clamp(42px,7.6vw,104px);font-weight:800;line-height:.98;letter-spacing:-.045em;margin-bottom:22px}
+h1 .g{background:linear-gradient(100deg,var(--gfp),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lead{font-size:clamp(16px,2vw,20px);color:var(--text2);max-width:720px;margin:0 auto 28px}
+.lead b{color:var(--gfp)}
+.hero-card{display:inline-flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:14px 20px;font-family:var(--mono);font-size:13px;color:var(--text2);flex-wrap:wrap;justify-content:center;text-align:left}
+.hero-card b{color:var(--gold)}
+.countdown{margin-top:18px;font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.countdown b{color:var(--gold);font-size:15px}
+
+/* act */
+.act{padding:70px 0;border-top:1px solid var(--line)}
+.act-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.act-n{font-family:var(--mono);font-size:13px;color:var(--rfp);font-weight:700}
+h2{font-family:var(--disp);font-size:clamp(30px,4.6vw,56px);font-weight:800;line-height:1.1;letter-spacing:-.035em;margin-bottom:12px}
+.sub{color:var(--text2);font-size:16px;max-width:760px;margin-bottom:30px}
+
+/* compare cards */
+.cmp{display:grid;grid-template-columns:1fr 72px 1fr;gap:0;align-items:stretch}
+@media(max-width:860px){.cmp{grid-template-columns:1fr;gap:14px}.mid{flex-direction:row!important;padding:6px 0!important}.mid span{transform:rotate(90deg)}}
+.side{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.side.ours{border-color:rgba(75,255,154,.42);box-shadow:0 0 34px rgba(75,255,154,.06)}
+.side .tag{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--mute);margin-bottom:12px}
+.side.ours .tag{color:var(--gfp)}
+.side h3{font-size:19px;margin-bottom:14px}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mute);font-family:var(--mono);font-size:12px}
+.mid span{font-size:24px;color:var(--gold)}
+.side ul{list-style:none;display:grid;gap:9px;margin-top:12px}
+.side li{font-size:14px;color:var(--text2);padding-left:22px;position:relative;line-height:1.6}
+.side li::before{content:"—";position:absolute;left:0;color:var(--mute)}
+.side.ours li::before{content:"✓";color:var(--gfp);font-weight:700}
+.side.ours li b{color:var(--gfp)}
+.pic{margin:16px 0 4px;border-radius:10px;background:var(--void);border:1px solid var(--line);padding:14px;min-height:124px;position:relative;overflow:hidden}
+
+/* money flow diagram */
+.flow{background:var(--s1);border:1px solid var(--line2);border-radius:16px;padding:26px;margin-top:8px}
+.nodes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.node{flex:1;min-width:148px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.node.hot{border-color:rgba(255,210,63,.5);background:rgba(255,210,63,.06)}
+.node.win{border-color:rgba(75,255,154,.5);background:rgba(75,255,154,.06)}
+.node .n-ico{font-size:22px;display:block;margin-bottom:6px}
+.node .n-t{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.node .n-s{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.arrow{font-family:var(--mono);font-size:20px;color:var(--gold);flex:0 0 auto}
+.flow .cap{margin-top:16px;font-size:13.5px;color:var(--text2);text-align:center}
+.flow .cap b{color:var(--gold)}
+@keyframes pulseG{0%,100%{box-shadow:0 0 0 rgba(75,255,154,0)}50%{box-shadow:0 0 22px rgba(75,255,154,.35)}}
+.node.live{animation:pulseG 2s infinite}
+
+/* interactive wheel */
+.demo{background:var(--s1);border:1px solid var(--line2);border-radius:16px;padding:24px;margin-top:8px}
+.demo-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.demo-top h3{font-size:17px}
+.demo button{font-family:var(--mono);font-size:13px;font-weight:700;background:var(--gfp);color:var(--void);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;transition:.2s}
+.demo button:hover{filter:brightness(1.12)}
+.demo button.reset{background:transparent;color:var(--mute);border:1px solid var(--line2)}
+.pool{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--void);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:16px;flex-wrap:wrap}
+.pool .big{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.pool .lbl{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.wheel{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--s2);opacity:.34;transition:all .45s var(--ease)}
+.step.on{opacity:1;border-color:rgba(75,255,154,.5);background:rgba(75,255,154,.06)}
+.step .s-n{font-family:var(--mono);font-size:11px;color:var(--rfp);font-weight:700}
+.step .s-t{font-size:14px;font-weight:700;margin:6px 0}
+.step .s-d{font-size:12px;color:var(--mute);line-height:1.55}
+.log{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--gfp);min-height:20px}
+.bar{height:6px;border-radius:99px;background:var(--s3);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gfp),var(--gold));transition:width .6s var(--ease)}
+
+/* story beats */
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.beat{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px}
+.beat .day{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:700}
+.beat h4{font-size:16px;margin:8px 0}
+.beat p{font-size:13.5px;color:var(--text2)}
+.beat .who{font-family:var(--mono);font-size:11px;color:var(--gfp);margin-top:10px}
+
+/* closing */
+.close{padding:82px 0;text-align:center;border-top:1px solid var(--line)}
+.close h2{font-size:clamp(34px,5.4vw,66px)}
+.close .bigline{font-family:var(--disp);font-size:clamp(18px,2.6vw,30px);font-weight:700;margin:18px 0 24px;color:var(--text)}
+.close .bigline b{color:var(--gfp)}
+.tags{font-family:var(--mono);font-size:14px;color:var(--gold);margin-top:26px}
+.foot{color:var(--mute);font-size:12px;margin-top:32px}
+
+/* mini illustrations (SVG-ish with css) */
+.ant,.fly{font-size:30px;display:inline-block}
+.coin{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--gold);background:rgba(255,210,63,.08);border:1px solid rgba(255,210,63,.3);border-radius:6px;padding:4px 9px;margin:3px 4px 0 0}
+.water{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--gfp);background:rgba(75,255,154,.07);border:1px solid rgba(75,255,154,.25);border-radius:6px;padding:4px 9px;margin:3px 4px 0 0}
+.loop-arrow{text-align:center;font-family:var(--mono);font-size:12px;color:var(--gfp);margin-top:14px;opacity:0;transition:opacity .4s}
+.loop-arrow.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<nav><div class="wrap nav-in">
+  <div class="brand"><i></i>AGENTFLY // 经济飞轮 · 一看就懂</div>
+  <div class="links">
+    <a href="#act1">① 免费的差别</a><a href="#act2">② 战斗</a><a href="#act3">③ 闭环</a><a href="#act4">④ 亲手转一圈</a>
+  </div>
+  <a class="btn-top" href="https://agentfly.xyz" target="_blank">体验 agentfly.xyz ↗</a>
+</div></nav>
+
+<header class="wrap">
+  <div class="kick">🏆 Binance Wallet × BNB Chain · Agent ID Hackathon</div>
+  <h1>一只果蝇，<br/>怎么让<span class="g">钱自己转起来</span></h1>
+  <p class="lead">很多人问：你们跟币安链上很火的那个「蚁巢战争」到底差在哪？<br/>差别只有一句话：<b>蚁巢靠玩家花钱养活自己，我们过去靠团队贴钱。</b><br/>这一页用 4 张图讲清楚：果蝇怎么靠「买食物续命」把钱循环起来。</p>
+  <div class="hero-card">
+    <span class="ant">🐜</span> <span class="muted">蚁巢 = 花钱开蚂蚁 → 每天打架 → 分钱 → 继续开</span>
+    <span style="color:var(--line2)">｜</span>
+    <span class="fly">🪰</span> <span class="green">AgentFly = 免费领果蝇 → 买食物续命 → 活着参赛 → 瓜分奖池 → 赢了再买食物</span>
+  </div>
+  <div class="countdown">距 12/09 16:00（UTC+8）提交截止 · <b id="cd">--</b></div>
+</header>
+
+<!-- ACT 1 -->
+<section id="act1" class="act"><div class="wrap">
+  <div class="act-h"><span class="act-n">第一幕</span><h2>第一步就不一样：免费 vs 花钱</h2></div>
+  <p class="sub">蚁巢要你先花钱开蚂蚁才进场；我们的第一步完全免费——但这不是亏本，是"买"一个每天会回来的用户。</p>
+  <div class="cmp">
+    <div class="side">
+      <div class="tag">🐜 蚁巢战争</div>
+      <h3>先掏钱，才能玩</h3>
+      <div class="pic"><span class="ant">🐜</span><span class="coin">花 $蚁巢 开一只蚂蚁</span><span class="coin">付款销毁</span><p class="muted" style="font-size:12px;margin-top:8px">不花钱 → 连门都进不了</p></div>
+      <ul><li>门槛：先有代币、先付费</li><li>新用户还没玩就先花钱，容易劝退</li><li>但好处：钱从第一天就进循环</li></ul>
+    </div>
+    <div class="mid"><span>→</span>差别</div>
+    <div class="side ours">
+      <div class="tag">🪰 AgentFly</div>
+      <h3>先免费领，玩上瘾了再谈钱</h3>
+      <div class="pic"><span class="fly">🪰</span><span class="water">持 .ai 免费领 1 只</span><span class="water">每天喂食 = 免费报名擂台</span><p class="muted" style="font-size:12px;margin-top:8px">不买食物 → 果蝇两天后会饿死（可开窝养下一代）</p></div>
+      <ul><li>门槛：只要一个币安 .ai 名字</li><li><b>免费领养拉来真实地址</b>——正是官方生态奖计分的东西</li><li><b>食物是命：要继续参赛，就得持续买食物续命</b>——钱从这里进来</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ACT 2 -->
+<section id="act2" class="act"><div class="wrap">
+  <div class="act-h"><span class="act-n">第二幕</span><h2>果蝇怎么"打架"</h2></div>
+  <p class="sub">蚁巢是蚂蚁互相对打。我们让果蝇比一件更有用的事——<b>谁更会保住你的钱包</b>。这就是"每日守门擂台"，已经在 https://agentfly.xyz/arena.html 跑着。</p>
+  <div class="cmp">
+    <div class="side">
+      <div class="tag">🐜 蚁巢战争</div>
+      <h3>蚂蚁打蚂蚁</h3>
+      <div class="pic" style="display:flex;align-items:center;justify-content:center;gap:20px"><span class="ant" style="font-size:44px">🐜</span><span style="color:var(--gold);font-family:var(--mono)">VS</span><span class="ant" style="font-size:44px">🐜</span></div>
+      <ul><li>谁兵多、谁数值高谁赢</li><li>打赢了也只是游戏里的荣耀</li><li>跟钱包安全没关系</li></ul>
+    </div>
+    <div class="mid"><span>→</span>换成</div>
+    <div class="side ours">
+      <div class="tag">🪰 AgentFly · 每日守门擂台</div>
+      <h3>果蝇比谁更会拦黑客</h3>
+      <div class="pic" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+        <span class="fly" style="font-size:40px">🪰</span>
+        <span class="green mono" style="font-size:12px">64 道题：这笔转账拦不拦？</span>
+        <span class="deny mono" style="font-size:12px">🐛 蠕虫 · 💸 无限授权</span>
+      </div>
+      <ul><li>每天早 6 点开赛，区块哈希出题，谁都没法作弊</li><li><b>前 10 名分奖池</b>，分钱只看答题成绩</li><li>它练出来的本能，真能装进钱包当风控 → 评委眼里的"真实用途"</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ACT 3 -->
+<section id="act3" class="act"><div class="wrap">
+  <div class="act-h"><span class="act-n">第三幕</span><h2>闭环 = 买食物续命 → 参赛分钱 → 再买食物</h2></div>
+  <p class="sub">闭环不是玄学，就一句话：<b>果蝇要活着参赛就得吃东西；玩家买食物的钱进奖池，赢家拿奖金又去买食物，钱自己转起来。</b> 现在我们的食物是免费的，所以钱转不起来。</p>
+  <div class="flow">
+    <div class="nodes">
+      <div class="node"><span class="n-ico">💸</span><div class="n-t">团队自己贴钱</div><div class="n-s">唯一进水口</div></div>
+      <div class="arrow">→</div>
+      <div class="node"><span class="n-ico">🏆</span><div class="n-t">奖池</div><div class="n-s">每天只出不进</div></div>
+      <div class="arrow">→</div>
+      <div class="node win"><span class="n-ico">🪰</span><div class="n-t">赢家拿钱走</div><div class="n-s">食物免费，没人花钱</div></div>
+      <div class="arrow">→</div>
+      <div class="node" style="border-color:rgba(255,77,109,.5);background:rgba(255,77,109,.06)"><span class="n-ico">🛑</span><div class="n-t" style="color:var(--deny)">钱不回来了</div><div class="n-s">团队停 = 游戏停</div></div>
+    </div>
+    <div class="cap" style="color:var(--deny)">这就是<span class="mono">断裂</span>：只有 "团队 → 玩家" 一条道，<b>没有回来的路</b>。</div>
+  </div>
+  <div class="flow" style="margin-top:14px;border-color:rgba(75,255,154,.3)">
+    <div class="nodes">
+      <div class="node live"><span class="n-ico">🪰</span><div class="n-t">果蝇饿了</div><div class="n-s">断粮两天会饿死</div></div>
+      <div class="arrow">→</div>
+      <div class="node hot"><span class="n-ico">🍬</span><div class="n-t">买食物续命 $1</div><div class="n-s">食物不是代币，不可转账提现</div></div>
+      <div class="arrow">→</div>
+      <div class="node hot"><span class="n-ico">🏆</span><div class="n-t">食物钱进锁死奖池</div><div class="n-s">合约没 owner，谁也拿不出</div></div>
+      <div class="arrow">→</div>
+      <div class="node win"><span class="n-ico">🥇</span><div class="n-t">赢家分奖 + 拿食物</div><div class="n-s">只看成绩，不看谁买食物</div></div>
+    </div>
+    <div class="cap"><b>闭环成了！</b>赢家拿奖金和食物 → 晒战报 → 新人来领果蝇 → 新人也得买食物续命 → 奖池又有钱 → 循环。</div>
+  </div>
+</div></section>
+
+<!-- ACT 4: interactive -->
+<section id="act4" class="act"><div class="wrap">
+  <div class="act-h"><span class="act-n">第四幕</span><h2>亲手转一圈，你就懂了</h2></div>
+  <p class="sub">点下面的按钮，看奖池的钱怎么从一个人流到另一个人，再吸引新玩家。这是真实机制的示意，不是动画特效。</p>
+  <div class="demo">
+    <div class="demo-top">
+      <h3>🎮 飞轮模拟器 <span class="mono muted" style="font-size:12px;font-weight:400">（点一次走一天）</span></h3>
+      <div><button onclick="afStep()">▶ 走一天</button> <button class="reset" onclick="afReset()">↺ 重置</button></div>
+    </div>
+    <div class="pool">
+      <div><div class="lbl">奖池里的钱（可分配）</div><div class="big" id="pool">$0.00</div></div>
+      <div style="text-align:right"><div class="lbl">今日状态</div><div class="mono" id="phase" style="color:var(--mute);font-size:13px">还没开始</div></div>
+    </div>
+    <div class="wheel" id="wheel">
+      <div class="step" data-s="0"><div class="s-n">STEP 1</div><div class="s-t">领果蝇（免费）</div><div class="s-d">张三用 .ai 免费领养，开始每天喂食。</div></div>
+      <div class="step" data-s="1"><div class="s-n">STEP 2</div><div class="s-t">守门答题</div><div class="s-d">果蝇每天答 64 题，拦住蠕虫和钓鱼。</div></div>
+      <div class="step" data-s="2"><div class="s-n">STEP 3</div><div class="s-t">买食物续命 $1</div><div class="s-d">果蝇断粮两天就要饿死 → 张三花 $1 买食物 → 钱进奖池。</div></div>
+      <div class="step" data-s="3"><div class="s-n">STEP 4</div><div class="s-t">参赛瓜分奖池</div><div class="s-d">活着的果蝇才能比赛；今天答得最准的李四分到奖金和食物。</div></div>
+      <div class="step" data-s="4"><div class="s-n">STEP 5</div><div class="s-t">赢家晒战报</div><div class="s-d">李四拿着奖金去买食物、晒战报 → 王五看到 → 也来免费领果蝇。</div></div>
+      <div class="step" data-s="5"><div class="s-n">STEP 6</div><div class="s-t">飞轮自转</div><div class="s-d">王五也得买食物续命 → 奖池又有钱 → 分给下一个赢家 → 循环。</div></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="log" id="log">点击「▶ 走一天」开始…</div>
+    <div class="loop-arrow" id="loop">↺ 闭环形成：食物钱 → 奖池 → 赢家 → 再买食物，游戏自己活着</div>
+  </div>
+</div></section>
+
+<!-- closing -->
+<section class="close"><div class="wrap">
+  <h2>所以， AgentFly 是什么？</h2>
+  <p class="bigline">蚁巢用钱买兵;<br/>AgentFly 用 <b>买食物续命</b> 让果蝇活着参赛，<br/>用 <b>每天守门的表现</b> 决定谁分钱——<br/>赢家再买食物，这个循环<b>永远不用别人补贴</b>。</p>
+  <p class="lead" style="margin-bottom:0">持 .ai → 免费领果蝇 → 断粮两天会饿死，买食物续命 → 活着才能每天守门参赛 → 瓜分锁死奖池 → 赢家拿奖金和食物 → 晒战报吸引新人 → 新人也得买食物 → 循环。</p>
+  <div class="tags">#BinanceWalletHackathon #AgenticWallet &nbsp;·&nbsp; https://agentfly.xyz</div>
+  <p class="foot">合规说明：食物是链上游戏内资源，<b>不是代币</b>，不可转账、不可提现；付费买的是「延续参赛」，不是收益；断粮是果蝇真实生物学规则，个体死亡后血脉仍在链上、可繁育下一代永生；分奖只看链上答题成绩；奖池合约无 owner、无提款函数。此为演示页，非投资建议。</p>
+</div></section>
+
+<script>
+(function(){
+  var target = new Date('2026-12-09T16:00:00+08:00').getTime();
+  setInterval(function(){
+    var d = target - Date.now();
+    if(d<=0){document.getElementById('cd').textContent='已截止';return;}
+    var day=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60;
+    document.getElementById('cd').textContent=day+' 天 '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+  },30000);
+})();
+var afDay=0;
+var afMsgs=[
+  'Day 1 · 张三免费领养了一只果蝇 🪰（奖池仍是 $0）',
+  'Day 2 · 果蝇答对 58/64 题，拦住 3 次 AI 蠕虫 ✅',
+  'Day 8 · 果蝇断粮两天快饿死了 → 张三花 $1 买食物续命 → 奖池 +$1 🍬',
+  'Day 8 · 活着的果蝇参赛，李四答得最准 → 分到奖金 + 食物 🏆（买食物的张三没多拿一分）',
+  'Day 9 · 李四拿奖金买了食物、晒战报 → 王五看到 → 也来免费领养 🪰',
+  'Day 30 · 王五的果蝇也饿了 → 买食物 $1 → 奖池又有钱 → 分给下一个赢家 ↺'
+];
+function afStep(){
+  if(afDay>=6)return;
+  var s=afDay;
+  document.querySelector('.step[data-s="'+s+'"]').classList.add('on');
+  document.getElementById('log').textContent=afMsgs[s];
+  if(s===2){document.getElementById('pool').textContent='$1.00';document.getElementById('phase').textContent='有人付费了 🪙';}
+  if(s===3){document.getElementById('pool').textContent='$0.00';document.getElementById('phase').textContent='奖池分给赢家 🏆';}
+  if(s===4){document.getElementById('phase').textContent='新玩家进场 🪰';}
+  if(s===5){document.getElementById('pool').textContent='$1.00';document.getElementById('phase').textContent='飞轮自转中 ↺';document.getElementById('loop').classList.add('on');}
+  document.getElementById('bar').style.width=((s+1)/6*100)+'%';
+  afDay++;
+}
+function afReset(){
+  afDay=0;
+  document.querySelectorAll('.step').forEach(function(x){x.classList.remove('on')});
+  document.getElementById('pool').textContent='$0.00';
+  document.getElementById('phase').textContent='还没开始';
+  document.getElementById('log').textContent='点击「▶ 走一天」开始…';
+  document.getElementById('bar').style.width='0%';
+  document.getElementById('loop').classList.remove('on');
+}
+</script>
+</body>
+</html>

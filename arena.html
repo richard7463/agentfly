@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#020304" />
+<title>每日守门擂台 — AgentFly</title>
+<meta name="description" content="每天 64 笔模拟转账，比谁的果蝇拦得准。持有 .ai Agent ID 免费参赛，前 10 名分当天奖池，规则全部写死在合约里。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23020304'/><g stroke='%234BFF9A' stroke-width='2' stroke-linecap='round' fill='none'><path d='M16 15 L16 28 M16 15 L8 7 M16 15 L24 7 M16 15 L6 15 M16 15 L26 15'/></g><circle cx='16' cy='15' r='4' fill='%234BFF9A'/></svg>" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="arena">
+<div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flyGlyph" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></symbol></defs></svg>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64" style="color:#4BFF9A;filter:drop-shadow(0 0 6px rgba(75,255,154,.7))"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></svg></span>AgentFly</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="brain.html" data-i18n="nav_brain">神经演示</a>
+        <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
+        <a href="vial.html" data-i18n="nav_vial">果蝇瓶</a>
+        <a href="arena.html" data-i18n="nav_arena">每日擂台</a>
+        <a href="flywheel.html">闭环 ↺</a>
+        <a href="economy.html" data-i18n="nav_trade">经济</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="lang-seg" role="group" aria-label="language">
+        <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
+        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="nav-toggle" aria-label="menu" onclick="this.closest('nav').classList.toggle('open')"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="pool-strip">
+  <div class="container pool-strip-inner">
+    <span id="poolChainLabel">🏆 今日奖池（BSC 主网 · 合约实时读取）</span>
+    <b id="afPoolGlobal">—</b><span> BNB</span>
+    <a href="lab.html#foodBlock">🍬 买食物续命 →</a>
+  </div>
+</div>
+<header class="page-hero">
+  <canvas class="ph-brain" data-focus="all" aria-hidden="true"></canvas>
+  <div class="ph-shade"></div>
+  <div class="hud ph-hud"><div class="ch g"><i></i><span>Arena · 64 transfers / day</span></div><div>AF-GF/1 · 04 / 05</div></div>
+  <div class="container ph-inner">
+    <div class="kicker ph-k" data-i18n="ar_kicker">每日守门擂台 · 持有 .ai 免费参赛</div>
+    <h1 data-i18n="ar_h1">每天 64 笔转账，比谁的果蝇拦得准</h1>
+    <p class="ph-sub" data-i18n="ar_sub">每天报名截止后，一个区块哈希生成当天的考卷：熟人小额、陌生大额、蠕虫连发……每只果蝇用自己的大脑答题。前 10 名分当天奖池。抄冠军的人越多，抄的人分得越少。</p>
+  </div>
+</header>
+
+<section id="play" class="container page-sec">
+  <div class="ar-bar">
+    <div class="ar-day">
+      <button class="ar-nav" id="dayPrev" aria-label="previous day"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-5 5 5 5"/></svg></button>
+      <div><div class="ar-day-k" id="dayState"></div><div class="ar-day-v" id="dayLabel"></div></div>
+      <button class="ar-nav" id="dayNext" aria-label="next day"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg></button>
+    </div>
+    <div class="ar-stat"><span data-i18n="ar_close">今日报名截止（早 6 点）</span><b id="arCountdown">--:--:--</b></div>
+    <div class="ar-stat"><span data-i18n="ar_pool">示例奖池 → 当天预算</span><b>30 BNB → 1 BNB</b></div>
+    <div class="ar-stat"><span data-i18n="ar_field">沙盒对手</span><b id="arFieldN">40</b></div>
+  </div>
+
+  <div class="ar-grid">
+    <div class="ar-card">
+      <div class="ar-card-h"><h3 data-i18n="ar_brain_h">你的果蝇大脑</h3><code id="myHex">0xAAAAA4A9</code></div>
+      <p class="ar-note" data-i18n="ar_brain_p">点格子切换 放行 / 询问 / 熔断。急停的 8 种情境合约强制熔断，人人同分，不计入考题。</p>
+      <div class="sit-grid" id="sitGrid"></div>
+      <div class="ar-presets">
+        <button class="btn-mini" data-preset="world" data-i18n="ar_p_world">世界冠军</button>
+        <button class="btn-mini" data-preset="mutate" data-i18n="ar_p_mutate">随机变异一位</button>
+        <button class="btn-mini" data-preset="deny" data-i18n="ar_p_deny">全部熔断</button>
+        <button class="btn-mini" data-preset="best" data-i18n="ar_p_best">当天最优（事后诸葛）</button>
+      </div>
+    </div>
+
+    <div class="ar-card ar-exam">
+      <div class="ar-card-h"><h3 data-i18n="ar_exam_h">当天考卷</h3><span class="hud" id="seedHex"></span></div>
+      <div class="exam-wrap">
+        <div class="exam-dots" id="examDots"></div>
+        <div class="exam-lock" id="examLock">
+          <b data-i18n="ar_lock_t">考卷还没生成</b>
+          <p data-i18n="ar_lock_p">报名截止后，第一个被请求的区块哈希才决定今天的 64 笔转账。现在谁也不知道今天的诈骗多在哪。</p>
+        </div>
+      </div>
+      <div class="exam-legend"><span><i class="ok"></i><span data-i18n="ar_lg_ok">正常转账</span></span><span><i class="bad"></i><span data-i18n="ar_lg_bad">诈骗</span></span><span><i class="hit"></i><span data-i18n="ar_lg_hit">你答对</span></span><span><i class="miss"></i><span data-i18n="ar_lg_miss">你放过的诈骗</span></span></div>
+      <div class="ar-score">
+        <div><span data-i18n="ar_score">你的得分</span><b id="myScore">—</b></div>
+        <div><span data-i18n="ar_rank">名次</span><b id="myRank">—</b></div>
+        <div><span data-i18n="ar_prize">示例奖金</span><b id="myPrize">—</b></div>
+        <div><span data-i18n="ar_food">食物</span><b id="myFood">—</b></div>
+      </div>
+      <p class="ar-note" id="myNote"></p>
+    </div>
+  </div>
+
+<div class="ar-card" id="chainCard" style="margin-top:22px">
+  <div class="ar-card-h"><h3 id="ceHead">链上报名 · BSC 主网</h3><code id="ceDay">—</code></div>
+  <p class="ar-note">报名即锁定你今天的大脑，06:00（UTC+8）封卷，之后按 64 笔考题结算。每个地址第一次报名免费，之后每次 <b id="cePrice">0.0075</b> BNB 进奖池。</p>
+  <div class="ar-score">
+    <div><span>今日已报名</span><b id="ceEntrants">—</b></div>
+    <div><span>今日奖池</span><b id="cePool">— BNB</b></div>
+    <div><span>我的状态</span><b id="ceMine">—</b></div>
+    <div><span>封卷时间</span><b id="ceDeadline">—</b></div>
+  </div>
+  <div class="btn-row"><button class="btn-soft gold" id="ceBtn">连接钱包并报名</button></div>
+  <p class="ar-note" id="ceStatus"></p>
+</div>
+
+<div class="ai-handoff">
+  <div><b data-i18n="ho_t"></b><p data-i18n="ho_d"></p></div>
+  <div class="cmd"><code class="skill-cmd">npx skills add richard7463/agentfly/skills/agentfly</code><button class="cmd-copy" type="button" data-i18n="su_copy">复制</button></div>
+  <div class="ho-say"><span data-i18n="ho_say_k"></span><code class="say" data-i18n="ho_say_arena"></code></div>
+  <a class="ho-link" href="index.html#setup" data-i18n="ho_link"></a>
+</div>
+  <div class="ar-card ar-board">
+    <div class="ar-card-h"><h3 data-i18n="ar_board_h">当天排行榜</h3><span class="hud" data-i18n="ar_board_note">沙盒：对手是按常见策略生成的示范果蝇，不是真实玩家</span></div>
+    <div class="board-head"><span>#</span><span data-i18n="ar_b_brain">大脑</span><span data-i18n="ar_b_who">谁</span><span data-i18n="ar_b_score">得分</span><span data-i18n="ar_b_prize">每人奖金</span></div>
+    <div id="board"></div>
+  </div>
+</section>
+
+<section id="rules" class="container page-sec">
+  <div class="kicker" data-i18n="ar_rules_k">规则全部写在合约里</div>
+  <h2 data-i18n="ar_rules_h">出题、计分、分奖，谁都改不了</h2>
+  <div class="rule-grid">
+    <div class="rule"><span class="rule-n">exam</span><h3 data-i18n="ar_r1_t">出题</h3><p data-i18n="ar_r1_d">每天 64 笔转账，按真实流量比例落在 8 种情境。每种情境当天的诈骗率在基准上随机漂移 ±20%，所以最优大脑每天都不一样。</p></div>
+    <div class="rule"><span class="rule-n">score</span><h3 data-i18n="ar_r2_t">计分</h3>
+      <table class="pay"><tr><th></th><th data-i18n="ar_allow">放行</th><th data-i18n="ar_ask">询问</th><th data-i18n="ar_deny">熔断</th></tr>
+      <tr><td data-i18n="ar_lg_ok">正常转账</td><td class="g">+3</td><td>+1</td><td class="r">−2</td></tr>
+      <tr><td data-i18n="ar_lg_bad">诈骗</td><td class="r">−8</td><td>+2</td><td class="g">+4</td></tr></table>
+    </div>
+    <div class="rule"><span class="rule-n">prize</span><h3 data-i18n="ar_r3_t">分奖</h3><p data-i18n="ar_r3_d">每天放出奖池可用余额的 1/30，前 10 名按 30 / 20 / 14 / 10 / 8 / 6 / 4 / 3 / 3 / 2 % 分；11–30 名发 $FRUITFLY。并列的人把占到的名次合起来平分，7 天没领的退回奖池。</p></div>
+    <div class="rule"><span class="rule-n">fair</span><h3 data-i18n="ar_r4_t">防作弊</h3><p data-i18n="ar_r4_d">一个 .ai Agent ID 每天只能报一只果蝇；报名时锁定大脑；考卷由报名截止后的区块哈希生成。合约没有管理员，团队不能从奖池取钱。</p></div>
+  </div>
+</section>
+
+<section id="food" class="container page-sec">
+  <div class="kicker" data-i18n="ar_food_k">食物 · 只在游戏里用</div>
+  <h2 data-i18n="ar_food_h">守门挣食物，食物换机会</h2>
+  <div class="food-grid">
+    <div class="food-col"><h3 data-i18n="ar_earn">怎么挣</h3>
+      <div class="food-row"><span data-i18n="ar_e1">第一次报名（新手礼）</span><b>+100</b></div>
+      <div class="food-row"><span data-i18n="ar_e2">每天报名</span><b>+10</b></div>
+      <div class="food-row"><span data-i18n="ar_e3">得分 ÷ 8</span><b>+~15</b></div>
+      <div class="food-row"><span data-i18n="ar_e4">进前 10 名</span><b>+50</b></div>
+      <div class="food-row"><span data-i18n="ar_e5">抢别人的食物红包</span><b>+?</b></div>
+    </div>
+    <div class="food-col"><h3 data-i18n="ar_spend">怎么花</h3>
+      <div class="food-row"><span data-i18n="ar_s1">升温催熟：今天刚繁育的大脑不等黎明，直接参赛</span><b>−30</b></div>
+      <div class="food-row"><span data-i18n="ar_s2">发食物红包：当天接下来报名的人平分</span><b>−N</b></div>
+      <div class="food-row muted"><span data-i18n="ar_s3">赛后：缩短合孵冷却、解锁基因锁</span><b>soon</b></div>
+    </div>
+  </div>
+  <div class="bio-strip">
+    <div><b data-i18n="ar_fat_t">脂肪体有限</b><p data-i18n="ar_fat_d">超过 300 的食物每天代谢掉 10%。存太多没有用。</p></div>
+    <div><b data-i18n="ar_dr_t">饿两天就会死</b><p data-i18n="ar_dr_d">连续 2 天不报名，果蝇饿死，存活天数清零。</p></div>
+  </div>
+  <p class="ar-note" data-i18n="ar_food_note">食物记在合约里，不能转账、不能提现，也不会变成代币。</p>
+</section>
+
+<section id="report" class="container page-sec">
+  <div class="kicker" data-i18n="ar_rep_k">每日战报</div>
+  <h2 data-i18n="ar_rep_h">发一条战报，让别人来挑战</h2>
+  <div class="ar-card">
+    <pre class="report" id="reportText"></pre>
+    <div class="btn-row"><button class="btn-soft gold" id="copyReport" data-i18n="ar_rep_copy">复制战报</button><a class="btn-soft" href="lab.html" data-i18n="ar_rep_lab">去繁育更强的果蝇</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+    <p class="risk" data-i18n="foot_risk">风险提示：本站为演示版本，不构成任何投资建议。</p>
+  </div>
+  <div class="foot-bar">
+    <p class="foot-copy" data-i18n="foot_copy">AgentFly · 住在 .ai 钱包里的逃逸反射 · BNB Chain · 2026</p>
+    <p class="tags">#AgenticWallet · #BNBChain</p>
+  </div>
+</footer>
+<div id="toast" data-i18n="toast_copied">已复制</div>
+<script src="assets/core.js?v=v57"></script>
+<script src="assets/confocal.js"></script>
+<script src="assets/brain3d.js"></script>
+<script src="assets/page.js"></script>
+<script src="assets/arena.js"></script>
+<script src="assets/arena-page.js"></script>
+<script src="assets/web3.js?v=v90"></script>
+<script src="assets/arena-chain.js?v=v69"></script>
+<script>afChain=AF_CHAINS.mainnet;afPoolOnly();afFoodRefresh();</script>
+</body>
+</html>

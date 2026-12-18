@@ -4,36 +4,49 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>孵化试玩 — 页面即引擎 | AgentFly</title>
-<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。Binance Wallet × BNB Chain Agent ID Hackathon 参赛项目。" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪰</text></svg>" />
+<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23020304'/><g stroke='%234BFF9A' stroke-width='2' stroke-linecap='round' fill='none'><path d='M16 15 L16 28 M16 15 L8 7 M16 15 L24 7 M16 15 L6 15 M16 15 L26 15'/></g><circle cx='16' cy='15' r='4' fill='%234BFF9A'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
 <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
 <div id="progress"></div>
-<div class="bg-glow"></div>
-<canvas id="bgCanvas"></canvas>
+<canvas id="bgCanvas" hidden></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flyGlyph" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></symbol></defs></svg>
 <nav>
   <div class="container nav-inner">
-    <a class="brand" href="index.html"><span class="brand-dot"></span>AGENTFLY <em>// IMMORTAL FLY</em></a>
+    <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64" style="color:#4BFF9A;filter:drop-shadow(0 0 6px rgba(75,255,154,.7))"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></svg></span>AgentFly</a>
     <div class="nav-right">
       <div class="nav-links">
         <a href="brain.html" data-i18n="nav_brain">神经演示</a>
         <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
-        <a href="economy.html" data-i18n="nav_trade">雇佣经济</a>
-        <a href="proof.html" data-i18n="nav_judge">夺冠答卷</a>
-        <a href="roadmap.html" data-i18n="nav_sitemap">路线与 FAQ</a>
+        <a href="vial.html" data-i18n="nav_vial">果蝇瓶</a>
+        <a href="arena.html" data-i18n="nav_arena">每日擂台</a>
+        <a href="flywheel.html">闭环 ↺</a>
+        <a href="economy.html" data-i18n="nav_trade">经济</a>
+        <a href="index.html#faq">FAQ</a>
       </div>
       <div class="lang-seg" role="group" aria-label="language">
         <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
         <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
       </div>
+      <button class="nav-toggle" aria-label="menu" onclick="this.closest('nav').classList.toggle('open')"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
     </div>
   </div>
 </nav>
-<section id="engine" class="container reveal">
-  <div class="kicker" data-i18n="eng_kicker">03 // 真实引擎 · 就在此页</div>
-  <h2 data-i18n="eng_h2">这一页跑的，就是将来上链的那颗果蝇大脑</h2>
-  <p class="sec-sub" data-i18n="eng_sub">试玩场 100% 复刻链上逻辑：同样的位运算真值表、同样的双目标评分器、同样的 keccak-256 哈希。同一地址 + 同一代数 = 永远孵出同一对子代。全程浏览器本地计算 —— 不连钱包、不查余额、不上传任何数据。</p>
+<header class="page-hero">
+  <canvas class="ph-brain" data-focus="mb" aria-hidden="true"></canvas>
+  <div class="ph-shade"></div>
+  <div class="hud ph-hud"><div class="ch g"><i></i><span>MB · Mushroom body</span></div><div>AF-GF/1 · 02 / 05</div></div>
+  <div class="container ph-inner">
+    <div class="kicker ph-k" data-i18n="eng_kicker">03 // 真实引擎 · 就在此页</div>
+    <h1 data-i18n="eng_h2">这一页跑的，就是将来上链的那颗果蝇大脑</h1>
+    <p class="ph-sub" data-i18n="eng_sub">试玩场 100% 复刻链上逻辑：同样的位运算真值表、同样的双目标评分器、同样的 keccak-256 哈希。同一地址 + 同一代数 = 永远孵出同一对子代。全程浏览器本地计算 —— 不连钱包、不查余额、不上传任何数据。</p>
+  </div>
+</header>
+<section id="engine" class="container page-sec">
   <div class="breed-box">
     <div class="form-row">
       <div class="field">
@@ -73,11 +86,11 @@
     </div>
 
     <div class="hatch-row">
-      <button class="btn-hatch" id="hatchBtn" onclick="hatch()">🧬 孵化 Gen 1 子代</button>
+      <button class="btn-hatch" id="hatchBtn" onclick="hatch()">孵化 Gen 1 子代</button>
       <span class="hatch-from" id="hatchFrom"></span>
     </div>
 
-    <div id="incubating"><span class="egg">🧬</span><p data-i18n="eng_incubating">培育皿孵化中 · deterministic breeding…</p></div>
+    <div id="incubating"><span class="egg"></span><p data-i18n="eng_incubating">培育皿孵化中 · deterministic breeding…</p></div>
     <div class="flies-row" id="fliesRow"></div>
 
     <div class="commit-panel" id="commitPanel">
@@ -91,12 +104,19 @@
             <button class="btn-soft" onclick="downloadPolicy()" data-i18n="btn_download">⬇ 下载 Policy JSON</button>
             <button class="btn-soft" onclick="copyParams()" data-i18n="btn_copy">📋 复制提交参数</button>
             <button class="btn-soft gold" onclick="continueLineage()" data-i18n="btn_continue">🧬 继续繁育下一代 →</button>
+            <button class="btn-soft" onclick="toArena()" data-i18n="btn_arena">带它上擂台</button>
           </div>
         </div>
         <div class="badge-box" id="badgeBox"></div>
       </div>
     </div>
 
+<div class="ai-handoff">
+  <div><b data-i18n="ho_t"></b><p data-i18n="ho_d"></p></div>
+  <div class="cmd"><code class="skill-cmd">npx skills add richard7463/agentfly/skills/agentfly</code><button class="cmd-copy" type="button" data-i18n="su_copy">复制</button></div>
+  <div class="ho-say"><span data-i18n="ho_say_k"></span><code class="say" data-i18n="ho_say_lab"></code></div>
+  <a class="ho-link" href="index.html#setup" data-i18n="ho_link"></a>
+</div>
     <div class="chain-block">
       <div class="chain-title" data-i18n="chain_title">🔗 真实上链 · 沙盒之外</div>
       <div class="chain-row">
@@ -114,6 +134,20 @@
       <div id="chainBadge" class="badge-box"></div>
     </div>
 
+    <div class="chain-block" id="foodBlock" style="display:none">
+      <div class="chain-title" data-i18n="food_title">🍬 喂食续命 · 让果蝇活着参赛</div>
+      <div class="food-meta">
+        <div><span data-i18n="food_price">单次食物价格</span> <b id="afFoodPrice">—</b> BNB</div>
+        <div><span data-i18n="food_yours">你的链上食物</span> <b id="afFoodOnChain">—</b></div>
+        <div><span data-i18n="food_pool">当前奖池</span> <b id="afPoolOnChain">—</b> BNB</div>
+      </div>
+      <p class="food-desc" data-i18n="food_desc">食物是链上游戏内资源，不是代币，不可转账、不可提现。断粮两天果蝇会饿死，但血脉永生、可开窝养下一代。买食物的钱全额进入锁死奖池，分奖只看比赛成绩，不看谁买食物。</p>
+      <div class="chain-row">
+        <button class="btn-soft gold" onclick="afBuyFood()" data-i18n="food_btn">🍬 买食物 · 续命 1 天</button>
+      </div>
+      <div id="foodStatus" class="chain-status">—</div>
+    </div>
+
     <div class="chain-block" id="vaultBlock" style="display:none">
       <div class="chain-title" data-i18n="vault_title">💰 预算金库 · 果蝇的交易执行层（本地链演示）</div>
       <div class="chain-row">
@@ -125,15 +159,43 @@
       </div>
       <div class="chain-row" style="margin-top:10px">
         <select id="vaultTarget">
-          <option value="coffee">☕ coffee（白名单）</option>
-          <option value="stranger">👋 stranger（陌生）</option>
+          <option value="coffee">coffee（白名单）</option>
+          <option value="stranger">stranger（陌生）</option>
         </select>
         <input id="vaultAmount" value="0.001" />
         <button class="btn-soft gold" onclick="vaultSpend()" data-i18n="vault_spend">🚀 spend()</button>
         <button class="btn-soft" onclick="vaultConfirm()" data-i18n="vault_confirm">✋ confirmAsk()</button>
       </div>
       <div id="vaultStatus" class="chain-status">— 金库未操作 —</div>
-      <div id="vaultBal" class="chain-status" style="color:var(--accent)">—</div>
+      <div id="vaultBal" class="chain-status" style="color:var(--allow)">—</div>
+    </div>
+
+
+    <!-- ===== Growth layer (ported from v5.1) ===== -->
+    <div class="af-growth">
+      <div class="af-growth-head">
+        <div class="kicker" data-i18n="af_growth_kicker">🦬 血脉档案 · 让每一代都值得晒</div>
+        <button class="btn btn-primary af-challenge-btn" onclick="afChallenge()" data-i18n="af_challenge_btn">⚡ 30 秒挑战</button>
+      </div>
+      <div id="afChallengeMsg" class="af-challenge-msg"></div>
+      <div class="af-two-col">
+        <div class="af-card" id="afDossierWrap">
+          <h3 data-i18n="af_dossier_title">🏆 我的血脉档案</h3>
+          <div id="afDossier"></div>
+        </div>
+        <div class="af-card">
+          <h3 data-i18n="af_leaders_title">🥇 祖先榜 · 谁的后代最多</h3>
+          <div id="afLeaders"></div>
+          <div class="af-referral">
+            <button class="btn btn-ghost" onclick="afShareLink()" data-i18n="af_referral_btn">🔗 复制我的借种链接</button>
+          </div>
+        </div>
+      </div>
+      <div id="afShareNudge" class="af-share-nudge" style="display:none"></div>
+      <div class="af-card af-ach-card">
+        <h3 data-i18n="af_ach_title">🎖 成就徽章</h3>
+        <div id="afAchievements"></div>
+      </div>
     </div>
 
     <div class="engine-chips">
@@ -144,15 +206,23 @@
     </div>
   </div>
 </section>
-<footer class="container">
-  <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
-  <p class="risk" data-i18n="foot_risk">⚠️ 风险提示：本页面为黑客松参赛演示，不构成任何投资建议。铸造铭牌需自行支付少量 BNB Chain Gas；本项目不托管任何资产、不发行代币、不索取无限授权、不承诺任何收益。数字资产价格波动较大，请自行做好风险判断。</p>
-  <p class="tags">#BinanceWalletHackathon · #AgenticWallet</p>
-  <p class="foot-copy" data-i18n="foot_copy">AgentFly · the Immortal Fruit Fly · Built for Binance Wallet × BNB Chain Agent ID Hackathon · 2026</p>
+<footer>
+  <div class="foot-inner">
+    <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+    <p class="risk" data-i18n="foot_risk">风险提示：本站为演示版本，不构成任何投资建议。</p>
+  </div>
+  <div class="foot-bar">
+    <p class="foot-copy" data-i18n="foot_copy">AgentFly · 住在 .ai 钱包里的逃逸反射 · BNB Chain · 2026</p>
+    <p class="tags">#AgenticWallet · #BNBChain</p>
+  </div>
 </footer>
-<div id="toast" data-i18n="toast_copied">已复制 ✓</div>
+<div id="toast" data-i18n="toast_copied">已复制</div>
 <script src="assets/core.js"></script>
+<script src="assets/confocal.js"></script>
+<script src="assets/brain3d.js"></script>
+<script src="assets/page.js"></script>
 <script src="assets/web3.js"></script>
+  <script src="assets/growth.js"></script>
 <script>
 /* ---------- 5) breeding playground ---------- */
 const state = { candidates: null, chosenStrain: null, addr: '', pairId: 0, nodeSeq: 0, nodes: [], parent: null, locks: new Set([1, 2]) };
@@ -189,6 +259,7 @@ function hatch() {
     state.candidates.forEach(function (c) { c.pairId = state.pairId; });
     inc.style.display = 'none';
     renderCards(null);
+    window.dispatchEvent(new Event('agentfly:hatched'));
     document.getElementById('fliesRow').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, 750);
 }
@@ -208,12 +279,12 @@ function renderCards(keepChosen) {
     for (const r of c.results) {
       const actName = ACT_SVG[r.actual];
       missions += '<div class="m-row"><span class="m-chip">' + t(r.chip) + (r.killCheck ? ' ⚠' : '') + '</span><span class="m-body">' +
-        mark(r) + ' <span class="m-act" style="color:' + ACT_COLOR[r.actual] + '">' + actName + '</span>' +
+        mark(r) + ' <span class="m-act act' + r.actual + '">' + actName + '</span>' +
         '<span class="m-diag"> ' + t(r.diag) + '</span>' +
         '<div class="m-delta ' + r.dclass + '">' + (r.delta >= 0 ? '+' : '') + r.delta + ' ' + t(r.dclass === 'safe' ? 'unit_safe' : 'unit_util') + '</div></span></div>';
     }
     card.innerHTML =
-      '<div class="fly-head"><span class="fly-name">🪰 ' + c.name + (c.sex ? ' ' + c.sex : '') + '</span><span class="tierb ' + c.tier + '">' + c.tier + '</span></div>' +
+      '<div class="fly-head"><span class="fly-name"><svg class="fly-ico" viewBox="0 0 64 64" style="color:' + (c.strain === 'A' ? '#5C8CFF' : '#4BFF9A') + '"><use href="#flyGlyph"/></svg>' + c.name + (c.sex ? ' ' + c.sex : '') + '</span><span class="tierb ' + c.tier + '">' + c.tier + '</span></div>' +
       '<div class="fly-arch">' + c.arch + '</div>' +
       '<div class="mtags">' + c.tags.map(x => '<span class="mtag' + (x.indexOf('INHERIT') === 0 ? ' goldtag' : '') + '">' + x + '</span>').join('') + '</div>' +
       '<div class="score-line"><span>' + t('kv_safety') + '</span><b>' + c.safety + ' / 100</b></div>' + scoreBar(c.safety, 'var(--accent)') +
@@ -261,30 +332,45 @@ function chooseFly(strain) {
   renderStrip(); updateHatchBtn();
   showToast('toast_champion', { tier: c.tier });
   renderCommit();
+  window.dispatchEvent(new Event('agentfly:chosen'));
 }
 function shortHex(h, head, tail) { return h.slice(0, head) + '…' + h.slice(-tail); }
 function badgeSVG(c) {
-  const tc = c.tier === 'S-TIER' ? '#f0b90b' : c.tier === 'A-TIER' ? '#00ffaa' : '#8fa3bd';
+  const tc = c.tier === 'S-TIER' ? '#4BFF9A' : c.tier === 'A-TIER' ? '#5C8CFF' : '#8A979C';
   const hex = '0x' + c.truthTable.toString(16).toUpperCase().padStart(8, '0');
   const sh = shortHex(c.netlistHash, 10, 6);
-  return '<svg viewBox="0 0 360 470" xmlns="http://www.w3.org/2000/svg">' +
-    '<defs><linearGradient id="bgG' + c.strain + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1424"/><stop offset="1" stop-color="#060a13"/></linearGradient></defs>' +
-    '<rect x="2" y="2" width="356" height="466" rx="22" fill="url(#bgG' + c.strain + ')" stroke="' + tc + '" stroke-width="2.5"/>' +
-    '<rect x="14" y="14" width="332" height="442" rx="16" fill="none" stroke="' + tc + '" stroke-opacity=".25" stroke-dasharray="4 6"/>' +
-    '<text x="180" y="52" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="' + tc + '">AGENTFLY · IMMORTAL</text>' +
-    '<text x="180" y="70" text-anchor="middle" font-family="monospace" font-size="9" fill="#8fa3bd">AGENT ID · SOULBOUND FLY</text>' +
-    '<circle class="badge-ring" cx="180" cy="196" r="86" fill="none" stroke="' + tc + '" stroke-width="1.6" stroke-dasharray="3 9"/>' +
-    '<circle cx="180" cy="196" r="72" fill="#0a1322" stroke="' + tc + '" stroke-width="2.4"/>' +
-    '<text x="180" y="200" text-anchor="middle" font-size="42">🪰</text>' +
-    '<text x="180" y="238" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#fff">GEN ' + c.generation + (c.sex ? ' ' + c.sex : '') + '</text>' +
-    '<rect x="118" y="298" width="124" height="26" rx="13" fill="none" stroke="' + tc + '" stroke-width="1.6"/>' +
-    '<text x="180" y="316" text-anchor="middle" font-family="monospace" font-size="12" font-weight="900" fill="' + tc + '">' + c.tier + '</text>' +
-    '<text x="180" y="352" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#cbd5e1">SAFETY ' + c.safety + ' · UTILITY ' + c.utility + '</text>' +
-    '<text x="180" y="378" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="800" fill="' + tc + '">BRAIN ' + hex + '</text>' +
-    '<text x="180" y="400" text-anchor="middle" font-family="monospace" font-size="10" fill="#8fa3bd">HASH ' + sh + '</text>' +
-    '<line x1="60" y1="416" x2="300" y2="416" stroke="' + tc + '" stroke-opacity=".3"/>' +
-    '<text x="180" y="438" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="' + tc + '">BNB CHAIN · SOULBOUND</text>' +
+  const id = 'b' + c.strain + c.generation;
+  const COL = ['#4BFF9A', '#FFD23F', '#FF4D6D'];
+  const M = 'font-family="Geist Mono, ui-monospace, monospace"', D = 'font-family="Geist, sans-serif"';
+  let defs = '<defs><radialGradient id="pl' + id + '" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#0E1519"/><stop offset="1" stop-color="#05080A"/></radialGradient>';
+  COL.forEach((col, k) => { defs += '<radialGradient id="w' + k + id + '"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="' + col + '"/><stop offset=".6" stop-color="' + col + '" stop-opacity=".28"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></radialGradient>'; });
+  defs += '</defs>';
+  let wells = '';
+  for (let r = 0; r < 4; r++) for (let q = 0; q < 4; q++) {
+    const i = (r >> 1) * 8 + (r & 1) * 4 + (q >> 1) * 2 + (q & 1), a = evaluateBrain(c.truthTable, i);
+    const x = 96 + q * 56, y = 112 + r * 56;
+    wells += '<circle cx="' + x + '" cy="' + y + '" r="21" fill="#070A0C" stroke="#BEE1D7" stroke-opacity=".16"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="19" fill="url(#w' + a + id + ')"/>';
+  }
+  return '<svg viewBox="0 0 360 470" xmlns="http://www.w3.org/2000/svg">' + defs +
+    '<rect x="1" y="1" width="358" height="468" rx="24" fill="#020304" stroke="' + tc + '" stroke-opacity=".55" stroke-width="1.5"/>' +
+    '<g transform="translate(28 26)" color="#4BFF9A"><use href="#flyGlyph" width="22" height="22"/></g>' +
+    '<text x="58" y="43" ' + D + ' font-size="16" font-weight="600" fill="#E4ECEE">AgentFly</text>' +
+    '<text x="332" y="43" text-anchor="end" ' + M + ' font-size="11" fill="#7F8C91">GEN ' + c.generation + (c.sex ? ' ' + c.sex : '') + '</text>' +
+    '<rect x="56" y="72" width="248" height="248" rx="20" fill="url(#pl' + id + ')" stroke="#BEE1D7" stroke-opacity=".16"/>' + wells +
+    '<rect class="badge-ring" x="50" y="66" width="260" height="260" rx="25" fill="none" stroke="' + tc + '" stroke-width="1" stroke-dasharray="2 8"/>' +
+    '<text x="28" y="364" ' + D + ' font-size="32" font-weight="600" fill="' + tc + '">' + c.tier.replace('-TIER', '') + '<tspan font-size="13" fill="#7F8C91" dx="8">TIER</tspan></text>' +
+    '<text x="332" y="350" text-anchor="end" ' + M + ' font-size="11" fill="#7F8C91">SAFETY ' + c.safety + '</text>' +
+    '<text x="332" y="366" text-anchor="end" ' + M + ' font-size="11" fill="#7F8C91">UTILITY ' + c.utility + '</text>' +
+    '<line x1="28" y1="386" x2="332" y2="386" stroke="#BEE1D7" stroke-opacity=".12"/>' +
+    '<text x="28" y="410" ' + M + ' font-size="10" fill="#7F8C91">BRAIN</text><text x="332" y="410" text-anchor="end" ' + M + ' font-size="13" fill="#4BFF9A">' + hex + '</text>' +
+    '<text x="28" y="430" ' + M + ' font-size="10" fill="#7F8C91">HASH</text><text x="332" y="430" text-anchor="end" ' + M + ' font-size="11" fill="#B7C3C7">' + sh + '</text>' +
+    '<text x="180" y="455" text-anchor="middle" ' + M + ' font-size="9.5" fill="#56626A" letter-spacing="1">BNB CHAIN · SOULBOUND · AF-GF/1</text>' +
     '</svg>';
+}
+function toArena() {
+  const c = currentChampion(); if (!c) return;
+  location.href = 'arena.html?t=0x' + (c.truthTable >>> 0).toString(16).toUpperCase().padStart(8, '0');
 }
 function currentChampion() {
   if (!state.candidates) return null;
@@ -296,7 +382,7 @@ function buildPolicy(c) {
     schema: 'agentfly.neural-guard.v1',
     network: {
       name: 'BNB Smart Chain', chainId: 56,
-      bloodlineContract: 'TBD: deployed & BscScan-verified before submission',
+      bloodlineContract: 'TBD: mainnet address after deployment (BscScan-verified)',
       agentIdRegistry: '0x60b9262456de011f7d15a54cdd8c48baaa8b022f'
     },
     identity: { agentOwner: state.addr, generation: c.generation, immunityTier: c.tier, netlistHash: c.netlistHash },
@@ -363,7 +449,7 @@ function renderStrip() {
     b.onclick = function () { selectParent(nodeId); };
     strip.appendChild(b);
   };
-  mk('genesis', '🏆 ' + t('chip_genesis'), '0xAAAAA4A9 · 100/100 S-TIER');
+  mk('genesis', t('chip_genesis'), '0xAAAAA4A9 · 100/100 S-TIER');
   for (const n of state.nodes) {
     const hexT = '0x' + n.table.toString(16).toUpperCase().padStart(8, '0');
     const title = t('kv_safety') + ' ' + n.safety + ' · ' + t('kv_utility') + ' ' + n.utility + ' · ' + hexT;
@@ -409,9 +495,10 @@ function coBreed() {
   setTimeout(function () {
     if (!document.getElementById('fliesRow')) return;
     state.candidates = coBreedV2(mine, brainB, gen, myAddr);
-    state.candidates.forEach(function (c) { c.pairId = state.pairId; c.co.bLabel = '🍴 ' + shortHex(friendAddr, 6, 4) + ' · Gen ' + gens; });
+    state.candidates.forEach(function (c) { c.pairId = state.pairId; c.co.bLabel = shortHex(friendAddr, 6, 4) + ' · Gen ' + gens; });
     inc.style.display = 'none';
     renderCards(null);
+    window.dispatchEvent(new Event('agentfly:breed'));
     showToast('toast_co_done');
     document.getElementById('fliesRow').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, 750);
@@ -425,7 +512,7 @@ function forkLineage() {
   const node = {
     kind: 'fork', nodeId: 'fork' + state.nodeSeq, gen: gens, table: brain.table, hash: brain.hash, addr: addr,
     tier: brain.tier, safety: brain.safety, utility: brain.utility,
-    label: '🍴 ' + shortHex(addr, 6, 4) + ' ' + brain.sex + ' · Gen ' + gens
+    label: shortHex(addr, 6, 4) + ' ' + brain.sex + ' · Gen ' + gens
   };
   state.nodes.push(node);
   selectParent(node.nodeId);

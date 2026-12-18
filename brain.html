@@ -4,36 +4,49 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>神经演示 — 0.01 秒的 Giant Fiber 反射 | AgentFly</title>
-<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。Binance Wallet × BNB Chain Agent ID Hackathon 参赛项目。" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪰</text></svg>" />
+<meta name="description" content="CZ 想要的永生果蝇，落在了 BNB Chain 上：替 .ai Agent 钱包交易、也替它守门——脑状态、记忆、交互历史全部上链，死亡只结束一代、血脉永生。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23020304'/><g stroke='%234BFF9A' stroke-width='2' stroke-linecap='round' fill='none'><path d='M16 15 L16 28 M16 15 L8 7 M16 15 L24 7 M16 15 L6 15 M16 15 L26 15'/></g><circle cx='16' cy='15' r='4' fill='%234BFF9A'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
 <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
 <div id="progress"></div>
-<div class="bg-glow"></div>
-<canvas id="bgCanvas"></canvas>
+<canvas id="bgCanvas" hidden></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flyGlyph" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></symbol></defs></svg>
 <nav>
   <div class="container nav-inner">
-    <a class="brand" href="index.html"><span class="brand-dot"></span>AGENTFLY <em>// IMMORTAL FLY</em></a>
+    <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64" style="color:#4BFF9A;filter:drop-shadow(0 0 6px rgba(75,255,154,.7))"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></svg></span>AgentFly</a>
     <div class="nav-right">
       <div class="nav-links">
         <a href="brain.html" data-i18n="nav_brain">神经演示</a>
         <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
-        <a href="economy.html" data-i18n="nav_trade">雇佣经济</a>
-        <a href="proof.html" data-i18n="nav_judge">夺冠答卷</a>
-        <a href="roadmap.html" data-i18n="nav_sitemap">路线与 FAQ</a>
+        <a href="vial.html" data-i18n="nav_vial">果蝇瓶</a>
+        <a href="arena.html" data-i18n="nav_arena">每日擂台</a>
+        <a href="flywheel.html">闭环 ↺</a>
+        <a href="economy.html" data-i18n="nav_trade">经济</a>
+        <a href="index.html#faq">FAQ</a>
       </div>
       <div class="lang-seg" role="group" aria-label="language">
         <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
         <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
       </div>
+      <button class="nav-toggle" aria-label="menu" onclick="this.closest('nav').classList.toggle('open')"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
     </div>
   </div>
 </nav>
-<section id="brain" class="container reveal">
-  <div class="kicker" data-i18n="brain_kicker">02 // 看得见的神经信号</div>
-  <h2 data-i18n="brain_h2">果蝇大脑如何在 0.01 秒内做决定？</h2>
-  <p class="sec-sub" data-i18n="brain_sub">四个真实存在的果蝇「保命神经」，对应四个钱包安全传感器。点下方场景，或直接拨动传感器开关 —— 所有结果都是本页内置真实引擎的位运算输出。</p>
+<header class="page-hero">
+  <canvas class="ph-brain" data-focus="gf" aria-hidden="true"></canvas>
+  <div class="ph-shade"></div>
+  <div class="hud ph-hud"><div class="ch g"><i></i><span>GF · Giant Fiber</span></div><div>AF-GF/1 · 01 / 05</div></div>
+  <div class="container ph-inner">
+    <div class="kicker ph-k" data-i18n="brain_kicker">02 // 看得见的神经信号</div>
+    <h1 data-i18n="brain_h2">果蝇大脑如何在 0.01 秒内做决定？</h1>
+    <p class="ph-sub" data-i18n="brain_sub">四个真实存在的果蝇「保命神经」，对应四个钱包安全传感器。点下方场景，或直接拨动传感器开关 —— 所有结果都是本页内置真实引擎的位运算输出。</p>
+  </div>
+</header>
+<section id="brain" class="container page-sec">
   <div class="circuit-stage">
     <div class="scenario-tabs">
       <button class="sc-btn active" id="tab-0" onclick="setScenario(0)" data-i18n="sc1">☕ 场景1 · 熟人店买咖啡</button>
@@ -49,6 +62,8 @@
     </div>
     <div class="circuit-layout">
       <div class="svg-box">
+        <canvas class="demo-brain" id="demoBrain" aria-hidden="true"></canvas>
+        <div class="demo-hud hud" id="demoHud"></div>
         <svg class="brain-svg" viewBox="0 0 540 300" aria-hidden="true">
           <defs>
             <filter id="glowF" x="-60%" y="-60%" width="220%" height="220%">
@@ -61,42 +76,42 @@
           <path id="w-kill" class="wire" d="M 150 250 C 240 250, 250 150, 325 150" />
           <path id="w-out" class="wire" d="M 385 150 L 445 150" />
           <g id="n-lc4">
-            <rect x="16" y="30" width="134" height="44" rx="10" fill="#101829" stroke="#334155" stroke-width="2"/>
-            <text x="83" y="49" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">⚡ LC4 盯速度</text>
-            <text x="83" y="65" fill="#94a3b8" font-size="10" text-anchor="middle" data-i18n="svg_lc4_sub">连续高频转账？</text>
+            <rect x="16" y="30" width="134" height="44" rx="10" fill="#0A0F12" stroke="#1E292E" stroke-width="2"/>
+            <text x="83" y="49" fill="#E4ECEE" font-size="12" font-weight="bold" text-anchor="middle" font-family="Geist, Noto Sans SC, sans-serif">LC4 盯速度</text>
+            <text x="83" y="65" fill="#7F8C91" font-size="10" text-anchor="middle" data-i18n="svg_lc4_sub">连续高频转账？</text>
           </g>
           <g id="n-lplc2">
-            <rect x="16" y="96" width="134" height="44" rx="10" fill="#101829" stroke="#334155" stroke-width="2"/>
-            <text x="83" y="115" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">🚨 LPLC2 盯大小</text>
-            <text x="83" y="131" fill="#94a3b8" font-size="10" text-anchor="middle" data-i18n="svg_lplc2_sub">突然大额 / 无限授权？</text>
+            <rect x="16" y="96" width="134" height="44" rx="10" fill="#0A0F12" stroke="#1E292E" stroke-width="2"/>
+            <text x="83" y="115" fill="#E4ECEE" font-size="12" font-weight="bold" text-anchor="middle" font-family="Geist, Noto Sans SC, sans-serif">LPLC2 盯大小</text>
+            <text x="83" y="131" fill="#7F8C91" font-size="10" text-anchor="middle" data-i18n="svg_lplc2_sub">突然大额 / 无限授权？</text>
           </g>
           <g id="n-mushroom">
-            <rect x="16" y="162" width="134" height="44" rx="10" fill="#101829" stroke="#334155" stroke-width="2"/>
-            <text x="83" y="181" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">🍄 蘑菇体记熟人</text>
-            <text x="83" y="197" fill="#94a3b8" font-size="10" text-anchor="middle" data-i18n="svg_mush_sub">常用白名单命中？</text>
+            <rect x="16" y="162" width="134" height="44" rx="10" fill="#0A0F12" stroke="#1E292E" stroke-width="2"/>
+            <text x="83" y="181" fill="#E4ECEE" font-size="12" font-weight="bold" text-anchor="middle" font-family="Geist, Noto Sans SC, sans-serif">蘑菇体记熟人</text>
+            <text x="83" y="197" fill="#7F8C91" font-size="10" text-anchor="middle" data-i18n="svg_mush_sub">常用白名单命中？</text>
           </g>
           <g id="n-kill">
-            <rect x="16" y="228" width="134" height="44" rx="10" fill="#101829" stroke="#334155" stroke-width="2"/>
-            <text x="83" y="247" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">🔒 紧急停止锁</text>
-            <text x="83" y="263" fill="#94a3b8" font-size="10" text-anchor="middle" data-i18n="svg_kill_sub">主人手动冻结？</text>
+            <rect x="16" y="228" width="134" height="44" rx="10" fill="#0A0F12" stroke="#1E292E" stroke-width="2"/>
+            <text x="83" y="247" fill="#E4ECEE" font-size="12" font-weight="bold" text-anchor="middle" font-family="Geist, Noto Sans SC, sans-serif">紧急停止锁</text>
+            <text x="83" y="263" fill="#7F8C91" font-size="10" text-anchor="middle" data-i18n="svg_kill_sub">主人手动冻结？</text>
           </g>
           <g id="n-gf" filter="url(#glowF)">
-            <circle cx="355" cy="150" r="34" fill="#0d1b2a" stroke="#00ffaa" stroke-width="3"/>
+            <circle cx="355" cy="150" r="34" fill="#061A10" stroke="#4BFF9A" stroke-width="3"/>
             <text x="355" y="147" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" data-i18n="svg_gf">巨型纤维</text>
-            <text x="355" y="162" fill="#00ffaa" font-size="9" text-anchor="middle">0.01s ⚡</text>
+            <text x="355" y="162" fill="#4BFF9A" font-size="9" text-anchor="middle">0.01s</text>
           </g>
           <g id="n-out">
-            <rect x="445" y="122" width="82" height="56" rx="12" fill="#0f2922" stroke="#00ffaa" stroke-width="2.5"/>
-            <text id="svg-out-en" x="486" y="147" fill="#00ffaa" font-size="13" font-weight="900" text-anchor="middle">ALLOW</text>
+            <rect x="445" y="122" width="82" height="56" rx="12" fill="#06291A" stroke="#4BFF9A" stroke-width="2.5"/>
+            <text id="svg-out-en" x="486" y="147" fill="#4BFF9A" font-size="13" font-weight="900" text-anchor="middle">ALLOW</text>
             <text id="svg-out-cn" x="486" y="164" fill="#ffffff" font-size="11" text-anchor="middle" data-i18n="svg_out_allow">丝滑放行</text>
           </g>
         </svg>
       </div>
       <div class="explain-card">
-        <div style="font-size:12px; font-family:var(--mono); color:var(--muted);" data-i18n="cur_result">当前触发结果</div>
+        <div data-i18n="cur_result">当前触发结果</div>
         <div class="res-pill res-allow" id="res-pill">ALLOW · <span data-i18n="act_allow_short">丝滑放行</span></div>
         <h3 id="res-title" style="font-size:17px; margin-bottom:8px;" data-i18n="exp_coffee_title">场景1 · 熟人咖啡店正常消费</h3>
-        <p id="res-desc" style="font-size:14px; color:#cbd5e1; margin-bottom:4px;" data-i18n="exp_coffee_desc">蘑菇体认出这是你经常光顾的咖啡店，转账频率和金额都正常，果蝇大脑直接放行，不会弹窗打扰你。</p>
+        <p id="res-desc" style="font-size:14px; color:#B7C3C7; margin-bottom:4px;" data-i18n="exp_coffee_desc">蘑菇体认出这是你经常光顾的咖啡店，转账频率和金额都正常，果蝇大脑直接放行，不会弹窗打扰你。</p>
         <div class="formula" id="formula-line">T = 0xAAAAA4A9 · i = 0b0100 (4) · y = (T ≫ 2·4) &amp; 0b11 = 0 → ALLOW</div>
         <div class="why-note" data-i18n="exp_note">💡 为什么重要？如果果蝇一律全拒绝，AI 钱包就废了。训练机制会重罚「误杀正常消费」的胆小鬼——安全与好用必须兼得。</div>
       </div>
@@ -115,14 +130,22 @@
     </div>
   </div>
 </section>
-<footer class="container">
-  <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
-  <p class="risk" data-i18n="foot_risk">⚠️ 风险提示：本页面为黑客松参赛演示，不构成任何投资建议。铸造铭牌需自行支付少量 BNB Chain Gas；本项目不托管任何资产、不发行代币、不索取无限授权、不承诺任何收益。数字资产价格波动较大，请自行做好风险判断。</p>
-  <p class="tags">#BinanceWalletHackathon · #AgenticWallet</p>
-  <p class="foot-copy" data-i18n="foot_copy">AgentFly · the Immortal Fruit Fly · Built for Binance Wallet × BNB Chain Agent ID Hackathon · 2026</p>
+<footer>
+  <div class="foot-inner">
+    <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+    <p class="risk" data-i18n="foot_risk">风险提示：本站为演示版本，不构成任何投资建议。</p>
+  </div>
+  <div class="foot-bar">
+    <p class="foot-copy" data-i18n="foot_copy">AgentFly · 住在 .ai 钱包里的逃逸反射 · BNB Chain · 2026</p>
+    <p class="tags">#AgenticWallet · #BNBChain</p>
+  </div>
 </footer>
-<div id="toast" data-i18n="toast_copied">已复制 ✓</div>
+<div id="toast" data-i18n="toast_copied">已复制</div>
 <script src="assets/core.js"></script>
+<script src="assets/confocal.js"></script>
+<script src="assets/brain3d.js"></script>
+<script src="assets/page.js"></script>
+<script src="assets/demo3d.js"></script>
 <script>
 /* ---------- 4) live circuit + truth matrix ---------- */
 const bits = { lc4: false, lplc2: false, mushroom: true, kill: false };
@@ -160,7 +183,7 @@ function refreshCircuit() {
     document.getElementById('tgl-' + k).classList.toggle('on', bits[k]);
   });
   const wireCfg = { lc4: 'danger', lplc2: 'warn', mushroom: 'safe', kill: 'blue' };
-  const nodeCfg = { lc4: ['pulse-danger', '#2c0b12', '#ff4757'], lplc2: ['pulse-warn', '#2b1d0a', '#ffa502'], mushroom: ['pulse-safe', '#0f2922', '#00ffaa'], kill: ['pulse-blue', '#0a1a2e', '#38bdf8'] };
+  const nodeCfg = { lc4: ['pulse-danger', '#2A0A12', '#FF4D6D'], lplc2: ['pulse-warn', '#2A2306', '#FFD23F'], mushroom: ['pulse-safe', '#06291A', '#4BFF9A'], kill: ['pulse-blue', '#0B1733', '#5C8CFF'] };
   ['lc4', 'lplc2', 'mushroom', 'kill'].forEach(k => {
     const wire = document.getElementById('w-' + k);
     const node = document.getElementById('n-' + k);
@@ -173,7 +196,7 @@ function refreshCircuit() {
       wire.setAttribute('class', 'wire');
       node.setAttribute('class', '');
       const rect = node.querySelector('rect');
-      rect.setAttribute('fill', '#101829'); rect.setAttribute('stroke', '#334155');
+      rect.setAttribute('fill', '#0A0F12'); rect.setAttribute('stroke', '#1E292E');
     }
   });
   document.getElementById('w-out').setAttribute('class', 'wire ' + ACT_FLOW[act]);
@@ -181,7 +204,7 @@ function refreshCircuit() {
   gf.querySelector('circle').setAttribute('stroke', color);
   gf.querySelector('text:nth-child(3)').setAttribute('fill', color);
   const outRect = document.getElementById('n-out').querySelector('rect');
-  const tint = act === 0 ? '#0f2922' : act === 1 ? '#2b1d0a' : '#2c0b12';
+  const tint = act === 0 ? '#06291A' : act === 1 ? '#2A2306' : '#2A0A12';
   outRect.setAttribute('fill', tint); outRect.setAttribute('stroke', color);
   const en = document.getElementById('svg-out-en');
   en.textContent = ACT_SVG[act]; en.setAttribute('fill', color);
@@ -198,6 +221,7 @@ function refreshCircuit() {
   document.getElementById('formula-line').innerHTML =
     'T = 0xAAAAA4A9 · i = 0b' + b4 + ' (' + idx + ') · y = (T ≫ 2·' + idx + ') &amp; 0b11 = ' + act + ' → ' + ACT_SVG[act];
   document.querySelectorAll('#matrixGrid .cell').forEach(c => c.classList.toggle('on', +c.dataset.i === idx));
+  if (window.demo3d) window.demo3d(bits, act, idx);
 }
 function buildMatrix() {
   const grid = document.getElementById('matrixGrid');

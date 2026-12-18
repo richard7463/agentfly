@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#020304" />
+<title>我的果蝇瓶 — AgentFly</title>
+<meta name="description" content="每天喂一次，第二天开出一窝小果蝇：白眼、卷翅、触角足……集齐真实的果蝇突变图鉴。只要你每天来，它就永生。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23020304'/><g stroke='%234BFF9A' stroke-width='2' stroke-linecap='round' fill='none'><path d='M16 15 L16 28 M16 15 L8 7 M16 15 L24 7 M16 15 L6 15 M16 15 L26 15'/></g><circle cx='16' cy='15' r='4' fill='%234BFF9A'/></svg>" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="vial">
+<div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flyGlyph" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></symbol></defs></svg>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64" style="color:#4BFF9A;filter:drop-shadow(0 0 6px rgba(75,255,154,.7))"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></svg></span>AgentFly</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="brain.html" data-i18n="nav_brain">神经演示</a>
+        <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
+        <a href="vial.html" data-i18n="nav_vial">果蝇瓶</a>
+        <a href="arena.html" data-i18n="nav_arena">每日擂台</a>
+        <a href="flywheel.html">闭环 ↺</a>
+        <a href="economy.html" data-i18n="nav_trade">经济</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="lang-seg" role="group" aria-label="language">
+        <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
+        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="nav-toggle" aria-label="menu" onclick="this.closest('nav').classList.toggle('open')"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="pool-strip">
+  <div class="container pool-strip-inner">
+    <span>🏆 链上奖池（BSC Testnet）</span>
+    <b id="afPoolGlobal">—</b><span> BNB</span>
+    <a href="lab.html#foodBlock">🍬 买食物续命 →</a>
+  </div>
+</div>
+<header class="page-hero">
+  <canvas class="ph-brain" data-focus="mb" aria-hidden="true"></canvas>
+  <div class="ph-shade"></div>
+  <div class="hud ph-hud"><div class="ch g"><i></i><span>Vial · F1 brood / day</span></div><div>AF-GF/1 · 03 / 05</div></div>
+  <div class="container ph-inner">
+    <div class="kicker ph-k" data-i18n="v_kicker">我的果蝇瓶</div>
+    <h1 data-i18n="v_h1">只要你每天来，它就永生</h1>
+    <p class="ph-sub" data-i18n="v_sub">每天喂一次（报名擂台），第二天早上 6 点开出一窝 3 只小果蝇，可能带着真实的突变：白眼、卷翅、触角足……连续两天不喂，它就会饿死。</p>
+  </div>
+</header>
+
+<section id="vialTop" class="container page-sec">
+  <div class="vial-addr">
+    <input id="vAddr" spellcheck="false" autocomplete="off" placeholder="0x… Agentic Wallet" />
+    <button class="btn-mini" id="vGo" data-i18n="v_go">查看</button>
+    <button class="btn-mini" id="vDemo" data-i18n="v_demo">看示例</button>
+    <span class="vial-note" data-i18n="v_addr_note">只读链上数据，不连接钱包、不签名。只看你自己的地址。</span>
+  </div>
+  <div class="vial-mode" id="vMode"></div>
+
+  <div class="vial-grid">
+    <div class="v-card v-life">
+      <div class="v-k" data-i18n="v_alive">已存活</div>
+      <div class="v-big"><b id="vAlive">—</b><span data-i18n="v_days">天</span></div>
+      <div class="v-status" id="vStatus"></div>
+      <div class="v-meta">
+        <div><span data-i18n="v_best">最长纪录</span><b id="vBest">—</b></div>
+        <div><span data-i18n="v_food">食物</span><b id="vFood">—</b></div>
+        <div><span data-i18n="v_gen">当前一代</span><b id="vGen">—</b></div>
+      </div>
+    </div>
+    <div class="v-card v-current">
+      <div class="v-k" data-i18n="v_current">正在养的这只</div>
+      <div id="vCurSpec"></div>
+      <div class="v-cur-name" id="vCurName"></div>
+    </div>
+    <div class="v-card v-title">
+      <div class="v-k" data-i18n="v_title">称号</div>
+      <div class="v-title-v" id="vTitle">—</div>
+      <div class="v-prog"><i id="vProg"></i></div>
+      <div class="v-prog-t" id="vProgT"></div>
+    </div>
+  </div>
+</section>
+
+<section id="brood" class="container page-sec">
+  <div class="brood-head">
+    <div><span class="kicker" data-i18n="v_brood_k">开窝</span><h2 id="vBroodH" data-i18n="v_brood_h">今天的一窝</h2></div>
+    <div class="brood-actions"><button class="btn-mini" id="vReplay" data-i18n="v_replay">再开一次</button><button class="btn-mini" id="vSkip" data-i18n="v_skip">跳过动画</button></div>
+  </div>
+  <div class="brood-row" id="vBrood"></div>
+  <div class="brood-empty" id="vBroodEmpty"></div>
+  <div class="brood-hist" id="vHist"></div>
+</section>
+
+<section id="dex" class="container page-sec">
+  <div class="sec-head">
+    <div><span class="kicker" data-i18n="v_dex_k">突变图鉴</span><h2 data-i18n="v_dex_h">十个真实的果蝇突变</h2></div>
+    <p data-i18n="v_dex_p">每一个都来自真实的遗传学研究。开到过的会点亮；带突变的果蝇上链后，它的后代有更大机会继承同样的突变。</p>
+  </div>
+  <div class="dex-grid" id="vDex"></div>
+</section>
+
+<section class="container page-sec">
+  <div class="ai-handoff">
+    <div><b data-i18n="ho_t">用你的 AI 上链</b><p data-i18n="v_ho_d">喂食、开窝、把喜欢的那只上链，都是对你的 AI 说一句话。每一笔都在币安 App 里由你确认。</p></div>
+    <div class="cmd"><code class="skill-cmd">npx skills add richard7463/agentfly/skills/agentfly</code><button class="cmd-copy" type="button" data-i18n="su_copy">复制</button></div>
+    <div class="ho-say"><span data-i18n="ho_say_k">对 AI 说</span><code class="say" data-i18n="v_say1">「早安果蝇」</code><code class="say" data-i18n="v_say2">「开窝」</code></div>
+    <a class="ho-link" href="index.html#setup" data-i18n="ho_link">第一次用？三分钟开始</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+    <p class="risk" data-i18n="foot_risk">风险提示：本站为演示版本，不构成任何投资建议。</p>
+  </div>
+  <div class="foot-bar">
+    <p class="foot-copy" data-i18n="foot_copy">AgentFly · 住在 .ai 钱包里的逃逸反射 · BNB Chain · 2026</p>
+    <p class="tags">#AgenticWallet · #BNBChain</p>
+  </div>
+</footer>
+<div id="toast" data-i18n="toast_copied">已复制</div>
+<script src="assets/core.js"></script>
+<script src="assets/confocal.js"></script>
+<script src="assets/brain3d.js"></script>
+<script src="assets/page.js"></script>
+<script src="assets/arena.js"></script>
+<script src="assets/brood.js"></script>
+<script src="assets/specimen.js"></script>
+<script src="assets/vial-data.js"></script>
+<script src="assets/vial-page.js"></script>
+<script src="assets/web3.js"></script>
+<script>afChain=AF_CHAINS.testnet;afPoolOnly();</script>
+</body>
+</html>
