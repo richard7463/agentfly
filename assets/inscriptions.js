@@ -224,7 +224,13 @@
     if (!window.ethereum) return Promise.reject(new Error('wallet not found'));
     return window.ethereum.request({ method: 'eth_estimateGas', params: [tx] }).then(function (est) {
       tx.gas = '0x' + ((BigInt(est) * 3n) / 2n).toString(16);
-    }).catch(function () { if (!tx.gas) tx.gas = '0x' + BigInt(fallbackGas || 600000).toString(16); })
+    }).catch(function (e) {
+      var m = (e && (e.message || e.shortMessage)) || String(e);
+      if (/revert|execution|invalid|expired|already|mismatch|insufficient|denied/i.test(m)) {
+        throw new Error('Transaction would revert (not sent): ' + m);
+      }
+      if (!tx.gas) tx.gas = '0x' + BigInt(fallbackGas || 600000).toString(16);
+    })
       .then(function () { return window.ethereum.request({ method: 'eth_sendTransaction', params: [tx] }); })
       .then(function (hash) { return pollReceipt(hash).then(function (rc) { if (rc.status !== '0x1') throw new Error('transaction reverted'); return { hash: hash, receipt: rc }; }); });
   }
