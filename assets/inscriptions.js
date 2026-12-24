@@ -6,8 +6,8 @@
     chainId: 56,
     rpc: ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.binance.org', 'https://bsc.blockrazor.xyz'],
     bloodline: '0x3ffbB26b18fBbabFDDf6028604855B397687C573',
-    brains: '0xAf5d5a4279cd1C48BC794b6099F9bD88d75BCa33',
-    deployBlock: 141163199,
+    brains: '0xa5687AD1F565bbd5e03c97A63B2a1Aa57f71eC98',
+    deployBlock: 141165720,
     selInscribe: '0x2c631119',   // inscribe(uint256,uint32,bytes)
     selPreview: '0x9217dd6d',    // preview(uint256,uint32)
     selLineOf: '0x82a4c7ff',     // lineOf(address)
@@ -16,6 +16,7 @@
     selLineBrain: '0x167e4c57',  // lineBrain(uint256,uint32)
     selTotal: '0xfa7047b6',      // totalInscribed()
     selTotalSupply: '0x18160ddd', // totalSupply()
+    selFee: '0xddca3f43',         // fee()
     topic: '0x1c527ee06d0f1f51f2026b26406a0418ef4a7f6c729b240b37b72247b79926a8'
   };
 
@@ -52,6 +53,16 @@
   }
   function call(to, data) { return rpc('eth_call', [{ to: to, data: data }, 'latest']); }
   function contractReady() { return /^0x[0-9a-fA-F]{40}$/.test(CFG.brains) && CFG.deployBlock > 0; }
+  var FEE_WEI = 2200000000000000n;
+  function feeBnb() { return (Number(FEE_WEI) / 1e18).toFixed(4).replace(/0+$/, '').replace(/\.$/, ''); }
+  function feeLabel() { return feeBnb() + ' BNB (≈ $1)'; }
+  function feeBtnText() { return tr('付费刻成铭文', 'Inscribe (paid)') + ' · ' + feeBnb() + ' BNB + gas'; }
+  function loadFee() {
+    if (!contractReady()) return Promise.resolve();
+    return call(CFG.brains, CFG.selFee).then(function (r) {
+      if (r) { var v = BigInt(r); if (v > 0n) FEE_WEI = v; }
+    }).catch(function () {});
+  }
 
   /* ---------------- event log parsing ---------------- */
   var EVENTS = [];
@@ -236,7 +247,7 @@
     var done = eventsByBrain[c.line + ':' + c.gen];
     var action = done
       ? '<a href="#ins-card-' + done.number + '">' + tr('已刻为铭文 #', 'Inscribed as #') + String(done.number).padStart(3, '0') + ' ✓</a>'
-      : '<button type="button" class="btn-soft gold" data-ins-line="' + c.line + '" data-ins-gen="' + c.gen + '">' + tr('刻成铭文', 'Inscribe brain') + ' · gas ≈ 0.00001 BNB</button>';
+      : '<button type="button" class="btn-soft gold" data-ins-line="' + c.line + '" data-ins-gen="' + c.gen + '">' + feeBtnText() + '</button>';
     return '<div class="ins-card">' +
       '<div class="ins-card-top"><span class="ins-num">GEN ' + c.gen + '</span><span class="ins-line">LINE ' + c.line + '</span></div>' +
       tableGrid(c.b.table) +
@@ -297,8 +308,8 @@
 
   function setWalletHtml(html) { var w = $('insWallet'); if (w) w.innerHTML = html; }
   function defaultWalletText() {
-    return tr('还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文。',
-      'Wallet not connected. Connect to see every generation in your bloodline and inscribe any of them as an AGENTFLY-20 inscription.');
+    return tr('还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文（付费 lane：' + feeLabel() + ' + gas）。',
+      'Wallet not connected. Connect to see every generation in your bloodline and inscribe any of them as an AGENTFLY-20 inscription (paid lane: ' + feeLabel() + ' + gas).');
   }
 
   function switchToBsc() {
@@ -402,7 +413,7 @@
             var done = eventsByBrain[c.line + ':' + c.gen];
             var action = done
               ? '<a href="#ins-card-' + done.number + '">' + tr('已刻为铭文 #', 'Inscribed as #') + String(done.number).padStart(3, '0') + ' ✓</a>'
-              : '<button type="button" class="btn-soft gold" data-ins-line="' + c.line + '" data-ins-gen="' + c.gen + '">' + tr('刻成铭文', 'Inscribe brain') + ' · gas ≈ 0.00001 BNB</button>';
+              : '<button type="button" class="btn-soft gold" data-ins-line="' + c.line + '" data-ins-gen="' + c.gen + '">' + feeBtnText() + '</button>';
             return '<div class="ins-card">' +
               '<div class="ins-card-top"><span class="ins-num">GEN ' + c.gen + '</span><span class="ins-line">LINE ' + c.line + '</span></div>' +
               tableGrid(c.b.table) +
@@ -455,9 +466,9 @@
     if (!contractReady()) { toast(tr('合约尚未部署', 'Contract not deployed yet')); return; }
     if (btn) { btn.disabled = true; btn.textContent = tr('获取链上铭文…', 'Building payload…'); }
     var payload = '', tx = null;
-    return fetchPreview(line, gen).then(function (p) {
-      payload = p;
-      tx = { from: acct, to: CFG.brains, value: '0x0', data: encodeInscribe(line, gen, payload) };
+    return Promise.all([fetchPreview(line, gen), loadFee()]).then(function (res) {
+      payload = res[0];
+      tx = { from: acct, to: CFG.brains, value: '0x' + FEE_WEI.toString(16), data: encodeInscribe(line, gen, payload) };
       if (btn) btn.textContent = tr('估算 gas…', 'Estimating gas…');
       if (window.ethereum) {
         return window.ethereum.request({ method: 'eth_estimateGas', params: [tx] }).then(function (est) {
@@ -466,7 +477,7 @@
       }
     }).then(function () {
       if (btn) btn.textContent = tr('在钱包中确认…', 'Confirm in wallet…');
-      setStatus(tr('在钱包中确认铭文交易（gas 约 0.00001 BNB）…', 'Confirm the inscription transaction in your wallet (gas ≈ 0.00001 BNB)…'));
+      setStatus(tr('在钱包中确认铭文交易：' + feeLabel() + ' + gas…', 'Confirm the inscription transaction in your wallet: ' + feeLabel() + ' + gas…'));
       return window.ethereum.request({ method: 'eth_sendTransaction', params: [tx] });
     }).then(function (hash) {
       if (btn) btn.textContent = tr('等待链上确认…', 'Confirming on-chain…');
@@ -492,7 +503,7 @@
     }).catch(function (e) {
       var msg = (e && e.message) ? e.message : String(e);
       setStatus(tr('铭文失败：', 'Inscription failed: ') + esc(msg), 'bad');
-      if (btn) { btn.disabled = false; btn.textContent = tr('刻成铭文', 'Inscribe brain') + ' · gas ≈ 0.00001 BNB'; }
+      if (btn) { btn.disabled = false; btn.textContent = feeBtnText(); }
     });
   }
 
@@ -545,6 +556,7 @@
 
   function boot() {
     applyLang();
+    loadFee().then(function () { renderGallery(); loadAllBrains(); });
     var cb = $('insConnect');
     if (cb) cb.onclick = function () { if (acct) { /* reconnect / refresh */ } connect(); };
     var arb = $('insAllRefresh');

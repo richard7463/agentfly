@@ -53,7 +53,7 @@
   <div class="ins-stats">
     <div class="ins-stat"><span data-z="已刻铭文" data-e="Brains inscribed">已刻铭文</span><b id="insCount">—</b></div>
     <div class="ins-stat"><span data-z="铭文标准" data-e="Standard">铭文标准</span><b>AGENTFLY-20</b></div>
-    <div class="ins-stat"><span data-z="铭文成本" data-e="Inscription cost">铭文成本</span><b data-z="≈ 0.00001 BNB gas（刻的人付）" data-e="≈ 0.00001 BNB gas (paid by inscriber)">≈ 0.00001 BNB gas（刻的人付）</b></div>
+    <div class="ins-stat"><span data-z="铭文成本" data-e="Inscription cost">铭文成本</span><b data-z="0.0022 BNB ≈ $1 + gas（付费 lane）" data-e="0.0022 BNB ≈ $1 + gas (paid lane)">0.0022 BNB ≈ $1 + gas（付费 lane）</b></div>
     <div class="ins-stat"><span data-z="总量 / 规则" data-e="Supply / rule">总量 / 规则</span><b data-z="21,000 张 · 每颗大脑 1 次" data-e="21,000 total · 1 per brain">21,000 张 · 每颗大脑 1 次</b></div>
   </div>
 
@@ -65,7 +65,7 @@
       </div>
       <button type="button" id="insConnect" class="btn btn-primary" data-z="连接钱包" data-e="Connect wallet">连接钱包</button>
     </div>
-    <div id="insWallet" class="ins-wallet" data-z="还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文。" data-e="Wallet not connected. Connect to see every generation in your bloodline and inscribe any of them as an AGENTFLY-20 inscription.">还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文。</div>
+    <div id="insWallet" class="ins-wallet" data-z="还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文（付费 lane，约 $1 + gas）。" data-e="Wallet not connected. Connect to see every generation in your bloodline and inscribe any of them as an AGENTFLY-20 inscription (paid lane, ~$1 + gas).">还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文（付费 lane，约 $1 + gas）。</div>
     <div id="insMyBrains" class="ins-grid"></div>
   </div>
 </section>
@@ -78,7 +78,7 @@
     </div>
     <button type="button" id="insAllRefresh" class="btn-soft" data-z="刷新果蝇列表" data-e="Refresh flies">刷新果蝇列表</button>
   </div>
-  <p class="ins-note" style="margin-bottom:16px" data-z="每颗未刻的大脑都可以由任何人发起铭文：只需付 BNB 网络费（约 0.00001 BNB，约 $0.005），没有其他费用；铭文仍归属该血脉的 keeper。没有自己的果蝇也可以在这里测试。" data-e="Any un-inscribed brain can be engraved by anyone: you only pay the BNB network fee (~0.00001 BNB, about $0.005); the inscription is still attributed to the line keeper. No fly of your own needed to test.">每颗未刻的大脑都可以由任何人发起铭文：只需付 BNB 网络费（约 0.00001 BNB，约 $0.005），没有其他费用；铭文仍归属该血脉的 keeper。没有自己的果蝇也可以在这里测试。</p>
+  <p class="ins-note" style="margin-bottom:16px" data-z="付费 lane（与 STAVE-20 一致）：每刻一颗大脑付 0.0022 BNB（约 $1）到 treasury，外加约 0.00001 BNB 的 BNB Chain 网络费；铭文归属该血脉的 keeper。没有自己的果蝇也可以在这里付费刻任何一颗未刻的大脑。" data-e="Paid lane (same as STAVE-20): 0.0022 BNB (~$1) per inscription goes to the treasury, plus ~0.00001 BNB BNB Chain network gas; the inscription is attributed to the line keeper. No fly of your own needed — anyone can pay to inscribe any un-inscribed brain.">付费 lane（与 STAVE-20 一致）：每刻一颗大脑付 0.0022 BNB（约 $1）到 treasury，外加约 0.00001 BNB 的 BNB Chain 网络费；铭文归属该血脉的 keeper。没有自己的果蝇也可以在这里付费刻任何一颗未刻的大脑。</p>
   <div id="insAllBrains" class="ins-grid"><p class="ins-empty" data-z="读取链上果蝇中…" data-e="Reading on-chain flies…">读取链上果蝇中…</p></div>
 </section>
 
