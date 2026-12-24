@@ -18,9 +18,10 @@
 - Verification: the JSON is passed in transaction calldata, checked byte-for-byte by the contract against the contract-derived payload, emitted in the Inscribed event log, and its keccak256 hash is committed in inscriptionHashOf(number). Anyone can call verify(number, payload).
 - On-chain state: numberOf(line,gen), inscriptionHashOf(number), laneOf(number) (0 paid, 1 free tweet, 2 agent), totalInscribed, freeInscribed, agentInscribed; keeper and inscriber are recorded in the BrainInscribed event.
 - Rules enforced by contract: MAX_INSCRIPTIONS = 21,000, FREE_CAP = 3,000, immutable openAt time lock (now passed), no admin, no upgrade key, no withdrawal path, no per-inscription storage rent.
+- Effective free tweet lane cap: 300 (server-enforced: only 300 free vouchers are ever signed, 1 per X account per day).
 
 ## Three lanes (all open)
-1. Free — tweet verification: post a verification tweet for your X handle, verified via X oEmbed; one per X account per day; 3,000 total free cap; server signs a wallet-bound voucher; redeem on-chain with gas only.
+1. Free — tweet verification: post a verification tweet for your X handle, verified via X oEmbed; one per X account per day; 300 total free cap (server-enforced); server signs a wallet-bound voucher; redeem on-chain with gas only.
 2. Paid — 0.0022 BNB (~$1) per inscription to the treasury; quantity supported: choose N and inscribe N un-inscribed brains in one transaction; excess value refunded automatically; max 50 per tx; no per-wallet cap, only the 21,000 supply cap.
 3. AI Agent — MCP free: AI solves 40–52 steps of real NAND netlist work (100 netlists per step); final circuit verified bit-by-bit; server issues a free wallet-bound voucher; redeem on-chain with gas only.
 
