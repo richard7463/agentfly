@@ -498,7 +498,7 @@ Object.assign(I18N.en, {"nav_s1": "How the brain works", "nav_s2": "Neural demo"
 })();
 
 let LANG = 'en';   // default English, switchable to Chinese
-try { LANG = localStorage.getItem('agentfly-lang') || 'en'; } catch (e) {}
+try { LANG = localStorage.getItem('agentfly-lang-v2') || 'en'; } catch (e) {}
 /* 可调价格：合约里运营方可以在上限内改（唤醒 / 立即孵化 / 加餐）。文案里写 {p_wake} 等占位符，
    页面加载后 vial-data.js 从链上读当前价格并重新渲染；读不到就用下面的默认值。 */
 window.AF_PRICE = window.AF_PRICE || { p_wake: '0.005', p_rush: '0.001', p_food: '0.001', p_foodn: '20', p_enter: '0.0075' };
@@ -510,7 +510,7 @@ function t(key, params) {
 }
 function setLang(l) {
   LANG = l;
-  try { localStorage.setItem('agentfly-lang', l); } catch (e) {}
+  try { localStorage.setItem('agentfly-lang-v2', l); } catch (e) {}
   document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
   document.getElementById('langZh').classList.toggle('on', l === 'zh');
   document.getElementById('langEn').classList.toggle('on', l === 'en');

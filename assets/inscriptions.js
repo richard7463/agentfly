@@ -17,7 +17,7 @@
   };
 
   var $ = function (id) { return document.getElementById(id); };
-  var lang = function () { return typeof LANG !== 'undefined' ? LANG : 'zh'; };
+  var lang = function () { return typeof LANG !== 'undefined' ? LANG : 'en'; };
   var tr = function (zh, en) { return lang() === 'en' ? en : zh; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var short = function (a, n) { n = n || 4; return a ? a.slice(0, 2 + n) + '…' + a.slice(-4) : '—'; };
