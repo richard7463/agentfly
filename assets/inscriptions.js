@@ -15,6 +15,7 @@
     selKeeperOf: '0xa1735825',   // keeperOf(uint256)
     selLineBrain: '0x167e4c57',  // lineBrain(uint256,uint32)
     selTotal: '0xfa7047b6',      // totalInscribed()
+    selTotalSupply: '0x18160ddd', // totalSupply()
     topic: '0x1c527ee06d0f1f51f2026b26406a0418ef4a7f6c729b240b37b72247b79926a8'
   };
 
@@ -231,6 +232,65 @@
     }).catch(function () { el.textContent = String(EVENTS.length); });
   }
 
+  function flyBrainCardHtml(c) {
+    var done = eventsByBrain[c.line + ':' + c.gen];
+    var action = done
+      ? '<a href="#ins-card-' + done.number + '">' + tr('已刻为铭文 #', 'Inscribed as #') + String(done.number).padStart(3, '0') + ' ✓</a>'
+      : '<button type="button" class="btn-soft gold" data-ins-line="' + c.line + '" data-ins-gen="' + c.gen + '">' + tr('刻成铭文', 'Inscribe brain') + ' · gas ≈ 0.00001 BNB</button>';
+    return '<div class="ins-card">' +
+      '<div class="ins-card-top"><span class="ins-num">GEN ' + c.gen + '</span><span class="ins-line">LINE ' + c.line + '</span></div>' +
+      tableGrid(c.b.table) +
+      '<div class="ins-meta">' +
+        '<div>table <code>' + fmtTable(c.b.table) + '</code></div>' +
+        '<div>safety <code>' + c.b.safety + '</code> · utility <code>' + c.b.utility + '</code></div>' +
+        '<div>netlist <code>' + esc(c.b.netlistHash.slice(0, 18)) + '…</code></div>' +
+      '</div>' +
+      '<div class="ins-card-actions">' + action + '</div>' +
+      '</div>';
+  }
+
+  function loadAllBrains() {
+    var box = $('insAllBrains');
+    if (!box) return Promise.resolve();
+    if (!contractReady()) { box.innerHTML = '<p class="ins-empty">' + tr('合约尚未部署', 'Contract not deployed yet') + '</p>'; return Promise.resolve(); }
+    box.innerHTML = '<p class="ins-empty">' + tr('读取链上果蝇中…', 'Reading on-chain flies…') + '</p>';
+    return call(CFG.bloodline, CFG.selTotalSupply).then(function (r) {
+      var total = Number(BigInt(r || '0x0'));
+      var lines = [];
+      for (var i = 1; i <= total; i++) lines.push(i);
+      if (!lines.length) return [];
+      var out = [], idx = 0;
+      function worker() {
+        if (idx >= lines.length) return Promise.resolve();
+        var line = lines[idx++];
+        return call(CFG.bloodline, CFG.selGenCount + hexUint(line)).then(function (c) {
+          var n = Number(BigInt(c || '0x0'));
+          var p = Promise.resolve();
+          for (var g = 1; g <= n; g++) {
+            (function (gen) {
+              p = p.then(function () {
+                return call(CFG.bloodline, CFG.selLineBrain + hexUint(line) + hexUint(gen)).then(function (br) {
+                  out.push({ line: line, gen: gen, b: decodeBrain(br) });
+                }).catch(function () {});
+              });
+            })(g);
+          }
+          return p;
+        }).then(worker).catch(worker);
+      }
+      var ws = [];
+      for (var w = 0; w < 6; w++) ws.push(worker());
+      return Promise.all(ws).then(function () { return out; });
+    }).then(function (cards) {
+      if (!cards.length) { box.innerHTML = '<p class="ins-empty">' + tr('链上还没有大脑', 'No brains on chain yet') + '</p>'; return; }
+      cards.sort(function (a, b) { return a.line - b.line || a.gen - b.gen; });
+      box.innerHTML = cards.map(flyBrainCardHtml).join('');
+      bindInscribeButtons();
+    }).catch(function (e) {
+      box.innerHTML = '<p class="ins-empty">' + tr('读取失败：', 'Read failed: ') + esc(e.message || e) + '</p>';
+    });
+  }
+
   /* ---------------- wallet + my fly ---------------- */
   var acct = null;
   var myStatus = { cls: '', msg: '' };
@@ -418,6 +478,7 @@
       return loadEvents(true).then(function () {
         renderGallery();
         renderStats();
+        loadAllBrains();
         return refreshMine();
       }).then(function () {
         var ev = eventsByBrain[line + ':' + gen];
@@ -486,11 +547,13 @@
     applyLang();
     var cb = $('insConnect');
     if (cb) cb.onclick = function () { if (acct) { /* reconnect / refresh */ } connect(); };
+    var arb = $('insAllRefresh');
+    if (arb) arb.onclick = function () { arb.disabled = true; loadAllBrains().then(function () { arb.disabled = false; }); };
     var rb = $('insRefresh');
     if (rb) rb.onclick = function () {
       rb.disabled = true;
       toast(tr('刷新链上账本…', 'Refreshing on-chain ledger…'));
-      loadEvents(false).then(function () { renderGallery(); renderStats(); if (acct) refreshMine(); })
+      loadEvents(false).then(function () { renderGallery(); renderStats(); loadAllBrains(); if (acct) refreshMine(); })
         .catch(function (e) { toast(tr('刷新失败：', 'Refresh failed: ') + (e.message || e)); })
         .then(function () { rb.disabled = false; });
     };
@@ -503,7 +566,7 @@
         if (accs && accs[0]) { acct = accs[0]; var cb2 = $('insConnect'); if (cb2) cb2.textContent = tr('已连接 · 切换', 'Connected · switch'); }
         return loadEvents(false);
       }).catch(function () { return loadEvents(false); }).then(function () {
-        renderStats(); renderGallery(); bindInscribeButtons(); if (acct) refreshMine();
+        renderStats(); renderGallery(); bindInscribeButtons(); loadAllBrains(); if (acct) refreshMine();
       }).catch(function (e) {
         renderGallery();
         var grid = $('insGrid');
@@ -511,7 +574,7 @@
       });
     } else {
       loadEvents(false).then(function () {
-        renderStats(); renderGallery();
+        renderStats(); renderGallery(); loadAllBrains();
       }).catch(function (e) {
         var grid = $('insGrid');
         if (grid) grid.innerHTML = '<p class="ins-empty">' + tr('读取链上日志失败：', 'Failed to read on-chain logs: ') + esc(e.message || e) + '</p>';
