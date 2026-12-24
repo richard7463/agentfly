@@ -1,0 +1,40 @@
+# AgentFly — AGENTFLY-20 Brain Inscriptions on BNB Chain
+
+> AgentFly is an on-chain fruit-fly bloodline game on BNB Smart Chain (BSC): each generation is a real 16-state brain (Giant Fiber escape-reflex truth table) committed to the AgentFlyBloodline contract. AGENTFLY-20 turns each committed fly brain into a permanent on-chain inscription.
+
+## Status
+- Status: OPEN — inscriptions opened 2026-12-24 23:00 UTC+8 / 15:00 UTC
+- Chain: BNB Smart Chain mainnet (chainId 56), gas in BNB
+- Inscription contract (AGENTFLY-20): 0xa403e35AbEadf2342D3d73dcD56075F183409fad
+- Inscription contract source verified on BscScan: https://bscscan.com/address/0xa403e35AbEadf2342D3d73dcD56075F183409fad#code
+- Bloodline contract: 0x3ffbB26b18fBbabFDDf6028604855B397687C573
+- Arena contract: 0x4c43dCafE9811D110111BE281961C0bfA8A8b91F
+- Treasury: 0x73773B6df7533a1D257C63dE62EA840a20FC4814
+
+## What is inscribed
+- Total supply: 21,000 inscriptions; 1 inscription per brain generation (line, generation); one inscription per brain ever.
+- Each inscription is canonical JSON built on chain from AgentFlyBloodline.lineBrain(line, gen):
+  {"p":"agentfly-20","op":"inscribe","tick":"AFly","amt":"1","id":<n>,"line":<l>,"gen":<g>,"table":"0x<8hex>","netlist":"0x<32bytes>","brain":"0x<32bytes>","parent":"0x<32bytes>","keeper":"0x<20bytes>","traits":<u16>,"safety":<u16>,"utility":<u16>,"ts":<u40>}
+- Verification: the JSON is passed in transaction calldata, checked byte-for-byte by the contract against the contract-derived payload, emitted in the Inscribed event log, and its keccak256 hash is committed in inscriptionHashOf(number). Anyone can call verify(number, payload).
+- On-chain state: numberOf(line,gen), inscriptionHashOf(number), laneOf(number) (0 paid, 1 free tweet, 2 agent), totalInscribed, freeInscribed, agentInscribed; keeper and inscriber are recorded in the BrainInscribed event.
+- Rules enforced by contract: MAX_INSCRIPTIONS = 21,000, FREE_CAP = 3,000, immutable openAt time lock (now passed), no admin, no upgrade key, no withdrawal path, no per-inscription storage rent.
+
+## Three lanes (all open)
+1. Free — tweet verification: post a verification tweet for your X handle, verified via X oEmbed; one per X account per day; 3,000 total free cap; server signs a wallet-bound voucher; redeem on-chain with gas only.
+2. Paid — 0.0022 BNB (~$1) per inscription to the treasury; quantity supported: choose N and inscribe N un-inscribed brains in one transaction; excess value refunded automatically; max 50 per tx; no per-wallet cap, only the 21,000 supply cap.
+3. AI Agent — MCP free: AI solves 40–52 steps of real NAND netlist work (100 netlists per step); final circuit verified bit-by-bit; server issues a free wallet-bound voucher; redeem on-chain with gas only.
+
+## Pages and endpoints
+- Inscribe page: https://agentfly.xyz/inscriptions.html
+- Site: https://agentfly.xyz/
+- MCP connector: https://agentfly.xyz/mcp (JSON-RPC 2.0; tools: start_carve, get_step, submit_step, finalize_carve)
+- API:
+  - GET https://agentfly.xyz/api/stats — contract, lanes, supply, open state
+  - GET https://agentfly.xyz/api/next-brains?limit=N — next N un-inscribed brains (for paid batches)
+  - POST https://agentfly.xyz/api/free/start — {x_handle, wallet [, line, gen]} start tweet verification
+  - POST https://agentfly.xyz/api/free/check — {code, tweet_url} verify tweet -> signed voucher
+- Agent MCP flow: start_carve {wallet [, x_handle, line, gen]} -> get_step {session_id} -> submit_step {session_id, choice} repeating 40–52 steps (30s step delay) -> finalize_carve {session_id, netlist_hex} -> voucher JSON -> redeem on-chain.
+
+## Notes
+- No fly of your own is needed: anyone can pay to inscribe any un-inscribed brain; each inscription is attributed to that line's keeper.
+- AgentFly is not on Solana; AGENTFLY-20 brain inscriptions are on BNB Chain only.
