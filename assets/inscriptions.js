@@ -6,8 +6,8 @@
     chainId: 56,
     rpc: ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.binance.org'],
     bloodline: '0x3ffbB26b18fBbabFDDf6028604855B397687C573',
-    brains: '0xD960C52D67C856b3ebeCF578DFcC32B2D40b96c0',
-    deployBlock: 141169866,
+    brains: '0xa403e35AbEadf2342D3d73dcD56075F183409fad',
+    deployBlock: 141179358,
     selPreviewFor: '0x97effcae',
     selLineOf: '0x82a4c7ff',
     selGenCount: '0xebed60e3',
@@ -41,6 +41,36 @@
   function call(to, data) { return rpc('eth_call', [{ to: to, data: data }, 'latest']); }
 
   var FEE_WEI = 2200000000000000n;
+  var OPEN_TS_MS = 1798124400 * 1000; // fallback: 2026-12-24 23:00 UTC+8 (15:00 UTC)
+  var GATE_STATE = null;
+  function gateOpen() { return Date.now() >= OPEN_TS_MS; }
+  function fmtRemain(sec) {
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function tickGate() {
+    var el = $('openBanner'); if (!el) return;
+    var rem = Math.ceil((OPEN_TS_MS - Date.now()) / 1000);
+    var open = rem <= 0;
+    if (open) {
+      el.className = 'open-banner open';
+      el.textContent = tr('🟢 AGENTFLY-20 已开放 · 三条通道现在都可以刻', '🟢 AGENTFLY-20 is OPEN · all three lanes are live now');
+    } else {
+      el.className = 'open-banner';
+      el.textContent = tr('🔒 AGENTFLY-20 今晚 23:00（UTC+8 / 15:00 UTC）开放 · 倒计时 ' + fmtRemain(rem), '🔒 AGENTFLY-20 opens at 23:00 UTC+8 (15:00 UTC) tonight · opens in ' + fmtRemain(rem));
+    }
+    if (GATE_STATE !== open) {
+      GATE_STATE = open;
+      ['freeStartBtn', 'freeCheckBtn', 'paidPayBtn', 'agentRedeemBtn'].forEach(function (id) {
+        var b = $(id); if (b) b.disabled = !open;
+      });
+    }
+  }
+  function loadOpenInfo() {
+    return fetch('/api/stats').then(function (r) { return r.json(); }).then(function (d) {
+      if (d && typeof d.opens_in_sec === 'number') OPEN_TS_MS = Date.now() + d.opens_in_sec * 1000;
+    }).catch(function () {}).then(function () { tickGate(); });
+  }
   function feeBnb() { return (Number(FEE_WEI) / 1e18).toFixed(4).replace(/0+$/, '').replace(/\.$/, ''); }
   function feeLabel() { return feeBnb() + ' BNB (≈ $1)'; }
   function loadFee() {
@@ -218,6 +248,7 @@
   }
   function paySelected() {
     var msgId = 'paidMsg', btn = $('paidPayBtn');
+    if (!gateOpen()) { setMsg(msgId, tr('还没到开放时间（今晚 23:00 UTC+8）', 'Not open yet (23:00 UTC+8 tonight)'), 'bad'); return; }
     if (!acct) { setMsg(msgId, tr('请先连接 BSC 钱包（点上面的「连接钱包」）。', 'Connect a BSC wallet first.'), 'bad'); return; }
     var qty = parseInt(($('paid-qty').value || '1'), 10); if (!isFinite(qty) || qty < 1) qty = 1;
     if (qty > 200) { setMsg(msgId, tr('单笔最多 200 张', 'Max 200 per tx'), 'bad'); return; }
@@ -260,6 +291,7 @@
 
   /* ---------------- voucher redemption (free + agent) ---------------- */
   function redeemVoucher(v, msgId, btn) {
+    if (!gateOpen()) { setMsg(msgId, tr('还没到开放时间（今晚 23:00 UTC+8）', 'Not open yet (23:00 UTC+8 tonight)'), 'bad'); return Promise.resolve(); }
     if (!v || !v.payload || !v.signature) { setMsg(msgId, tr('voucher 格式不对', 'Invalid voucher'), 'bad'); return Promise.resolve(); }
     if (!acct) { setMsg(msgId, tr('请先连接钱包（必须是 voucher 绑定的 ' + short(v.wallet, 6) + '）。', 'Connect a wallet first (voucher bound to ' + short(v.wallet, 6) + ').'), 'bad'); return Promise.resolve(); }
     if (String(acct).toLowerCase() !== String(v.wallet).toLowerCase()) { setMsg(msgId, tr('当前钱包不是 voucher 绑定的钱包 ' + short(v.wallet, 4) + '，请切换钱包。', 'Wallet mismatch: voucher is bound to ' + short(v.wallet, 4) + '.'), 'bad'); return Promise.resolve(); }
@@ -283,6 +315,7 @@
 
   /* ---------------- lane 1: free tweet ---------------- */
   function freeStart() {
+    if (!gateOpen()) { setMsg('freeMsg', tr('还没到开放时间（今晚 23:00 UTC+8）', 'Not open yet (23:00 UTC+8 tonight)'), 'bad'); return; }
     var handle = ($('free-x').value || '').trim().replace(/^@/, '');
     var wallet = acct || ($('free-wallet').value || '').trim();
     if (!handle) { setMsg('freeMsg', tr('填 X handle', 'Enter X handle'), 'bad'); return; }
@@ -302,6 +335,7 @@
     }).catch(function (e) { setMsg('freeMsg', '❌ ' + esc(e.message), 'bad'); btn.disabled = false; });
   }
   function freeCheck() {
+    if (!gateOpen()) { setMsg('freeMsg', tr('还没到开放时间（今晚 23:00 UTC+8）', 'Not open yet (23:00 UTC+8 tonight)'), 'bad'); return; }
     var url = ($('freeUrl').value || '').trim();
     if (!freeCode) { setMsg('freeMsg', tr('先生成验证推文', 'Get a verification tweet first'), 'bad'); return; }
     if (!url) { setMsg('freeMsg', tr('贴推文链接', 'Paste tweet URL'), 'bad'); return; }
@@ -316,6 +350,7 @@
 
   /* ---------------- lane 3: agent voucher ---------------- */
   function agentRedeem() {
+    if (!gateOpen()) { setMsg('agentMsg', tr('还没到开放时间（今晚 23:00 UTC+8）', 'Not open yet (23:00 UTC+8 tonight)'), 'bad'); return; }
     var raw = ($('agentVoucherInput').value || '').trim();
     if (!raw) { setMsg('agentMsg', tr('把 AI 返回的 voucher JSON 贴进来', 'Paste the voucher JSON from your AI'), 'bad'); return; }
     var parsed;
@@ -331,7 +366,7 @@
     updatePaidTotal();
   }
   var prevRefresh = window.pageRefresh;
-  window.pageRefresh = function () { if (prevRefresh) { try { prevRefresh(); } catch (e) {} } applyLang(); renderGallery(); };
+  window.pageRefresh = function () { if (prevRefresh) { try { prevRefresh(); } catch (e) {} } applyLang(); renderGallery(); tickGate(); };
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-copy-idx]') : null;
@@ -344,6 +379,8 @@
   function boot() {
     applyLang();
     loadFee();
+    loadOpenInfo();
+    setInterval(tickGate, 1000);
     $('insConnect').onclick = connect;
     $('freeStartBtn').onclick = freeStart;
     $('freeCheckBtn').onclick = freeCheck;
