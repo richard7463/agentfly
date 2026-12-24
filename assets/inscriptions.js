@@ -6,8 +6,8 @@
     chainId: 56,
     rpc: ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.binance.org', 'https://bsc.blockrazor.xyz'],
     bloodline: '0x3ffbB26b18fBbabFDDf6028604855B397687C573',
-    brains: '0x25E11C42a2585F1d522D9c007d158562A1eDF291',
-    deployBlock: 141159721,
+    brains: '0x2De53Ba03268C3c8Cc49F5cA15485ED79F79A417',
+    deployBlock: 141160403,
     selInscribe: '0x7344c53e',   // inscribe(uint256,uint32)
     selLineOf: '0x82a4c7ff',     // lineOf(address)
     selGenCount: '0xebed60e3',   // lineGenerationCount(uint256)
