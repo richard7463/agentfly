@@ -45,3 +45,27 @@
   .ins-stats{grid-template-columns:repeat(2,1fr)}
   .ins-panel{padding:18px}
 }
+
+/* three-lane panels */
+.ins-lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.ins-lane{border:1px solid var(--line2);background:linear-gradient(180deg,rgba(14,19,23,.94),rgba(8,11,14,.94));border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.ins-lane h3{font-family:var(--f-disp);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.ins-lane .lane-tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gfp);text-transform:uppercase}
+.ins-lane p{font-size:13px;color:var(--mute);line-height:1.65}
+.ins-lane input,.ins-lane textarea{width:100%;background:var(--s1);border:1px solid var(--line2);color:var(--text);border-radius:9px;padding:10px 12px;font:500 13px var(--mono);outline:none}
+.ins-lane input:focus,.ins-lane textarea:focus{border-color:var(--gfp)}
+.ins-lane textarea{min-height:86px;resize:vertical}
+.ins-lane .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ins-lane .btn-soft{width:100%;justify-content:center}
+.ins-lane .btn-soft.gold{background:var(--gfp);color:#031a0d}
+.ins-lane .ins-msg{font:500 12px var(--mono);color:var(--mute);min-height:18px;word-break:break-word}
+.ins-lane .ins-msg.ok{color:var(--gfp)}
+.ins-lane .ins-msg.bad{color:var(--deny)}
+.ins-tweetbox{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 12px var(--mono);color:var(--text2);white-space:pre-wrap;word-break:break-word}
+.ins-lane a.acc{color:var(--gfp);font-family:var(--mono);font-size:12.5px;text-decoration:none}
+.ins-lane a.acc:hover{text-decoration:underline}
+.ins-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--text2)}
+.ins-pill.free{color:var(--gfp);border-color:rgba(75,255,154,.45)}
+.ins-pill.paid{color:var(--ask);border-color:rgba(255,210,63,.45)}
+.ins-pill.agent{color:var(--dapi);border-color:rgba(92,140,255,.45)}
+@media(max-width:980px){.ins-lanes{grid-template-columns:1fr}}

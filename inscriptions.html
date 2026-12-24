@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>大脑铭文 — AGENTFLY-20 on BNB Chain | AgentFly</title>
-<meta name="description" content="Every AgentFly fruit-fly brain is a 16-state truth table committed on BNB Chain. Inscribe a brain once as a permanent AGENTFLY-20 JSON inscription — verified on chain, stored in the transaction log forever." />
+<meta name="description" content="Every AgentFly fruit-fly brain is a 16-state truth table committed on BNB Chain. Inscribe a brain as a permanent AGENTFLY-20 JSON inscription: free tweet lane, paid lane (quantity), or AI agent MCP lane. 21,000 total." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23020304'/><g stroke='%234BFF9A' stroke-width='2' stroke-linecap='round' fill='none'><path d='M16 15 L16 28 M16 15 L8 7 M16 15 L24 7 M16 15 L6 15 M16 15 L26 15'/></g><circle cx='16' cy='15' r='4' fill='%234BFF9A'/></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
 <link rel="stylesheet" href="assets/style.css?v=v96" />
-<link rel="stylesheet" href="assets/inscriptions.css?v=v101" />
+<link rel="stylesheet" href="assets/inscriptions.css?v=v102" />
 </head>
 <body>
 <div id="progress"></div>
@@ -41,11 +41,11 @@
 <header class="page-hero">
   <canvas class="ph-brain" data-focus="all" aria-hidden="true"></canvas>
   <div class="ph-shade"></div>
-  <div class="hud ph-hud"><div class="ch g"><i></i><span>AGENTFLY-20 · BRAIN INSCRIPTIONS</span></div><div>BNB CHAIN · LOG-ONLY · FOREVER</div></div>
+  <div class="hud ph-hud"><div class="ch g"><i></i><span>AGENTFLY-20 · BRAIN INSCRIPTIONS</span></div><div>BNB CHAIN · 21,000 · THREE LANES</div></div>
   <div class="container ph-inner">
     <div class="kicker ph-k">AGENTFLY-20 // 会计算的铭文</div>
     <h1 data-z="把每一只果蝇的大脑，<br>刻进 BNB Chain。" data-e="Every fly brain,<br>inscribed on BNB Chain.">把每一只果蝇的大脑，<br>刻进 BNB Chain。</h1>
-    <p class="ph-sub" data-z="每个世代的大脑都是一张 16 状态真值表，由孵化算法在链上算出并写进血脉合约。铭文把这颗大脑连同它的网表哈希、脑哈希和血统，一次性刻成永久 JSON —— 直接写进交易 calldata，并把 JSON 的 keccak256 哈希永久记在合约存储里，不占存储租金。" data-e="Each generation's brain is a 16-state truth table computed on chain by the brood engine. An inscription engraves that brain — with its netlist hash, brain hash and lineage — as one permanent JSON in the transaction calldata, with its keccak256 hash committed in contract storage. No storage rent, no admin, nothing to delete.">每个世代的大脑都是一张 16 状态真值表，由孵化算法在链上算出并写进血脉合约。铭文把这颗大脑连同它的网表哈希、脑哈希和血统，一次性刻成永久 JSON —— 直接写进交易 calldata，并把 JSON 的 keccak256 哈希永久记在合约存储里，不占存储租金。</p>
+    <p class="ph-sub" data-z="每个世代的大脑都是一张 16 状态真值表，由孵化算法在链上算出并写进血脉合约。铭文把这颗大脑连同网表哈希、脑哈希和血统刻成永久 JSON：写进交易 calldata、在合约里校验、JSON 哈希永久上链。三条通道：发推免费 / 付费可加数量 / AI Agent MCP 免费。" data-e="Each generation's brain is a 16-state truth table computed on chain by the brood engine. An inscription engraves that brain — netlist hash, brain hash and lineage — as one permanent JSON: sent in transaction calldata, verified by the contract, with its keccak256 hash committed on chain. Three lanes: free by tweet, paid with quantity, or free by AI agent MCP.">每个世代的大脑都是一张 16 状态真值表，由孵化算法在链上算出并写进血脉合约。铭文把这颗大脑连同网表哈希、脑哈希和血统刻成永久 JSON：写进交易 calldata、在合约里校验、JSON 哈希永久上链。三条通道：发推免费 / 付费可加数量 / AI Agent MCP 免费。</p>
   </div>
 </header>
 
@@ -53,19 +53,72 @@
   <div class="ins-stats">
     <div class="ins-stat"><span data-z="已刻铭文" data-e="Brains inscribed">已刻铭文</span><b id="insCount">—</b></div>
     <div class="ins-stat"><span data-z="铭文标准" data-e="Standard">铭文标准</span><b>AGENTFLY-20</b></div>
-    <div class="ins-stat"><span data-z="铭文成本" data-e="Inscription cost">铭文成本</span><b data-z="0.0022 BNB ≈ $1 + gas（付费 lane）" data-e="0.0022 BNB ≈ $1 + gas (paid lane)">0.0022 BNB ≈ $1 + gas（付费 lane）</b></div>
+    <div class="ins-stat"><span data-z="付费 lane" data-e="Paid lane">付费 lane</span><b data-z="0.0022 BNB ≈ $1 / 张 + gas" data-e="0.0022 BNB ≈ $1 each + gas">0.0022 BNB ≈ $1 / 张 + gas</b></div>
     <div class="ins-stat"><span data-z="总量 / 规则" data-e="Supply / rule">总量 / 规则</span><b data-z="21,000 张 · 每颗大脑 1 次" data-e="21,000 total · 1 per brain">21,000 张 · 每颗大脑 1 次</b></div>
   </div>
 
+  <!-- ============ 三条通道 ============ -->
+  <div class="ins-lanes">
+    <div class="ins-lane" id="lane-free">
+      <span class="lane-tag">LANE 01 · FREE</span>
+      <h3 data-z="发推文验证 · 免费刻" data-e="Free · tweet verification">发推文验证 · 免费刻</h3>
+      <p data-z="关注 @agentfly_id 并发一条带验证码的推文，贴链接自动验证（X oEmbed）。每个 X 账号每天 1 次，免费 lane 总量 3,000 张；验证后只需付 BNB 网络费（约 0.00001 BNB）。" data-e="Post a verification tweet with your code (verified via X oEmbed). 1 per X account per day, 3,000 total in the free lane; after verification you only pay BNB network gas (~0.00001 BNB).">关注 @agentfly_id 并发一条带验证码的推文，贴链接自动验证（X oEmbed）。每个 X 账号每天 1 次，免费 lane 总量 3,000 张；验证后只需付 BNB 网络费（约 0.00001 BNB）。</p>
+      <input id="free-x" placeholder="@yourhandle" autocomplete="off">
+      <input id="free-wallet" placeholder="BSC wallet 0x… (connect wallet fills this)" autocomplete="off">
+      <div class="row2">
+        <input id="free-line" placeholder="line (auto)" inputmode="numeric">
+        <input id="free-gen" placeholder="gen (auto)" inputmode="numeric">
+      </div>
+      <button type="button" id="freeStartBtn" class="btn-soft gold" data-z="1 · 生成验证推文" data-e="1 · Get verification tweet">1 · 生成验证推文</button>
+      <div id="freeBox" style="display:none;display:none;flex-direction:column;gap:8px">
+        <div id="freeTweetText" class="ins-tweetbox"></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <a id="freeIntent" class="acc" target="_blank" rel="noopener" href="#">Post on X ↗</a>
+          <a id="freeCopyBtn" class="acc" href="javascript:void(0)">Copy text</a>
+        </div>
+        <input id="freeUrl" placeholder="Paste your tweet URL (x.com/.../status/...)">
+        <button type="button" id="freeCheckBtn" class="btn-soft" data-z="2 · 验证推文并领取免费铭文" data-e="2 · Verify & claim free inscription">2 · 验证推文并领取免费铭文</button>
+      </div>
+      <div class="ins-msg" id="freeMsg"></div>
+    </div>
+
+    <div class="ins-lane" id="lane-paid">
+      <span class="lane-tag">LANE 02 · PAID</span>
+      <h3 data-z="付费刻 · 可加数量" data-e="Paid · add quantity">付费刻 · 可加数量</h3>
+      <p data-z="每张 0.0022 BNB（约 $1）到 treasury，可一次选数量 N，一笔交易批量刻 N 颗未刻大脑；多付自动退回。费用与 STAVE-20 付费通道一致。" data-e="0.0022 BNB (~$1) per inscription to the treasury. Choose quantity N and inscribe N un-inscribed brains in one transaction; excess is refunded. Same paid lane as STAVE-20.">每张 0.0022 BNB（约 $1）到 treasury，可一次选数量 N，一笔交易批量刻 N 颗未刻大脑；多付自动退回。费用与 STAVE-20 付费通道一致。</p>
+      <div class="row2">
+        <input id="paid-qty" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Quantity">
+        <div class="ins-tweetbox" id="paidTotal" style="display:flex;align-items:center">Total: 1 × 0.0022 BNB ≈ $1</div>
+      </div>
+      <button type="button" id="paidPayBtn" class="btn-soft gold" data-z="付费刻铭文" data-e="Pay & inscribe">付费刻铭文</button>
+      <div class="ins-msg" id="paidMsg"></div>
+    </div>
+
+    <div class="ins-lane" id="lane-agent">
+      <span class="lane-tag">LANE 03 · AI AGENT</span>
+      <h3 data-z="AI Agent · MCP 免费刻" data-e="AI Agent · free via MCP">AI Agent · MCP 免费刻</h3>
+      <p data-z="把 MCP 连接器加到 Claude / ChatGPT / Grok，对 AI 说「mint agentfly brain to &lt;your BSC wallet&gt;」。AI 跑 40–52 步真 NAND 网表题，最终电路逐位校验通过后发一张免费 voucher，你只需用同一钱包付 BNB gas 赎回。" data-e="Add the MCP connector to Claude / ChatGPT / Grok and ask it to mint an AGENTFLY-20 brain to your BSC wallet. The AI solves 40–52 real NAND netlist steps; the final circuit is verified bit-by-bit and a free voucher is issued. Redeem it from the same wallet (BNB gas only).">把 MCP 连接器加到 Claude / ChatGPT / Grok，对 AI 说「mint agentfly brain to &lt;your BSC wallet&gt;」。AI 跑 40–52 步真 NAND 网表题，最终电路逐位校验通过后发一张免费 voucher，你只需用同一钱包付 BNB gas 赎回。</p>
+      <div style="display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden">
+        <input id="agentMcp" readonly value="https://agentfly.xyz/mcp" style="border:0;border-radius:0;flex:1">
+        <button type="button" class="btn-soft" id="agentCopyMcp" style="width:auto;border:0;border-radius:0;height:auto" data-z="复制" data-e="Copy">复制</button>
+      </div>
+      <textarea id="agentVoucherInput" placeholder="Paste the voucher JSON returned by your AI agent"></textarea>
+      <button type="button" id="agentRedeemBtn" class="btn-soft" data-z="赎回 Agent voucher（仅 gas）" data-e="Redeem agent voucher (gas only)">赎回 Agent voucher（仅 gas）</button>
+      <div class="ins-msg" id="agentMsg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="container page-sec">
   <div class="ins-panel">
     <div class="ins-panel-head">
       <div>
         <span class="kicker" data-z="我的果蝇" data-e="My fly">我的果蝇</span>
-        <h2 data-z="连接钱包，把它的脑刻成铭文" data-e="Connect a wallet and inscribe its brain">连接钱包，把它的脑刻成铭文</h2>
+        <h2 data-z="连接钱包查看你的血脉" data-e="Connect a wallet to see your bloodline">连接钱包查看你的血脉</h2>
       </div>
       <button type="button" id="insConnect" class="btn btn-primary" data-z="连接钱包" data-e="Connect wallet">连接钱包</button>
     </div>
-    <div id="insWallet" class="ins-wallet" data-z="还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文（付费 lane，约 $1 + gas）。" data-e="Wallet not connected. Connect to see every generation in your bloodline and inscribe any of them as an AGENTFLY-20 inscription (paid lane, ~$1 + gas).">还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文（付费 lane，约 $1 + gas）。</div>
+    <div id="insWallet" class="ins-wallet" data-z="还没有连接钱包。连接后可以查看你血脉里的每一代大脑。所有通道都需要 BSC 钱包。" data-e="Wallet not connected. Connect to see every generation in your bloodline. All lanes use a BSC wallet.">还没有连接钱包。连接后可以查看你血脉里的每一代大脑。所有通道都需要 BSC 钱包。</div>
     <div id="insMyBrains" class="ins-grid"></div>
   </div>
 </section>
@@ -73,12 +126,12 @@
 <section class="container page-sec" id="ins-all">
   <div class="ins-panel-head">
     <div>
-      <span class="kicker" data-z="公开字幕" data-e="Public registry">公开字幕</span>
-      <h2 data-z="所有链上果蝇大脑（任何人都能付费刻）" data-e="All on-chain fly brains (anyone can inscribe, paying gas)">所有链上果蝇大脑（任何人都能付费刻）</h2>
+      <span class="kicker" data-z="公开列表" data-e="Public list">公开列表</span>
+      <h2 data-z="所有链上果蝇大脑" data-e="All on-chain fly brains">所有链上果蝇大脑</h2>
     </div>
     <button type="button" id="insAllRefresh" class="btn-soft" data-z="刷新果蝇列表" data-e="Refresh flies">刷新果蝇列表</button>
   </div>
-  <p class="ins-note" style="margin-bottom:16px" data-z="付费 lane（与 STAVE-20 一致）：每刻一颗大脑付 0.0022 BNB（约 $1）到 treasury，外加约 0.00001 BNB 的 BNB Chain 网络费；铭文归属该血脉的 keeper。没有自己的果蝇也可以在这里付费刻任何一颗未刻的大脑。" data-e="Paid lane (same as STAVE-20): 0.0022 BNB (~$1) per inscription goes to the treasury, plus ~0.00001 BNB BNB Chain network gas; the inscription is attributed to the line keeper. No fly of your own needed — anyone can pay to inscribe any un-inscribed brain.">付费 lane（与 STAVE-20 一致）：每刻一颗大脑付 0.0022 BNB（约 $1）到 treasury，外加约 0.00001 BNB 的 BNB Chain 网络费；铭文归属该血脉的 keeper。没有自己的果蝇也可以在这里付费刻任何一颗未刻的大脑。</p>
+  <p class="ins-note" style="margin-bottom:16px" data-z="每颗未刻的大脑都可以通过任意通道刻铭：发推免费（每天 1 次/X）、付费 0.0022 BNB（可加数量）或 AI Agent MCP 免费。铭文永远归属该血脉的 keeper。" data-e="Any un-inscribed brain can be engraved via any lane: free by tweet (1/day per X), paid 0.0022 BNB (quantity supported), or free by AI agent MCP. The inscription is always attributed to the line keeper.">每颗未刻的大脑都可以通过任意通道刻铭：发推免费（每天 1 次/X）、付费 0.0022 BNB（可加数量）或 AI Agent MCP 免费。铭文永远归属该血脉的 keeper。</p>
   <div id="insAllBrains" class="ins-grid"><p class="ins-empty" data-z="读取链上果蝇中…" data-e="Reading on-chain flies…">读取链上果蝇中…</p></div>
 </section>
 
@@ -96,8 +149,8 @@
 <section class="container page-sec">
   <span class="kicker" data-z="标准" data-e="Standard">标准</span>
   <h2 data-z="一颗大脑的铭文长这样" data-e="What a brain inscription looks like">一颗大脑的铭文长这样</h2>
-  <pre class="ins-json-example">{"p":"agentfly-20","op":"inscribe","tick":"AFly","amt":"1","id":1,"line":1,"gen":1,"table":"0xaaaaa4a9","netlist":"0xf145…c7cb","brain":"0x…","parent":"0x3c72…b178","keeper":"0x3f66…0108","traits":18,"safety":100,"utility":95,"ts":1796132897}</pre>
-  <p class="ins-note" data-z="字段来自 AgentFlyBloodline 合约的 lineBrain 与 genTraits：table 是 16 状态真值表（每态 2 bit：0=放行 1=询问 2=熔断），netlist/brain/parent 是血脉的哈希链， keeper 是刻铭时的血脉主人。任何人都可以替一颗大脑付 gas 刻铭，但铭文永远记在这条血脉与主人名下。" data-e="Fields come from AgentFlyBloodline's lineBrain and genTraits: table is the 16-state truth table (2 bits per state: 0=allow, 1=ask, 2=deny), netlist/brain/parent are the bloodline hash chain, keeper is the line owner at inscription time. Anyone may pay the tiny gas to inscribe a public brain; the inscription is always attributed to its line and keeper.">字段来自 AgentFlyBloodline 合约的 lineBrain 与 genTraits：table 是 16 状态真值表（每态 2 bit：0=放行 1=询问 2=熔断），netlist/brain/parent 是血脉的哈希链， keeper 是刻铭时的血脉主人。任何人都可以替一颗大脑付 gas 刻铭，但铭文永远记在这条血脉与主人名下。</p>
+  <pre class="ins-json-example">{"p":"agentfly-20","op":"inscribe","tick":"AFly","amt":"1","id":1,"line":1,"gen":1,"table":"0xaaaa0000","netlist":"0xf145…c7cb","brain":"0x…","parent":"0x3c72…b178","keeper":"0x3f66…0108","traits":18,"safety":100,"utility":95,"ts":1796132897}</pre>
+  <p class="ins-note" data-z="字段来自 AgentFlyBloodline 合约的 lineBrain 与 genTraits：table 是 16 状态真值表（每态 2 bit：0=放行 1=询问 2=熔断），netlist/brain/parent 是血脉的哈希链，keeper 是刻铭时的血脉主人。JSON 写入交易 calldata，合约逐字节校验，keccak256 哈希存进 inscriptionHashOf，verify(number,payload) 任何人可查。免费（发推 / Agent）voucher 由服务端签名并绑定赎回钱包，不能用别钱包盗用。" data-e="Fields come from AgentFlyBloodline's lineBrain and genTraits: table is the 16-state truth table (2 bits per state: 0=allow, 1=ask, 2=deny), netlist/brain/parent are the bloodline hash chain, keeper is the line owner at inscription time. The JSON is passed in calldata, checked byte-for-byte by the contract, its keccak256 hash is stored in inscriptionHashOf, and anyone can call verify(number, payload). Free (tweet / agent) vouchers are server-signed and bound to the redeeming wallet.">字段来自 AgentFlyBloodline 合约的 lineBrain 与 genTraits：table 是 16 状态真值表（每态 2 bit：0=放行 1=询问 2=熔断），netlist/brain/parent 是血脉的哈希链，keeper 是刻铭时的血脉主人。JSON 写入交易 calldata，合约逐字节校验，keccak256 哈希存进 inscriptionHashOf，verify(number,payload) 任何人可查。免费（发推 / Agent）voucher 由服务端签名并绑定赎回钱包，不能用别钱包盗用。</p>
 </section>
 
 <footer>
@@ -115,6 +168,6 @@
 <script src="assets/confocal.js?v=v96"></script>
 <script src="assets/brain3d.js?v=v96"></script>
 <script src="assets/page.js?v=v96"></script>
-<script src="assets/inscriptions.js?v=v101"></script>
+<script src="assets/inscriptions.js?v=v102"></script>
 </body>
 </html>
