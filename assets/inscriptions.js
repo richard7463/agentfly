@@ -6,15 +6,16 @@
     chainId: 56,
     rpc: ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.binance.org', 'https://bsc.blockrazor.xyz'],
     bloodline: '0x3ffbB26b18fBbabFDDf6028604855B397687C573',
-    brains: '0x2De53Ba03268C3c8Cc49F5cA15485ED79F79A417',
-    deployBlock: 141160403,
-    selInscribe: '0x7344c53e',   // inscribe(uint256,uint32)
+    brains: '0xAf5d5a4279cd1C48BC794b6099F9bD88d75BCa33',
+    deployBlock: 141163199,
+    selInscribe: '0x2c631119',   // inscribe(uint256,uint32,bytes)
+    selPreview: '0x9217dd6d',    // preview(uint256,uint32)
     selLineOf: '0x82a4c7ff',     // lineOf(address)
     selGenCount: '0xebed60e3',   // lineGenerationCount(uint256)
     selKeeperOf: '0xa1735825',   // keeperOf(uint256)
     selLineBrain: '0x167e4c57',  // lineBrain(uint256,uint32)
     selTotal: '0xfa7047b6',      // totalInscribed()
-    topic: '0x618267f0d66556e9d3d02c556f36100c26473ed30507adb6f35d7e634cb319e2'
+    topic: '0x1c527ee06d0f1f51f2026b26406a0418ef4a7f6c729b240b37b72247b79926a8'
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -63,11 +64,24 @@
       return new TextDecoder().decode(bytes);
     } catch (e) { return ''; }
   }
+  function utf8Hex(str) {
+    var bytes = new TextEncoder().encode(str), out = '';
+    for (var i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, '0');
+    return out;
+  }
+  function decodeAbiString(hex) {
+    var d = (hex || '').replace(/^0x/, '');
+    if (d.length < 128) return '';
+    var off = Number(BigInt('0x' + d.slice(0, 64))) * 2;
+    if (d.length < off + 64) return '';
+    var len = Number(BigInt('0x' + d.slice(off, off + 64)));
+    return hexUtf8(d.slice(off + 64, off + 64 + len * 2));
+  }
 
   function parseLog(l) {
     var d = l.data.slice(2);
     var word = function (i) { return d.slice(i * 64, (i + 1) * 64); };
-    var off = Number(BigInt('0x' + word(5))) * 2;
+    var off = Number(BigInt('0x' + word(6))) * 2;
     var len = Number(BigInt('0x' + d.slice(off, off + 64)));
     return {
       number: Number(BigInt(l.topics[1])),
@@ -78,10 +92,26 @@
       table: Number(BigInt('0x' + word(2))),
       netlist: '0x' + word(3),
       brainHash: '0x' + word(4),
+      inscriptionHash: '0x' + word(5),
       json: hexUtf8(d.slice(off + 64, off + 64 + len * 2)),
       tx: l.transactionHash,
       block: parseInt(l.blockNumber, 16)
     };
+  }
+
+  function encodeInscribe(line, gen, payload) {
+    var strHex = utf8Hex(payload);
+    var len = strHex.length / 2;
+    var padded = strHex + '0'.repeat((64 - (strHex.length % 64)) % 64);
+    return CFG.selInscribe + hexUint(line) + hexUint(gen) + hexUint(96) + hexUint(len) + padded;
+  }
+
+  function fetchPreview(line, gen) {
+    return call(CFG.brains, CFG.selPreview + hexUint(line) + hexUint(gen)).then(function (r) {
+      var s = decodeAbiString(r);
+      if (!s || s.indexOf('"agentfly-20"') < 0) throw new Error('preview failed');
+      return s;
+    });
   }
 
   function cacheKey() { return 'af-ins-ledger-v1:' + CFG.brains; }
@@ -164,6 +194,7 @@
         '<div>table <code>' + fmtTable(e.table) + '</code></div>' +
         '<div>keeper <code>' + esc(short(e.keeper, 6)) + '</code></div>' +
         '<div>brain <code>' + esc(e.brainHash.slice(0, 18)) + '…</code></div>' +
+        '<div>jsonHash <code>' + esc((e.inscriptionHash || '').slice(0, 18)) + '…</code></div>' +
       '</div>' +
       '<div class="ins-card-actions">' +
         '<a href="' + bscTx(e.tx) + '" target="_blank" rel="noopener">BscScan tx ↗</a>' +
@@ -362,16 +393,18 @@
   function inscribe(line, gen, btn) {
     if (!acct) { toast(tr('请先连接钱包', 'Connect a wallet first')); return; }
     if (!contractReady()) { toast(tr('合约尚未部署', 'Contract not deployed yet')); return; }
-    var data = CFG.selInscribe + hexUint(line) + hexUint(gen);
-    var tx = { from: acct, to: CFG.brains, value: '0x0', data: data };
-    if (btn) { btn.disabled = true; btn.textContent = tr('估算 gas…', 'Estimating gas…'); }
-    var send = Promise.resolve();
-    if (window.ethereum) {
-      send = window.ethereum.request({ method: 'eth_estimateGas', params: [tx] }).then(function (est) {
-        tx.gas = '0x' + ((BigInt(est) * 3n) / 2n).toString(16);
-      }).catch(function () { tx.gas = '0x' + (260000).toString(16); });
-    }
-    return send.then(function () {
+    if (btn) { btn.disabled = true; btn.textContent = tr('获取链上铭文…', 'Building payload…'); }
+    var payload = '', tx = null;
+    return fetchPreview(line, gen).then(function (p) {
+      payload = p;
+      tx = { from: acct, to: CFG.brains, value: '0x0', data: encodeInscribe(line, gen, payload) };
+      if (btn) btn.textContent = tr('估算 gas…', 'Estimating gas…');
+      if (window.ethereum) {
+        return window.ethereum.request({ method: 'eth_estimateGas', params: [tx] }).then(function (est) {
+          tx.gas = '0x' + ((BigInt(est) * 3n) / 2n).toString(16);
+        }).catch(function () { tx.gas = '0x' + (420000).toString(16); });
+      }
+    }).then(function () {
       if (btn) btn.textContent = tr('在钱包中确认…', 'Confirm in wallet…');
       setStatus(tr('在钱包中确认铭文交易（gas 约 0.00001 BNB）…', 'Confirm the inscription transaction in your wallet (gas ≈ 0.00001 BNB)…'));
       return window.ethereum.request({ method: 'eth_sendTransaction', params: [tx] });
@@ -390,7 +423,7 @@
         var ev = eventsByBrain[line + ':' + gen];
         if (ev) {
           setStatus(tr('铭文成功 · #', 'Inscribed successfully · #') + String(ev.number).padStart(3, '0') +
-            ' · <a target="_blank" rel="noopener" style="color:var(--gfp)" href="' + bscTx(ev.tx) + '">BscScan ↗</a>', 'ok');
+            ' · JSON 已写入 calldata 且 hash 已上链 · <a target="_blank" rel="noopener" style="color:var(--gfp)" href="' + bscTx(ev.tx) + '">BscScan ↗</a>', 'ok');
           var card = $('ins-card-' + ev.number);
           if (card) card.classList.add('fresh');
         }
