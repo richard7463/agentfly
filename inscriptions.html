@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>大脑铭文 — AGENTFLY-20 on BNB Chain | AgentFly</title>
+<meta name="description" content="Every AgentFly fruit-fly brain is a 16-state truth table committed on BNB Chain. Inscribe a brain once as a permanent AGENTFLY-20 JSON inscription — verified on chain, stored in the transaction log forever." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23020304'/><g stroke='%234BFF9A' stroke-width='2' stroke-linecap='round' fill='none'><path d='M16 15 L16 28 M16 15 L8 7 M16 15 L24 7 M16 15 L6 15 M16 15 L26 15'/></g><circle cx='16' cy='15' r='4' fill='%234BFF9A'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
+<link rel="stylesheet" href="assets/style.css?v=v95" />
+<link rel="stylesheet" href="assets/inscriptions.css?v=v2" />
+</head>
+<body>
+<div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="flyGlyph" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></symbol></defs></svg>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64" style="color:#4BFF9A;filter:drop-shadow(0 0 6px rgba(75,255,154,.7))"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M32 30 L32 60"/><path d="M32 30 C26 22 18 18 10 16"/><path d="M32 30 C38 22 46 18 54 16"/><path d="M32 30 C24 30 16 34 8 38"/><path d="M32 30 C40 30 48 34 56 38"/><path d="M20 19 L18 9"/><path d="M44 19 L46 9"/></g><circle cx="32" cy="30" r="7" fill="currentColor"/></svg></span>AgentFly</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="brain.html" data-i18n="nav_brain">神经演示</a>
+        <a href="inscriptions.html" data-i18n="nav_ins" style="color:var(--gfp)">大脑铭文</a>
+        <a href="lab.html" data-i18n="nav_engine">孵化试玩</a>
+        <a href="vial.html" data-i18n="nav_vial">果蝇瓶</a>
+        <a href="arena.html" data-i18n="nav_arena">每日擂台</a>
+        <a href="flywheel.html" data-i18n="nav_loop">闭环</a>
+        <a href="economy.html" data-i18n="nav_trade">经济</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="lang-seg" role="group" aria-label="language">
+        <button class="lang-btn on" id="langZh" onclick="setLang('zh')">中</button>
+        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="nav-toggle" aria-label="menu" onclick="this.closest('nav').classList.toggle('open')"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <canvas class="ph-brain" data-focus="all" aria-hidden="true"></canvas>
+  <div class="ph-shade"></div>
+  <div class="hud ph-hud"><div class="ch g"><i></i><span>AGENTFLY-20 · BRAIN INSCRIPTIONS</span></div><div>BNB CHAIN · LOG-ONLY · FOREVER</div></div>
+  <div class="container ph-inner">
+    <div class="kicker ph-k">AGENTFLY-20 // 会计算的铭文</div>
+    <h1 data-z="把每一只果蝇的大脑，<br>刻进 BNB Chain。" data-e="Every fly brain,<br>inscribed on BNB Chain.">把每一只果蝇的大脑，<br>刻进 BNB Chain。</h1>
+    <p class="ph-sub" data-z="每个世代的大脑都是一张 16 状态真值表，由孵化算法在链上算出并写进血脉合约。铭文把这颗大脑连同它的网表哈希、脑哈希和血统，一次性刻成永久 JSON —— 存在交易日志里，不占一笔存储租金。" data-e="Each generation's brain is a 16-state truth table computed on chain by the brood engine. An inscription engraves that brain — with its netlist hash, brain hash and lineage — as one permanent JSON in the transaction log. No storage rent, no admin, nothing to delete.">每个世代的大脑都是一张 16 状态真值表，由孵化算法在链上算出并写进血脉合约。铭文把这颗大脑连同它的网表哈希、脑哈希和血统，一次性刻成永久 JSON —— 存在交易日志里，不占一笔存储租金。</p>
+  </div>
+</header>
+
+<section class="container page-sec">
+  <div class="ins-stats">
+    <div class="ins-stat"><span data-z="已刻铭文" data-e="Brains inscribed">已刻铭文</span><b id="insCount">—</b></div>
+    <div class="ins-stat"><span data-z="铭文标准" data-e="Standard">铭文标准</span><b>AGENTFLY-20</b></div>
+    <div class="ins-stat"><span data-z="铭文成本" data-e="Inscription cost">铭文成本</span><b data-z="≈ 0.00001 BNB gas（刻的人付）" data-e="≈ 0.00001 BNB gas (paid by inscriber)">≈ 0.00001 BNB gas（刻的人付）</b></div>
+    <div class="ins-stat"><span data-z="每颗大脑" data-e="Per brain">每颗大脑</span><b data-z="只能刻 1 次" data-e="1 inscription only">只能刻 1 次</b></div>
+  </div>
+
+  <div class="ins-panel">
+    <div class="ins-panel-head">
+      <div>
+        <span class="kicker" data-z="我的果蝇" data-e="My fly">我的果蝇</span>
+        <h2 data-z="连接钱包，把它的脑刻成铭文" data-e="Connect a wallet and inscribe its brain">连接钱包，把它的脑刻成铭文</h2>
+      </div>
+      <button type="button" id="insConnect" class="btn btn-primary" data-z="连接钱包" data-e="Connect wallet">连接钱包</button>
+    </div>
+    <div id="insWallet" class="ins-wallet" data-z="还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文。" data-e="Wallet not connected. Connect to see every generation in your bloodline and inscribe any of them as an AGENTFLY-20 inscription.">还没有连接钱包。连接后可以查看你血脉里的每一代大脑，并选任意一代刻成 AGENTFLY-20 铭文。</div>
+    <div id="insMyBrains" class="ins-grid"></div>
+  </div>
+</section>
+
+<section class="container page-sec" id="ins-gallery">
+  <div class="ins-panel-head">
+    <div>
+      <span class="kicker" data-z="铭文账本" data-e="Inscription ledger">铭文账本</span>
+      <h2 data-z="已经刻进 BNB Chain 的大脑" data-e="Brains already engraved on BNB Chain">已经刻进 BNB Chain 的大脑</h2>
+    </div>
+    <button type="button" id="insRefresh" class="btn-soft" data-z="刷新账本" data-e="Refresh ledger">刷新账本</button>
+  </div>
+  <div id="insGrid" class="ins-grid"><p class="ins-empty" data-z="读取链上日志中…" data-e="Reading on-chain logs…">读取链上日志中…</p></div>
+</section>
+
+<section class="container page-sec">
+  <span class="kicker" data-z="标准" data-e="Standard">标准</span>
+  <h2 data-z="一颗大脑的铭文长这样" data-e="What a brain inscription looks like">一颗大脑的铭文长这样</h2>
+  <pre class="ins-json-example">{"p":"agentfly-20","op":"inscribe","tick":"AFly","amt":"1","id":1,"line":1,"gen":1,"table":"0xaaaaa4a9","netlist":"0xf145…c7cb","brain":"0x…","parent":"0x3c72…b178","keeper":"0x3f66…0108","traits":18,"safety":100,"utility":95,"ts":1796132897}</pre>
+  <p class="ins-note" data-z="字段来自 AgentFlyBloodline 合约的 lineBrain 与 genTraits：table 是 16 状态真值表（每态 2 bit：0=放行 1=询问 2=熔断），netlist/brain/parent 是血脉的哈希链， keeper 是刻铭时的血脉主人。任何人都可以替一颗大脑付 gas 刻铭，但铭文永远记在这条血脉与主人名下。" data-e="Fields come from AgentFlyBloodline's lineBrain and genTraits: table is the 16-state truth table (2 bits per state: 0=allow, 1=ask, 2=deny), netlist/brain/parent are the bloodline hash chain, keeper is the line owner at inscription time. Anyone may pay the tiny gas to inscribe a public brain; the inscription is always attributed to its line and keeper.">字段来自 AgentFlyBloodline 合约的 lineBrain 与 genTraits：table 是 16 状态真值表（每态 2 bit：0=放行 1=询问 2=熔断），netlist/brain/parent 是血脉的哈希链， keeper 是刻铭时的血脉主人。任何人都可以替一颗大脑付 gas 刻铭，但铭文永远记在这条血脉与主人名下。</p>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-big" data-i18n="foot_big">Agent ID 是名字，果蝇是保镖，血脉是证明，链上永生是未来。</div>
+    <p class="risk" data-i18n="foot_risk">风险提示：本站为演示版本，不构成任何投资建议。</p>
+  </div>
+  <div class="foot-bar">
+    <p class="foot-copy" data-i18n="foot_copy">AgentFly · 住在 .ai 钱包里的逃逸反射 · BNB Chain · 2026</p>
+    <p class="tags">#AgenticWallet · #BNBChain</p>
+  </div>
+</footer>
+<div id="toast" data-i18n="toast_copied">已复制</div>
+<script src="assets/core.js?v=v95"></script>
+<script src="assets/confocal.js?v=v95"></script>
+<script src="assets/brain3d.js?v=v95"></script>
+<script src="assets/page.js?v=v95"></script>
+<script src="assets/inscriptions.js?v=v2"></script>
+</body>
+</html>

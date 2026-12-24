@@ -9,7 +9,7 @@
 /* ---------- 1) i18n ---------- */
 const I18N = {
 zh: {
-nav_glossary:"大白话词典",nav_brain:"神经演示",nav_engine:"孵化试玩",nav_nav_judge:"夺冠答卷",nav_safety:"安全合规",nav_faq:"FAQ",
+nav_glossary:"大白话词典",nav_brain:"神经演示",nav_ins:"大脑铭文",nav_engine:"孵化试玩",nav_nav_judge:"夺冠答卷",nav_safety:"安全合规",nav_faq:"FAQ",
 hero_badge:"Binance Wallet × BNB Chain · Agent ID Hackathon",
 hero_cd_label:"距作品提交截止（UTC+8 · 2026-12-09 16:00）",
 cd_fmt:"{d} 天 {h}:{m}:{s}", cd_done:"评审进行中 · 作品已提交",
@@ -165,7 +165,7 @@ kv_champion:"冠军",kv_gen:"代数",kv_table:"真值表 truthTable",kv_safety:"
 copied_params_label:"提交参数 commitGeneration()"
 },
 en: {
-nav_glossary:"Plain Words",nav_brain:"Neural Demo",nav_engine:"Breeding Lab",nav_nav_judge:"Score Card",nav_safety:"Safety",nav_faq:"FAQ",
+nav_glossary:"Plain Words",nav_brain:"Neural Demo",nav_ins:"Brain Inscriptions",nav_engine:"Breeding Lab",nav_nav_judge:"Score Card",nav_safety:"Safety",nav_faq:"FAQ",
 hero_badge:"Binance Wallet × BNB Chain · Agent ID Hackathon",
 hero_cd_label:"Time left to submission deadline (UTC+8 · Dec 9, 2026 16:00)",
 cd_fmt:"{d}d {h}:{m}:{s}", cd_done:"Judging in progress · entry submitted",

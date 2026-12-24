@@ -1,0 +1,47 @@
+/* AgentFly · Brain Inscriptions page */
+.ins-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.ins-stat{border:1px solid var(--line);background:linear-gradient(180deg,var(--s2),var(--s1));border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:94px}
+.ins-stat span{font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em;text-transform:uppercase}
+.ins-stat b{font-family:var(--f-disp);font-size:22px;font-weight:600;color:var(--text);letter-spacing:-.02em}
+.ins-panel{border:1px solid var(--line2);background:linear-gradient(180deg,rgba(14,19,23,.92),rgba(8,11,14,.92));border-radius:20px;padding:26px;margin-bottom:12px}
+.ins-panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.ins-panel-head h2{font-family:var(--f-disp);font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.ins-panel-head .btn{height:46px}
+.ins-wallet{font-size:14px;color:var(--text2);border:1px dashed var(--line2);border-radius:12px;padding:14px 16px;background:rgba(2,3,4,.35);margin-bottom:16px;word-break:break-word}
+.ins-wallet b{color:var(--gfp);font-weight:500}
+.ins-wallet code{font-family:var(--mono);font-size:12.5px;color:var(--text)}
+.ins-wallet .ins-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.ins-empty{font-family:var(--mono);font-size:13px;color:var(--mute);grid-column:1/-1;padding:22px 0}
+.ins-card{border:1px solid var(--line);background:linear-gradient(180deg,var(--s2),rgba(8,11,14,.96));border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.ins-card:hover{border-color:var(--line3);transform:translateY(-2px)}
+.ins-card.fresh{border-color:var(--gfp);box-shadow:var(--glow-g)}
+.ins-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ins-num{font-family:var(--mono);font-size:12px;color:var(--gfp);letter-spacing:.04em}
+.ins-line{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.ins-brain{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ins-cell{aspect-ratio:1.7;border-radius:5px;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:500;color:#03100a}
+.ins-cell.c0{background:var(--allow);color:#031a0d}
+.ins-cell.c1{background:var(--ask);color:#1d1700}
+.ins-cell.c2{background:var(--deny);color:#fff}
+.ins-meta{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.ins-meta code{color:var(--text2);word-break:break-all;font-size:11px}
+.ins-card-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ins-card-actions .btn-soft{height:36px;padding:0 12px;font-size:12px}
+.ins-card-actions a{font-family:var(--mono);font-size:11.5px;color:var(--gfp);text-decoration:none}
+.ins-card-actions a:hover{text-decoration:underline}
+.ins-json{width:100%;display:flex;flex-direction:column;gap:8px}
+.ins-json details{border:1px solid var(--line);border-radius:10px;background:rgba(2,3,4,.45);overflow:hidden}
+.ins-json summary{cursor:pointer;padding:8px 10px;font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.ins-json pre{margin:0;padding:10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;line-height:1.55;color:var(--text2);white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto}
+.ins-json-example{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--text2);border:1px solid var(--line);background:var(--s1);border-radius:12px;padding:16px;white-space:pre-wrap;word-break:break-all;margin:14px 0}
+.ins-note{font-size:13.5px;color:var(--mute);max-width:880px}
+.ins-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--text);color:var(--void);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:500;z-index:400;opacity:0;pointer-events:none;transition:opacity .2s}
+.ins-toast.show{opacity:1}
+.ins-status{font-family:var(--mono);font-size:12px;color:var(--ask);min-height:18px}
+.ins-status.ok{color:var(--gfp)}
+.ins-status.bad{color:var(--deny)}
+@media(max-width:900px){
+  .ins-stats{grid-template-columns:repeat(2,1fr)}
+  .ins-panel{padding:18px}
+}
